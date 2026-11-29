@@ -1,0 +1,21 @@
+[
+  "/home/oshien/venv-mario312/bin/python",
+  "-m",
+  "mario_ppo.train",
+  "level=1-2",
+  "device=cpu",
+  "seed=1",
+  "algo.gamma=0.99",
+  "algo.lr=0.00025",
+  "algo.ent_coef=0.01",
+  "algo.num_envs=16",
+  "algo.num_steps=256",
+  "torch_threads=2",
+  "algo.total_steps=1000000",
+  "checkpoint_every=500000",
+  "eval_episodes=5",
+  "video=true",
+  "resume=/home/oshien/mario-experiments-hien-20261129/best_models/1-1/xuat-phat-1-1.pt",
+  "run_dir=/home/oshien/mario-experiments-hien-20261129/runs/1-2/hien-ablation-20261129/lr1e4",
+  "algo.lr=0.0001"
+]

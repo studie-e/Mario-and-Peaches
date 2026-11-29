@@ -1,0 +1,27 @@
+{
+  "source": "/home/oshien/mario-experiments-hien-20261129/best_models/1-1/xuat-phat-1-1.pt",
+  "source_sha256": "4d6a49f3945cce29745dca7073c2ca9819a01dbbbd4fdd2903f9d23d24601069",
+  "variants": [
+    [
+      "gamma09",
+      "algo.gamma=0.9"
+    ],
+    [
+      "lr1e4",
+      "algo.lr=0.0001"
+    ],
+    [
+      "entropy003",
+      "algo.ent_coef=0.03"
+    ]
+  ],
+  "budget_per_run": 1000000,
+  "primary_comparison": "Final checkpoint, 20 episodes seed 2026; secondary seed 2027.",
+  "hypotheses": {
+    "gamma09": "Isolate gamma effect using the same Cuc source; old runs confounded source and gamma.",
+    "lr1e4": "Smaller updates may preserve transferred skills, but may adapt too slowly.",
+    "entropy003": "Stronger exploration may escape unsuccessful behavior, but may reduce precision."
+  },
+  "algorithm": "Keep required PPO. No evaluator or model input changes.",
+  "limitations": "One training seed is exploratory, not a robust superiority claim. Existing baseline is reused; environment differences are recorded."
+}
