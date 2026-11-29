@@ -1,0 +1,21 @@
+{
+  "level": "1-4",
+  "source_run": "runs\\1-4\\hien-best-cuc-gamma099-seed1-1m-20261126",
+  "source_checkpoint": "runs/1-4/hien-best-cuc-gamma099-seed1-1m-20261126/checkpoints/step_001003520.pt",
+  "checkpoint_file": "checkpoint_1m.pt",
+  "sha256": "8f68b78ddc7746895c04154c892fb4db8b615d1ed6ad3de3d2f9b22fe43e232c",
+  "global_step": 1003520,
+  "initial_model": "best_models/1-1/xuat-phat-1-1.pt",
+  "initial_model_owner": "Cuc",
+  "selection_basis": "Highest flag_rate among six evaluated final checkpoints; excludes old Hien-source 1-4 model",
+  "evaluation": {
+    "episodes": 100,
+    "seed": 2026,
+    "flag_rate": 0.94,
+    "mean_x_pos": 2253.77,
+    "max_steps": 3000
+  },
+  "comparison_results": "results/so-sanh-man-thuong-100-luot-20261129",
+  "checkpoint_state": "Original trained checkpoint; optimizer and step preserved",
+  "saved_date": "2026-11-29"
+}
