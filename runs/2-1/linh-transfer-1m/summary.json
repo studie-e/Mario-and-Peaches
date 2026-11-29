@@ -1,0 +1,16 @@
+{
+  "commit": "f16a43bb3c1891e78bd150c6cbe0e4916e125aa0",
+  "level": "2-1",
+  "source_checkpoint": "best_models/1-1/xuat-phat-1-1.pt",
+  "seed": 2,
+  "gamma": 0.99,
+  "num_envs": 16,
+  "torch_threads": 2,
+  "total_steps": 1000000,
+  "global_step": 1003520,
+  "sps": 84.2,
+  "x_pos": 2014.7,
+  "flag_rate": 0.0,
+  "wall_seconds": 12002.3,
+  "run_dir": "/kaggle/working/linh-transfer-2-1-1m"
+}
