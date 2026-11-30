@@ -1,0 +1,20 @@
+{
+  "level": "1-4",
+  "episodes": 100,
+  "seed": 2026,
+  "max_steps": 3000,
+  "baseline": {
+    "checkpoint": "runs/1-4/hien-best-cuc-gamma099-seed1-1m-20261126/checkpoints/step_001003520.pt",
+    "global_step": 1003520,
+    "flag_rate": 0.94,
+    "mean_x_pos": 2253.77
+  },
+  "candidate": {
+    "checkpoint": "/mnt/d/hien/Dai hoc/Nam 3/RL/Mario-and-Peaches/runs/1-4/hien-cuc-selected-5m-20261130/checkpoints/step_005001216.pt",
+    "global_step": 5001216,
+    "flag_rate": 0.98,
+    "mean_x_pos": 2265.31
+  },
+  "flag_rate_difference": 0.040000000000000036,
+  "note": "Same evaluator code and NOOP sequence. 5M checkpoint uses original 10M learning-rate schedule; baseline is existing saved 100-episode evaluation. One training seed; no claim of statistical significance."
+}

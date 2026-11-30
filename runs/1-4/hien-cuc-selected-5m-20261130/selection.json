@@ -5,5 +5,5 @@
   "sha256": "6e576402c84e40ee7563dac56b11d4e1c8214584d533fa3297105406d79de85f",
   "reason": "User requested stop at 5M after training already passed 6.4M; retained existing nearest 5M checkpoint",
   "training_schedule_total_steps": 10000000,
-  "note": "Original config preserved. Not a run trained with a 5M learning-rate schedule. Selected checkpoint not yet evaluated with 20/100 episodes seed 2026."
+  "note": "Original config preserved; trained with a 10M learning-rate schedule. Evaluated for 100 episodes seed 2026: 98/100 wins; baseline 1M: 94/100. See evaluation_100.json and comparison_1m_vs_5m.json."
 }
