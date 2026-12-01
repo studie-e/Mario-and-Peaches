@@ -1,5 +1,5 @@
 {
-  "id": "dieulinhvuhoang/mario-ppo-linh-1-4-transfer-seed2-10m-part1-20261201",
+  "id": "dieulinhvuhoang/mario-ppo-linh-1-4-transfer-seed2-10m-part-1",
   "title": "Mario PPO Linh 1-4 transfer seed2 10M part 1",
   "code_file": "train_transfer.py",
   "language": "python",
