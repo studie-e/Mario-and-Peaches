@@ -12,7 +12,10 @@ import time
 COMMIT = "00a137ccbf218b252c060faa352018c61a014722"
 LEVEL = "1-4"
 TOTAL_STEPS = 10_000_000
-STOP_AT_STEPS = 4_000_000
+# One PPO update advances 16 environments * 256 steps = 4,096 steps.
+# Use exact update boundaries so no training part or final run can overshoot.
+STOP_AT_STEPS = 3_997_696
+MAX_FINAL_STEPS = 9_998_336
 REPO = Path("/tmp/mario-ppo-linh-1-4")
 RUN = Path("/kaggle/working/linh-1-4-transfer-seed2-10m-part1")
 RESUME = REPO / "best_models/1-1/xuat-phat-1-1.pt"
@@ -39,11 +42,12 @@ run(["git", "-C", str(REPO), "fetch", "--quiet", "--depth", "1", "--filter=blob:
 run(["git", "-C", str(REPO), "sparse-checkout", "init", "--cone"])
 run([
     "git", "-C", str(REPO), "sparse-checkout", "set",
-    "mario_ppo", "configs", "tests", "best_models/1-1",
+    "mario_ppo", "configs", "scripts", "tests", "best_models/1-1",
 ])
 run(["git", "-C", str(REPO), "checkout", "--quiet", "FETCH_HEAD"])
 
-# Keep total_steps=10M for LR annealing while ending this Kaggle session safely at 4M.
+# Keep total_steps=10M for LR annealing while ending this session on an exact
+# 4,096-step update boundary below 4M.
 train_file = REPO / "mario_ppo/train.py"
 source = train_file.read_text(encoding="utf-8")
 needle = "        while global_step < a.total_steps:\n"
@@ -109,6 +113,7 @@ summary = {
     "num_envs": 16,
     "torch_threads": 2,
     "total_schedule_steps": TOTAL_STEPS,
+    "max_final_steps_without_overshoot": MAX_FINAL_STEPS,
     "part_stop_at_steps": STOP_AT_STEPS,
     "global_step": int(last["global_step"]),
     "sps": float(last["sps"]),
