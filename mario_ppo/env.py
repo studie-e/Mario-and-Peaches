@@ -44,6 +44,17 @@ def make_env(level="1-1", seed=None, actions="simple", frame_skip=4, frame_stack
         #     env = NoProgressTruncation(env, tricks["max_no_progress_steps"])
         if noop_max:
             env = RandomNoopStart(env, noop_max)
+        if (tricks.get("shaping_flag_bonus") or tricks.get("shaping_progress_bonus")
+                or tricks.get("shaping_stall_penalty") or tricks.get("max_no_progress_steps")):
+            from mario_ppo.wrappers import CastleRewardShaping
+            env = CastleRewardShaping(
+                env,
+                flag_bonus=tricks.get("shaping_flag_bonus", 0.0),
+                progress_bonus=tricks.get("shaping_progress_bonus", 0.0),
+                stall_grace_steps=tricks.get("shaping_stall_grace_steps", 30),
+                stall_penalty=tricks.get("shaping_stall_penalty", 0.0),
+                max_no_progress_steps=tricks.get("max_no_progress_steps", 0),
+            )
     env = ScalarizeReward(env, weights)
     env = GrayResize(env, size=size)
     env = gym.wrappers.FrameStackObservation(env, frame_stack)

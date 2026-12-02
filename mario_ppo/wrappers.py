@@ -197,3 +197,70 @@ class ScalarizeReward(gym.Wrapper):
 # ---------------------------------------------------------------------------------------------------------
 # Wrapper bổ sung của nhóm (tùy chọn) - thêm ở đây
 # ---------------------------------------------------------------------------------------------------------
+
+
+class CastleRewardShaping(gym.Wrapper):
+    """Định hình phần thưởng và cắt lượt kẹt khi huấn luyện (chỉ bật trong khối `if not eval_mode:`).
+
+    Nhắm vào các điểm thất bại quan sát được trên màn 1-4:
+      1. `flag_bonus`: cộng thưởng khi chạm cờ/rìu (`info["flag_get"]`), khuyến khích vượt Bowser về đích.
+      2. `progress_bonus`: thưởng mỗi pixel vượt mốc `best_x` của lượt hiện tại (chỉ tính tiến bộ mới,
+         không thể cày thưởng bằng cách đi lùi rồi đi lại).
+      3. `stall_penalty` sau `stall_grace_steps`: phạt nhẹ mỗi bước không phá mốc `best_x` để tránh lưỡng lự.
+      4. `max_no_progress_steps`: cắt lượt (`truncated = True`) nếu không tiến triển quá số bước giới hạn.
+    """
+
+    def __init__(self, env, flag_bonus=0.0, progress_bonus=0.0, stall_grace_steps=30,
+                 stall_penalty=0.0, max_no_progress_steps=0, max_dx_step=64):
+        super().__init__(env)
+        self.flag_bonus = float(flag_bonus)
+        self.progress_bonus = float(progress_bonus)
+        self.stall_grace_steps = int(stall_grace_steps)
+        self.stall_penalty = abs(float(stall_penalty))
+        self.max_no_progress_steps = int(max_no_progress_steps)
+        self.max_dx_step = int(max_dx_step)
+        self._best_x = None
+        self._no_progress = 0
+
+    def reset(self, **kwargs):
+        obs, info = self.env.reset(**kwargs)
+        x = info.get("x_pos")
+        self._best_x = int(x) if x is not None else None
+        self._no_progress = 0
+        return obs, info
+
+    def step(self, action):
+        obs, reward, terminated, truncated, info = self.env.step(action)
+        bonus = 0.0
+        x = info.get("x_pos")
+        if x is not None:
+            x = int(x)
+            if self._best_x is None:
+                self._best_x = x
+                self._no_progress = 0
+            elif x > self._best_x:
+                dx = x - self._best_x
+                if self.progress_bonus != 0.0 and dx <= self.max_dx_step:
+                    bonus += self.progress_bonus * dx
+                self._best_x = x
+                self._no_progress = 0
+            else:
+                self._no_progress += 1
+                if self.stall_penalty != 0.0 and not terminated and self._no_progress > self.stall_grace_steps:
+                    bonus -= self.stall_penalty
+
+        if info.get("flag_get", False) and self.flag_bonus != 0.0:
+            bonus += self.flag_bonus
+
+        if self.max_no_progress_steps > 0 and not terminated and self._no_progress >= self.max_no_progress_steps:
+            truncated = True
+
+        if bonus != 0.0:
+            if np.ndim(reward) == 0:
+                reward = float(reward) + bonus
+            else:
+                r = np.array(reward, dtype=np.float32, copy=True)
+                r[0] += np.float32(bonus)
+                reward = r
+
+        return obs, reward, terminated, truncated, info
