@@ -18,7 +18,10 @@ STOP_AT_STEPS = 6_504_448
 MAX_FINAL_STEPS = 9_998_336
 REPO = Path("/tmp/mario-ppo-linh-1-4")
 RUN = Path("/kaggle/working/linh-1-4-transfer-seed2-10m-part2")
-RESUME = Path("/kaggle/input/mario-ppo-linh-1-4-seed2-step3502080/step_003502080.pt")
+RESUME = next(Path("/kaggle/input").rglob("step_003502080.pt"), None)
+if RESUME is None:
+    mounted = [str(path) for path in Path("/kaggle/input").iterdir()]
+    raise FileNotFoundError(f"Checkpoint input is not mounted; inputs={mounted}")
 RESULT = Path("/kaggle/working/linh-1-4-transfer-seed2-part2-evaluation-20.json")
 VIDEO = Path("/kaggle/working/linh-1-4-transfer-seed2-part2-evaluation-20.mp4")
 
