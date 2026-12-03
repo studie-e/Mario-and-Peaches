@@ -40,11 +40,11 @@ pytest -q -k frameskip               # theo tên
 ```bash
 python -m mario_ppo.train                                        # 1-1, cấu hình mặc định
 python -m mario_ppo.train level=1-4 algo.total_steps=8000000 seed=2
-python -m mario_ppo.train algo.num_envs=8 run_dir=runs/thu-nghiem # máy ít lõi
-python -m mario_ppo.train resume=runs/1-1/<run>/checkpoints/step_002000000.pt
+python -m mario_ppo.train algo.num_envs=8 run_dir=runs/1-1/<ten>/<run> # máy ít lõi
+python -m mario_ppo.train resume=runs/1-1/<ten>/<run>/checkpoints/step_002000000.pt
 ```
 
-Mỗi lần chạy ghi vào `runs/<màn>/<thời điểm>/`:
+Mỗi lần chạy ghi vào `runs/<màn>/<thành viên>/<lần train>/`:
 
 | Tệp | Nội dung |
 |---|---|
@@ -57,7 +57,7 @@ Mỗi lần chạy ghi vào `runs/<màn>/<thời điểm>/`:
 ## Đánh giá (giống hệt cách chấm)
 
 ```bash
-python -m mario_ppo.evaluate --ckpt runs/1-1/<run>/checkpoints/step_003000000.pt --level 1-1 --episodes 20 --seed 2026 --out ket-qua-1-1.json --video 1-1.mp4
+python -m mario_ppo.evaluate --ckpt runs/1-1/<ten>/<run>/checkpoints/step_003000000.pt --level 1-1 --episodes 20 --seed 2026 --out ket-qua-1-1.json --video 1-1.mp4
 ```
 
 ## Thêm mẹo huấn luyện
@@ -87,7 +87,7 @@ Lưu ý: `train.py` dùng `forkserver`, không có trên Windows. Chạy trên W
 Để vẽ đồ thị so sánh, cài thêm `pip install -e ".[plot]"`, rồi chạy ví dụ:
 
 ```bash
-python scripts/ve_do_thi.py runs/1-1/hien runs/1-1/linh --label "gamma=.9 seed=1" --label "gamma=.9 seed=2" --output figures/so-sanh.png
+python scripts/ve_do_thi.py runs/1-1/hien/gamma09-seed1-3m runs/1-1/linh/gamma09-seed2-3m-16env --label "gamma=.9 seed=1" --label "gamma=.9 seed=2" --output figures/so-sanh.png
 ```
 
 Đường `flag_rate` trong `progress.csv` là tỷ lệ của 100 lượt huấn luyện gần nhất;

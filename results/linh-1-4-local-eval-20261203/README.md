@@ -1,12 +1,12 @@
 # Linh 1-4 — local teacher evaluation
 
-Checkpoint: `runs/linh/1-4-transfer-seed2-9506816/checkpoint_9506816.pt`
+Checkpoint: `runs/1-4/linh/transfer-seed2-step009506816/checkpoints/step_009506816.pt`
 
 Giao thức chấm công khai của giảng viên:
 
 ```bash
 python -m mario_ppo.evaluate \
-  --ckpt runs/linh/1-4-transfer-seed2-9506816/checkpoint_9506816.pt \
+  --ckpt runs/1-4/linh/transfer-seed2-step009506816/checkpoints/step_009506816.pt \
   --level 1-4 --episodes 20 --seed 2026 \
   --out results/linh-1-4-local-eval-20261203/teacher-20.json \
   --video results/linh-1-4-local-eval-20261203/teacher-20.mp4

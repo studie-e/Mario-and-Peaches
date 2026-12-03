@@ -1,6 +1,6 @@
 {
  "level": "1-4",
- "checkpoint": "/mnt/d/main/Full/documents/uni/Nam 3/Ky 1/rl/final/runs/linh/1-4-transfer-seed2-9506816/checkpoint_9506816.pt",
+ "checkpoint": "runs/1-4/linh/transfer-seed2-step009506816/checkpoints/step_009506816.pt",
  "global_step": 9506816,
  "seed": 2026,
  "episodes": 20,

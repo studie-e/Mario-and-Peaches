@@ -12,7 +12,7 @@ Run được dừng theo quyết định của nhóm tại **9,506,816 bước**
 
 ## Artefact
 
-- `checkpoint_9506816.pt`: model, optimizer, config và global step để có thể resume.
+- `checkpoints/step_009506816.pt`: model, optimizer, config và global step để có thể resume.
 - `config.yaml`: cấu hình của phiên cuối.
 - `progress.csv`: lịch sử train đã nối từ ba phiên Kaggle.
 - `evals.csv`: lịch sử eval đã nối từ ba phiên Kaggle.
