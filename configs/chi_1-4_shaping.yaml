@@ -1,0 +1,49 @@
+# Cấu hình huấn luyện màn 1-4 của Chi: học chuyển giao từ 1-1 + định hình phần thưởng
+# Chạy: python -m mario_ppo.train --config configs/chi_1-4_shaping.yaml
+level: "1-4"
+seed: 2
+device: cpu
+run_dir: null
+resume: best_models/1-1/xuat-phat-1-1.pt
+torch_threads: 2
+checkpoint_every: 500000
+eval_episodes: 5
+eval_max_steps: 3000
+video: true
+env:
+  actions: simple
+  frame_skip: 4
+  frame_stack: 4
+  size: 84
+  weights:
+  - 1.0
+  - 1.0
+  - 2.0
+  - 0.05
+  - 0.05
+  noop_max: 30
+  normalize_reward: true
+  shaping_flag_bonus: 10.0
+  shaping_progress_bonus: 0.01
+  shaping_stall_grace_steps: 30
+  shaping_stall_penalty: 0.05
+  max_no_progress_steps: 150
+model: {}
+algo:
+  num_envs: 16
+  num_steps: 256
+  num_minibatches: 8
+  update_epochs: 4
+  total_steps: 3000000
+  lr: 0.00025
+  anneal_lr: true
+  adam_eps: 1.0e-05
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  clip_vloss: false
+  norm_adv: true
+  ent_coef: 0.01
+  vf_coef: 0.25
+  max_grad_norm: 0.5
+  target_kl: null
