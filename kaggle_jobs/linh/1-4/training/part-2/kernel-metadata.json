@@ -1,0 +1,13 @@
+{
+  "id": "dieulinhvuhoang/mario-ppo-linh-1-4-transfer-seed2-10m-part-2",
+  "title": "Mario PPO Linh 1-4 transfer seed2 10M part 2",
+  "code_file": "train_transfer.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "dieulinhvuhoang/mario-ppo-linh-1-4-seed2-step3502080"
+  ]
+}

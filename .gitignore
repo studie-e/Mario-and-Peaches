@@ -5,8 +5,11 @@ __pycache__/
 .venv/
 .pytest_cache/
 
-# Kết quả huấn luyện: nặng, lưu trên Kaggle Dataset / Drive, không đưa lên git
-runs/videos/*
+# Video và checkpoint trung gian; mỗi run chỉ đưa checkpoint chốt lên Git
+runs/**/videos/
+runs/1-1/linh/gamma09-seed2-3m-*/checkpoints/step_000*.pt
+runs/1-1/linh/gamma09-seed2-3m-*/checkpoints/step_001*.pt
+runs/1-1/linh/gamma09-seed2-3m-*/checkpoints/step_002*.pt
 
 
 *.mp4
@@ -22,3 +25,8 @@ nhom-*.zip
 
 # Claude local settings
 .claude/
+# Bản tải/checkpoint trung gian của Kaggle; bản chốt được lưu trong runs/
+kaggle_jobs/**/*.pt
+kaggle_jobs/**/downloaded_*/
+kaggle_jobs/**/failed_*/
+kaggle_jobs/**/selected_*/

@@ -14,7 +14,7 @@
       "flag_rate": 1.0,
       "mean_x_pos": 3161.0,
       "mean_steps": 288.19,
-      "checkpoint": "runs/cuc/step_003002368.pt",
+      "checkpoint": "runs/1-1/cuc/gamma099-seed1-3m/checkpoints/step_003002368.pt",
       "sha256": "090bac5d7b14ebc063f974408d4ee739ab7d65f76be3b9e76813a65385f1e8dd"
     },
     {
@@ -23,7 +23,7 @@
       "flag_rate": 0.98,
       "mean_x_pos": 3145.39,
       "mean_steps": 276.48,
-      "checkpoint": "runs/chi/checkpoint_3m.pt",
+      "checkpoint": "runs/1-1/chi/gamma099-seed2-3m/checkpoints/step_003002368.pt",
       "sha256": "1c5c33dfdbfeeded14b0de48875d296b918d0bde144b907760eab6a0c08f9d75"
     }
   ],

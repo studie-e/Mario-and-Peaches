@@ -1,7 +1,7 @@
 [
   {
     "person": "hien",
-    "checkpoint": "runs/hien/checkpoint_3m.pt",
+    "checkpoint": "runs/1-1/hien/gamma09-seed1-3m/checkpoints/step_003002368.pt",
     "sha256": "49ef2d3aa9f47b84609be864aef2e4cc79ade9720ac1ed2b7f95072741d35b7d",
     "training_config": {
       "level": "1-1",
@@ -52,7 +52,7 @@
     },
     "result": {
       "level": "1-1",
-      "checkpoint": "runs/hien/checkpoint_3m.pt",
+      "checkpoint": "runs/1-1/hien/gamma09-seed1-3m/checkpoints/step_003002368.pt",
       "global_step": 3002368,
       "seed": 2026,
       "episodes": 20,
@@ -130,7 +130,7 @@
   },
   {
     "person": "linh",
-    "checkpoint": "runs/linh/checkpoint_3m.pt",
+    "checkpoint": "runs/1-1/linh/gamma09-seed2-3m-16env/checkpoints/step_003002368.pt",
     "sha256": "cce9a8837f5f166fcac9023e191f462aca56b7e86c5cbdf1a908f7c073bc6141",
     "training_config": {
       "level": "1-1",
@@ -181,7 +181,7 @@
     },
     "result": {
       "level": "1-1",
-      "checkpoint": "runs/linh/checkpoint_3m.pt",
+      "checkpoint": "runs/1-1/linh/gamma09-seed2-3m-16env/checkpoints/step_003002368.pt",
       "global_step": 3002368,
       "seed": 2026,
       "episodes": 20,
@@ -259,7 +259,7 @@
   },
   {
     "person": "cuc",
-    "checkpoint": "runs/cuc/step_003002368.pt",
+    "checkpoint": "runs/1-1/cuc/gamma099-seed1-3m/checkpoints/step_003002368.pt",
     "sha256": "090bac5d7b14ebc063f974408d4ee739ab7d65f76be3b9e76813a65385f1e8dd",
     "training_config": {
       "level": "1-1",
@@ -310,7 +310,7 @@
     },
     "result": {
       "level": "1-1",
-      "checkpoint": "runs/cuc/step_003002368.pt",
+      "checkpoint": "runs/1-1/cuc/gamma099-seed1-3m/checkpoints/step_003002368.pt",
       "global_step": 3002368,
       "seed": 2026,
       "episodes": 20,
@@ -388,7 +388,7 @@
   },
   {
     "person": "chi",
-    "checkpoint": "runs/chi/checkpoint_3m.pt",
+    "checkpoint": "runs/1-1/chi/gamma099-seed2-3m/checkpoints/step_003002368.pt",
     "sha256": "1c5c33dfdbfeeded14b0de48875d296b918d0bde144b907760eab6a0c08f9d75",
     "training_config": {
       "level": "1-1",
@@ -439,7 +439,7 @@
     },
     "result": {
       "level": "1-1",
-      "checkpoint": "runs/chi/checkpoint_3m.pt",
+      "checkpoint": "runs/1-1/chi/gamma099-seed2-3m/checkpoints/step_003002368.pt",
       "global_step": 3002368,
       "seed": 2026,
       "episodes": 20,

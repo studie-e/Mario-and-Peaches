@@ -1,0 +1,13 @@
+{
+  "commit": "7eae99f",
+  "level": "1-1",
+  "gamma": 0.9,
+  "seed": 2,
+  "num_envs": 16,
+  "torch_threads": 2,
+  "total_steps": 3000000,
+  "global_step": 3002368,
+  "sps": 91.9,
+  "wall_seconds": 32712.3,
+  "run_dir": "/kaggle/working/linh-1-1-gamma09-seed2-3m-16env"
+}

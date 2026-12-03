@@ -1,6 +1,6 @@
 {
  "level": "1-1",
- "checkpoint": "runs/hien/checkpoint_3m.pt",
+ "checkpoint": "runs/1-1/hien/gamma09-seed1-3m/checkpoints/step_003002368.pt",
  "global_step": 3002368,
  "seed": 2026,
  "episodes": 20,

@@ -1,6 +1,6 @@
 {
  "level": "1-1",
- "checkpoint": "runs/linh/checkpoint_3m.pt",
+ "checkpoint": "runs/1-1/linh/gamma09-seed2-3m-16env/checkpoints/step_003002368.pt",
  "global_step": 3002368,
  "seed": 2026,
  "episodes": 20,

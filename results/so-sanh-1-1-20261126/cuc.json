@@ -1,6 +1,6 @@
 {
  "level": "1-1",
- "checkpoint": "runs/cuc/step_003002368.pt",
+ "checkpoint": "runs/1-1/cuc/gamma099-seed1-3m/checkpoints/step_003002368.pt",
  "global_step": 3002368,
  "seed": 2026,
  "episodes": 20,
