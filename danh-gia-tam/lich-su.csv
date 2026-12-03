@@ -8,3 +8,7 @@ thoi_diem,level,ckpt,global_step,flag_rate,mean_x_pos,solved
 2026-11-24 15:55,1-4,runs/1-4/hien-tham-do-1m/checkpoints/step_001003520.pt,1003520,0.9,2163,True
 2026-12-03 16:38,1-4,runs/1-4/cuc-tu-dau-g099-seed1-1m/checkpoints/step_000503808.pt,503808,0.9,2247,True
 2026-12-03 16:39,1-4,runs/1-4/cuc-tu-dau-g099-seed1-1m/checkpoints/step_001003520.pt,1003520,0.95,2242,True
+2026-12-04 00:35,1-4,runs/1-4/cuc-tu-dau-g099-seed1-2m/checkpoints/step_000503808.pt,503808,0.75,2182,False
+2026-12-04 00:35,1-4,runs/1-4/cuc-tu-dau-g099-seed1-2m/checkpoints/step_001003520.pt,1003520,0.9,2208,True
+2026-12-04 00:36,1-4,runs/1-4/cuc-tu-dau-g099-seed1-2m/checkpoints/step_001503232.pt,1503232,1.0,2267,True
+2026-12-04 00:37,1-4,runs/1-4/cuc-tu-dau-g099-seed1-2m/checkpoints/step_002002944.pt,2002944,1.0,2266,True
