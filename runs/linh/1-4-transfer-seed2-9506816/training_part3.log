@@ -1,0 +1,902 @@
+[{"stream_name":"stdout","time":1.955103568,"data":"cpu_count: 4\n"}
+,{"stream_name":"stdout","time":1.955221863,"data":"python: 3.13.18\n"}
+,{"stream_name":"stdout","time":1.9552415760000001,"data":"commit: f66606d059420a63c9058913331e8a384d956ca0\n"}
+,{"stream_name":"stdout","time":1.955248554,"data":"command: ['git', 'init', '--quiet', '/tmp/mario-ppo-linh-1-4']\n"}
+,{"stream_name":"stdout","time":2.048169253,"data":"command: ['git', '-C', '/tmp/mario-ppo-linh-1-4', 'remote', 'add', 'origin', 'https://github.com/studie-e/Mario-and-Peaches.git']\n"}
+,{"stream_name":"stdout","time":2.057479322,"data":"command: ['git', '-C', '/tmp/mario-ppo-linh-1-4', 'config', 'extensions.partialClone', 'origin']\n"}
+,{"stream_name":"stdout","time":2.062490051,"data":"command: ['git', '-C', '/tmp/mario-ppo-linh-1-4', 'config', 'remote.origin.promisor', 'true']\n"}
+,{"stream_name":"stdout","time":2.066432943,"data":"command: ['git', '-C', '/tmp/mario-ppo-linh-1-4', 'config', 'remote.origin.partialCloneFilter', 'blob:none']\n"}
+,{"stream_name":"stdout","time":2.06952076,"data":"command: ['git', '-C', '/tmp/mario-ppo-linh-1-4', 'fetch', '--quiet', '--depth', '1', '--filter=blob:none', 'origin', 'f66606d059420a63c9058913331e8a384d956ca0']\n"}
+,{"stream_name":"stdout","time":3.03611148,"data":"command: ['git', '-C', '/tmp/mario-ppo-linh-1-4', 'sparse-checkout', 'init', '--cone']\n"}
+,{"stream_name":"stdout","time":3.040708852,"data":"command: ['git', '-C', '/tmp/mario-ppo-linh-1-4', 'sparse-checkout', 'set', 'mario_ppo', 'configs', 'scripts', 'tests']\n"}
+,{"stream_name":"stdout","time":3.044804826,"data":"command: ['git', '-C', '/tmp/mario-ppo-linh-1-4', 'checkout', '--quiet', 'FETCH_HEAD']\n"}
+,{"stream_name":"stdout","time":3.45638268,"data":"command: ['/usr/bin/python3', '-m', 'pip', 'install', '-q', '-e', '/tmp/mario-ppo-linh-1-4', 'numpy\u003c2']\n"}
+,{"stream_name":"stderr","time":328.517047562,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":328.517113269,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":328.517121281,"data":"bayesian-optimization 3.4.0 requires numpy\u003e=2.1.3; python_full_version == \"3.13.*\", but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517128046,"data":"mne 1.13.2 requires numpy\u003c3,\u003e=2.1, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517134386,"data":"kaggle-environments 1.32.2 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517140835,"data":"opencv-python 4.14.0.94 requires numpy\u003e=2; python_version \u003e= \"3.9\", but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.51714719,"data":"cesium 0.12.4 requires numpy\u003c3.0,\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517153317,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517159284,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517165204,"data":"ml-dtypes 0.6.0 requires numpy\u003e=2.0.0, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517171074,"data":"ml-dtypes 0.6.0 requires numpy\u003e=2.1.0; python_version \u003e= \"3.13\", but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517177302,"data":"shap 0.54.1 requires numpy\u003e=2, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517193953,"data":"tobler 0.14.0 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.51719914,"data":"geopandas 1.2.0 requires numpy\u003e=2, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517204058,"data":"jax 0.11.1 requires numpy\u003e=2.1, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517208795,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.51722232,"data":"rasterio 1.5.2 requires numpy\u003e=2, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517227175,"data":"opencv-contrib-python 4.14.0.94 requires numpy\u003e=2; python_version \u003e= \"3.9\", but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517232429,"data":"dm-tree 0.1.10 requires numpy\u003e=2.1.0; python_version \u003e= \"3.13\", but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517237958,"data":"jaxlib 0.11.1 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517243881,"data":"xarray-einstats 0.11.0 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517248844,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517253836,"data":"pytensor 2.38.3 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517258518,"data":"tifffile 2026.10.15 requires numpy\u003e=2.1, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stderr","time":328.517263376,"data":"contourpy 1.4.0 requires numpy\u003e=2.0, but you have numpy 1.26.4 which is incompatible.\n"}
+,{"stream_name":"stdout","time":329.421248748,"data":"command: ['/usr/bin/python3', '-m', 'pytest', '-q']\n"}
+,{"stream_name":"stdout","time":371.978430418,"data":"....................................                                     [100%]\n"}
+,{"stream_name":"stdout","time":371.978468308,"data":"36 passed in 37.44s\n"}
+,{"stream_name":"stdout","time":373.600092584,"data":"command: ['/usr/bin/python3', '-m', 'mario_ppo.train', 'level=1-4', 'device=cpu', 'seed=2', 'algo.gamma=0.99', 'algo.num_envs=16', 'torch_threads=2', 'algo.num_steps=256', 'algo.total_steps=10000000', 'algo.stop_at_steps=9506816', 'checkpoint_every=500000', 'eval_episodes=5', 'eval_max_steps=3000', 'video=true', 'resume=/kaggle/input/datasets/dieulinhvuhoang/mario-ppo-linh-1-4-seed2-step6504448/step_006504448.pt', 'run_dir=/kaggle/working/linh-1-4-transfer-seed2-10m-part3']\n"}
+,{"stream_name":"stderr","time":376.116982324,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":376.117086085,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":376.438345233,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":376.438384519,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":376.438410393,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":376.438413941,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stdout","time":380.75501341,"data":"resumed from /kaggle/input/datasets/dieulinhvuhoang/mario-ppo-linh-1-4-seed2-step6504448/step_006504448.pt at step 6504448\n"}
+,{"stream_name":"stderr","time":382.995575141,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":382.99562013,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.554249262,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.554289343,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.560532094,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.560571813,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.643903943,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.643945567,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.655292278,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.655332636,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.660934413,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.660972027,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.673577078,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.673616818,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.70303874,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.703076733,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.756079349,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.756118026,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.758313244,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.758362049,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.777686819,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.777727214,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.850433549,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.850476886,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.924278952,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.924319656,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.935540122,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.935582027,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":383.956569144,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":383.956607164,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":384.011136434,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":384.011176613,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":386.273815444,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":386.273856278,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":386.273862291,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":386.273866712,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":386.63392576,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":386.6339615,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":386.633966574,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":386.635721762,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":386.665245264,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":386.665279495,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":386.66528541,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":386.67480018,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":386.781535184,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":386.781590932,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":386.78159785,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":386.781702707,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":386.838836072,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":386.838873532,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":386.838897055,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":386.838901795,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":386.867214153,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":386.867820292,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":386.867848338,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":386.878354816,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":386.961457703,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":386.961492937,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":386.961498493,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":386.9615033,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":387.019990326,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":387.020031256,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":387.020037566,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":387.025947509,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":387.037017789,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":387.037052278,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":387.037058107,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":387.037062814,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":387.155067402,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":387.155101391,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":387.155106878,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":387.157628488,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":387.187399657,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":387.187436753,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":387.18744329,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":387.187448647,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":387.224471719,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":387.224505627,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":387.224510975,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":387.224515731,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":387.240279962,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":387.240314164,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":387.240321009,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":387.240325781,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":387.261969331,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":387.262002322,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":387.262007882,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":387.264830041,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":387.307182446,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":387.307225031,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":387.307230662,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":387.307235211,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stderr","time":387.35006523,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":387.350117037,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":387.350128676,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":387.350133542,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stdout","time":447.873018483,"data":"step   6508544  sps   77.7  return    72.95  x  2266.6  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":499.907455393,"data":"step   6512640  sps   78.2  return    72.92  x  2266.2  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":554.220217199,"data":"step   6516736  sps   77.3  return    72.86  x  2264.9  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":604.669221747,"data":"step   6520832  sps   78.2  return    72.88  x  2265.4  flag 0.99  kl 0.0021\n"}
+,{"stream_name":"stdout","time":656.286927184,"data":"step   6524928  sps   78.4  return    72.88  x  2265.4  flag 0.99  kl 0.0036\n"}
+,{"stream_name":"stdout","time":710.042933642,"data":"step   6529024  sps   78.1  return    72.89  x  2265.6  flag 0.99  kl 0.0032\n"}
+,{"stream_name":"stdout","time":762.341107155,"data":"step   6533120  sps   78.1  return    72.94  x  2266.6  flag 1.00  kl 0.0036\n"}
+,{"stream_name":"stdout","time":812.145139873,"data":"step   6537216  sps   78.6  return    72.94  x  2266.6  flag 1.00  kl 0.0037\n"}
+,{"stream_name":"stdout","time":862.989139264,"data":"step   6541312  sps   78.8  return    72.90  x  2265.9  flag 0.99  kl 0.0041\n"}
+,{"stream_name":"stdout","time":911.618842679,"data":"step   6545408  sps   79.3  return    72.91  x  2266.1  flag 0.99  kl 0.0037\n"}
+,{"stream_name":"stdout","time":962.013750398,"data":"step   6549504  sps   79.5  return    72.92  x  2266.2  flag 0.99  kl 0.0034\n"}
+,{"stream_name":"stdout","time":1013.519301663,"data":"step   6553600  sps   79.5  return    72.92  x  2266.3  flag 0.99  kl 0.0036\n"}
+,{"stream_name":"stdout","time":1063.982054052,"data":"step   6557696  sps   79.6  return    72.87  x  2265.2  flag 0.98  kl 0.0046\n"}
+,{"stream_name":"stdout","time":1114.480867798,"data":"step   6561792  sps   79.7  return    72.91  x  2266.0  flag 0.99  kl 0.0037\n"}
+,{"stream_name":"stdout","time":1167.532342395,"data":"step   6565888  sps   79.5  return    72.91  x  2266.0  flag 0.99  kl 0.0034\n"}
+,{"stream_name":"stdout","time":1218.373013731,"data":"step   6569984  sps   79.6  return    72.86  x  2264.9  flag 0.98  kl 0.0039\n"}
+,{"stream_name":"stdout","time":1272.626945787,"data":"step   6574080  sps   79.4  return    72.85  x  2264.9  flag 0.98  kl 0.0034\n"}
+,{"stream_name":"stdout","time":1335.220432979,"data":"step   6578176  sps   78.4  return    72.91  x  2266.0  flag 0.99  kl 0.0041\n"}
+,{"stream_name":"stdout","time":1390.763944388,"data":"step   6582272  sps   78.2  return    72.91  x  2265.9  flag 0.99  kl 0.0036\n"}
+,{"stream_name":"stdout","time":1441.734876895,"data":"step   6586368  sps   78.3  return    72.91  x  2265.9  flag 0.99  kl 0.0039\n"}
+,{"stream_name":"stdout","time":1497.23511604,"data":"step   6590464  sps   78.1  return    72.38  x  2249.7  flag 0.99  kl 0.0037\n"}
+,{"stream_name":"stdout","time":1552.572610666,"data":"step   6594560  sps   77.9  return    72.38  x  2249.7  flag 0.99  kl 0.0030\n"}
+,{"stream_name":"stdout","time":1606.142814802,"data":"step   6598656  sps   77.8  return    72.37  x  2249.6  flag 0.99  kl 0.0032\n"}
+,{"stream_name":"stdout","time":1658.424561641,"data":"step   6602752  sps   77.8  return    72.33  x  2248.9  flag 0.98  kl 0.0034\n"}
+,{"stream_name":"stdout","time":1710.05560127,"data":"step   6606848  sps   77.9  return    72.25  x  2246.9  flag 0.97  kl 0.0041\n"}
+,{"stream_name":"stdout","time":1761.750546466,"data":"step   6610944  sps   77.9  return    72.82  x  2264.2  flag 0.98  kl 0.0042\n"}
+,{"stream_name":"stdout","time":1812.417547931,"data":"step   6615040  sps   78.0  return    72.82  x  2264.2  flag 0.98  kl 0.0037\n"}
+,{"stream_name":"stdout","time":1863.009988455,"data":"step   6619136  sps   78.1  return    72.72  x  2262.4  flag 0.96  kl 0.0038\n"}
+,{"stream_name":"stdout","time":1916.273732643,"data":"step   6623232  sps   78.1  return    72.76  x  2263.0  flag 0.97  kl 0.0035\n"}
+,{"stream_name":"stdout","time":1968.466615491,"data":"step   6627328  sps   78.1  return    72.84  x  2265.0  flag 0.98  kl 0.0037\n"}
+,{"stream_name":"stdout","time":2018.454817045,"data":"step   6631424  sps   78.2  return    72.84  x  2264.9  flag 0.98  kl 0.0039\n"}
+,{"stream_name":"stdout","time":2068.064290595,"data":"step   6635520  sps   78.4  return    72.85  x  2264.8  flag 0.98  kl 0.0040\n"}
+,{"stream_name":"stdout","time":2118.083084184,"data":"step   6639616  sps   78.5  return    72.95  x  2266.8  flag 1.00  kl 0.0044\n"}
+,{"stream_name":"stdout","time":2169.597024791,"data":"step   6643712  sps   78.5  return    72.95  x  2266.8  flag 1.00  kl 0.0038\n"}
+,{"stream_name":"stdout","time":2220.226678024,"data":"step   6647808  sps   78.6  return    72.95  x  2266.9  flag 1.00  kl 0.0036\n"}
+,{"stream_name":"stdout","time":2272.819904721,"data":"step   6651904  sps   78.5  return    72.95  x  2267.0  flag 1.00  kl 0.0038\n"}
+,{"stream_name":"stdout","time":2326.164432029,"data":"step   6656000  sps   78.5  return    72.95  x  2267.0  flag 1.00  kl 0.0034\n"}
+,{"stream_name":"stdout","time":2377.674547811,"data":"step   6660096  sps   78.5  return    72.95  x  2266.9  flag 1.00  kl 0.0032\n"}
+,{"stream_name":"stdout","time":2430.512661137,"data":"step   6664192  sps   78.5  return    72.95  x  2266.9  flag 1.00  kl 0.0040\n"}
+,{"stream_name":"stdout","time":2483.597258578,"data":"step   6668288  sps   78.5  return    72.96  x  2266.9  flag 1.00  kl 0.0039\n"}
+,{"stream_name":"stdout","time":2533.551429799,"data":"step   6672384  sps   78.5  return    72.94  x  2266.6  flag 1.00  kl 0.0040\n"}
+,{"stream_name":"stdout","time":2583.9132822,"data":"step   6676480  sps   78.6  return    72.93  x  2266.6  flag 1.00  kl 0.0041\n"}
+,{"stream_name":"stdout","time":2633.804482823,"data":"step   6680576  sps   78.7  return    72.93  x  2266.6  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":2683.460892489,"data":"step   6684672  sps   78.8  return    72.93  x  2266.6  flag 1.00  kl 0.0037\n"}
+,{"stream_name":"stdout","time":2733.627094428,"data":"step   6688768  sps   78.8  return    72.93  x  2266.6  flag 1.00  kl 0.0041\n"}
+,{"stream_name":"stdout","time":2793.343650364,"data":"step   6692864  sps   78.6  return    72.94  x  2267.0  flag 1.00  kl 0.0033\n"}
+,{"stream_name":"stdout","time":2851.220502645,"data":"step   6696960  sps   78.4  return    72.95  x  2267.0  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":2902.901977184,"data":"step   6701056  sps   78.4  return    72.91  x  2266.3  flag 0.99  kl 0.0049\n"}
+,{"stream_name":"stdout","time":2955.380260888,"data":"step   6705152  sps   78.4  return    72.91  x  2266.3  flag 0.99  kl 0.0031\n"}
+,{"stream_name":"stdout","time":3005.69103119,"data":"step   6709248  sps   78.5  return    72.92  x  2266.2  flag 0.99  kl 0.0043\n"}
+,{"stream_name":"stdout","time":3056.734315549,"data":"step   6713344  sps   78.5  return    72.91  x  2266.0  flag 0.99  kl 0.0033\n"}
+,{"stream_name":"stdout","time":3106.905680531,"data":"step   6717440  sps   78.5  return    72.87  x  2265.1  flag 0.98  kl 0.0035\n"}
+,{"stream_name":"stdout","time":3157.474967152,"data":"step   6721536  sps   78.6  return    72.91  x  2265.9  flag 0.99  kl 0.0040\n"}
+,{"stream_name":"stdout","time":3207.919782629,"data":"step   6725632  sps   78.6  return    72.91  x  2266.0  flag 0.99  kl 0.0030\n"}
+,{"stream_name":"stdout","time":3257.555583449,"data":"step   6729728  sps   78.7  return    72.91  x  2265.9  flag 0.99  kl 0.0034\n"}
+,{"stream_name":"stdout","time":3312.023211304,"data":"step   6733824  sps   78.6  return    72.92  x  2266.3  flag 0.99  kl 0.0042\n"}
+,{"stream_name":"stdout","time":3364.198719834,"data":"step   6737920  sps   78.6  return    72.96  x  2267.1  flag 1.00  kl 0.0034\n"}
+,{"stream_name":"stdout","time":3414.094605488,"data":"step   6742016  sps   78.7  return    72.95  x  2266.8  flag 1.00  kl 0.0035\n"}
+,{"stream_name":"stdout","time":3470.446747832,"data":"step   6746112  sps   78.6  return    72.93  x  2266.4  flag 1.00  kl 0.0035\n"}
+,{"stream_name":"stdout","time":3523.073433148,"data":"step   6750208  sps   78.6  return    72.94  x  2266.6  flag 1.00  kl 0.0037\n"}
+,{"stream_name":"stdout","time":3573.367147795,"data":"step   6754304  sps   78.6  return    72.95  x  2266.6  flag 1.00  kl 0.0039\n"}
+,{"stream_name":"stdout","time":3625.123464231,"data":"step   6758400  sps   78.6  return    72.95  x  2266.7  flag 1.00  kl 0.0034\n"}
+,{"stream_name":"stdout","time":3676.475284201,"data":"step   6762496  sps   78.6  return    72.95  x  2266.7  flag 1.00  kl 0.0036\n"}
+,{"stream_name":"stdout","time":3726.944610281,"data":"step   6766592  sps   78.7  return    72.96  x  2267.1  flag 1.00  kl 0.0031\n"}
+,{"stream_name":"stdout","time":3778.365340395,"data":"step   6770688  sps   78.7  return    72.96  x  2267.1  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":3829.526541621,"data":"step   6774784  sps   78.7  return    72.96  x  2266.9  flag 1.00  kl 0.0035\n"}
+,{"stream_name":"stdout","time":3880.029453933,"data":"step   6778880  sps   78.8  return    72.94  x  2266.4  flag 1.00  kl 0.0039\n"}
+,{"stream_name":"stdout","time":3931.158007416,"data":"step   6782976  sps   78.8  return    72.94  x  2266.5  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":3982.706620487,"data":"step   6787072  sps   78.8  return    72.94  x  2266.6  flag 1.00  kl 0.0028\n"}
+,{"stream_name":"stdout","time":4033.650711096,"data":"step   6791168  sps   78.8  return    72.95  x  2266.8  flag 1.00  kl 0.0035\n"}
+,{"stream_name":"stdout","time":4083.294726151,"data":"step   6795264  sps   78.9  return    72.94  x  2266.5  flag 1.00  kl 0.0036\n"}
+,{"stream_name":"stdout","time":4133.765817546,"data":"step   6799360  sps   78.9  return    72.95  x  2266.9  flag 1.00  kl 0.0043\n"}
+,{"stream_name":"stdout","time":4183.781460773,"data":"step   6803456  sps   78.9  return    72.94  x  2266.6  flag 1.00  kl 0.0040\n"}
+,{"stream_name":"stdout","time":4235.236438662,"data":"step   6807552  sps   78.9  return    72.93  x  2266.4  flag 1.00  kl 0.0038\n"}
+,{"stream_name":"stdout","time":4287.415314055,"data":"step   6811648  sps   78.9  return    72.93  x  2266.6  flag 1.00  kl 0.0041\n"}
+,{"stream_name":"stdout","time":4338.831976358,"data":"step   6815744  sps   78.9  return    72.94  x  2266.7  flag 1.00  kl 0.0038\n"}
+,{"stream_name":"stdout","time":4388.594452535,"data":"step   6819840  sps   79.0  return    72.93  x  2266.6  flag 1.00  kl 0.0031\n"}
+,{"stream_name":"stdout","time":4439.787402388,"data":"step   6823936  sps   79.0  return    72.95  x  2266.9  flag 1.00  kl 0.0031\n"}
+,{"stream_name":"stdout","time":4496.682433102,"data":"step   6828032  sps   78.9  return    72.95  x  2266.9  flag 1.00  kl 0.0033\n"}
+,{"stream_name":"stdout","time":4549.525253215,"data":"step   6832128  sps   78.9  return    72.95  x  2266.9  flag 1.00  kl 0.0037\n"}
+,{"stream_name":"stdout","time":4603.523796657,"data":"step   6836224  sps   78.8  return    72.94  x  2266.9  flag 1.00  kl 0.0028\n"}
+,{"stream_name":"stdout","time":4654.358215946,"data":"step   6840320  sps   78.9  return    72.93  x  2266.8  flag 1.00  kl 0.0034\n"}
+,{"stream_name":"stdout","time":4707.225602937,"data":"step   6844416  sps   78.8  return    72.92  x  2266.8  flag 1.00  kl 0.0031\n"}
+,{"stream_name":"stdout","time":4759.754509973,"data":"step   6848512  sps   78.8  return    72.92  x  2266.8  flag 1.00  kl 0.0030\n"}
+,{"stream_name":"stdout","time":4813.393313075,"data":"step   6852608  sps   78.8  return    72.91  x  2266.8  flag 1.00  kl 0.0038\n"}
+,{"stream_name":"stdout","time":4865.91481208,"data":"step   6856704  sps   78.8  return    72.92  x  2266.9  flag 1.00  kl 0.0031\n"}
+,{"stream_name":"stdout","time":4917.718996419,"data":"step   6860800  sps   78.8  return    72.92  x  2266.8  flag 1.00  kl 0.0034\n"}
+,{"stream_name":"stdout","time":4968.372739662,"data":"step   6864896  sps   78.8  return    72.60  x  2257.2  flag 0.99  kl 0.0024\n"}
+,{"stream_name":"stdout","time":5019.83102483,"data":"step   6868992  sps   78.8  return    72.60  x  2257.2  flag 0.99  kl 0.0034\n"}
+,{"stream_name":"stdout","time":5070.716177272,"data":"step   6873088  sps   78.8  return    72.62  x  2257.2  flag 0.99  kl 0.0036\n"}
+,{"stream_name":"stdout","time":5124.363632128,"data":"step   6877184  sps   78.8  return    72.62  x  2257.3  flag 0.99  kl 0.0028\n"}
+,{"stream_name":"stdout","time":5183.052369652,"data":"step   6881280  sps   78.7  return    72.96  x  2266.9  flag 1.00  kl 0.0028\n"}
+,{"stream_name":"stdout","time":5236.533840824,"data":"step   6885376  sps   78.7  return    72.96  x  2266.9  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":5290.480618777,"data":"step   6889472  sps   78.7  return    72.96  x  2266.9  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":5344.464550195,"data":"step   6893568  sps   78.6  return    72.95  x  2266.8  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":5397.08189869,"data":"step   6897664  sps   78.6  return    72.95  x  2266.8  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":5451.876081914,"data":"step   6901760  sps   78.6  return    72.94  x  2266.9  flag 1.00  kl 0.0035\n"}
+,{"stream_name":"stdout","time":5505.671183043,"data":"step   6905856  sps   78.5  return    72.94  x  2266.8  flag 1.00  kl 0.0034\n"}
+,{"stream_name":"stdout","time":5558.59200036,"data":"step   6909952  sps   78.5  return    72.93  x  2266.9  flag 1.00  kl 0.0032\n"}
+,{"stream_name":"stdout","time":5612.670561884,"data":"step   6914048  sps   78.5  return    72.93  x  2266.9  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":5670.592283731,"data":"step   6918144  sps   78.4  return    72.92  x  2266.9  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":5742.663979868,"data":"step   6922240  sps   78.1  return    72.89  x  2266.2  flag 0.99  kl 0.0029\n"}
+,{"stream_name":"stdout","time":5808.726152176,"data":"step   6926336  sps   77.9  return    72.90  x  2266.3  flag 0.99  kl 0.0029\n"}
+,{"stream_name":"stdout","time":5869.31532288,"data":"step   6930432  sps   77.8  return    72.90  x  2266.2  flag 0.99  kl 0.0029\n"}
+,{"stream_name":"stdout","time":5935.678363592,"data":"step   6934528  sps   77.6  return    72.91  x  2266.3  flag 0.99  kl 0.0030\n"}
+,{"stream_name":"stdout","time":5988.397630962,"data":"step   6938624  sps   77.6  return    72.92  x  2266.2  flag 0.99  kl 0.0023\n"}
+,{"stream_name":"stdout","time":6040.270794418,"data":"step   6942720  sps   77.6  return    72.96  x  2266.9  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":6090.771216183,"data":"step   6946816  sps   77.7  return    72.96  x  2266.9  flag 1.00  kl 0.0032\n"}
+,{"stream_name":"stdout","time":6142.170900985,"data":"step   6950912  sps   77.7  return    72.95  x  2266.8  flag 1.00  kl 0.0028\n"}
+,{"stream_name":"stdout","time":6191.768187624,"data":"step   6955008  sps   77.7  return    72.94  x  2266.7  flag 1.00  kl 0.0038\n"}
+,{"stream_name":"stdout","time":6242.247387655,"data":"step   6959104  sps   77.8  return    72.90  x  2266.1  flag 0.99  kl 0.0030\n"}
+,{"stream_name":"stdout","time":6292.06489478,"data":"step   6963200  sps   77.8  return    72.55  x  2255.9  flag 0.98  kl 0.0032\n"}
+,{"stream_name":"stdout","time":6340.599237358,"data":"step   6967296  sps   77.8  return    72.53  x  2255.9  flag 0.98  kl 0.0030\n"}
+,{"stream_name":"stdout","time":6389.762895361,"data":"step   6971392  sps   77.9  return    72.53  x  2255.9  flag 0.98  kl 0.0033\n"}
+,{"stream_name":"stdout","time":6440.317191927,"data":"step   6975488  sps   77.9  return    72.53  x  2256.0  flag 0.98  kl 0.0046\n"}
+,{"stream_name":"stdout","time":6490.370628938,"data":"step   6979584  sps   78.0  return    72.53  x  2255.8  flag 0.98  kl 0.0034\n"}
+,{"stream_name":"stdout","time":6540.583808396,"data":"step   6983680  sps   78.0  return    72.88  x  2266.0  flag 0.99  kl 0.0032\n"}
+,{"stream_name":"stdout","time":6590.164981036,"data":"step   6987776  sps   78.0  return    72.87  x  2265.9  flag 0.99  kl 0.0037\n"}
+,{"stream_name":"stdout","time":6639.088065237,"data":"step   6991872  sps   78.1  return    72.55  x  2256.3  flag 0.98  kl 0.0026\n"}
+,{"stream_name":"stdout","time":6690.538290817,"data":"step   6995968  sps   78.1  return    72.56  x  2256.3  flag 0.98  kl 0.0029\n"}
+,{"stream_name":"stdout","time":6741.171078819,"data":"step   7000064  sps   78.1  return    72.60  x  2257.1  flag 0.99  kl 0.0027\n"}
+,{"stream_name":"stdout","time":6762.890697501,"data":"[eval] step 7000064: flag_rate 1.00 x_pos [2268, 2267, 2265, 2268, 2267]\n"}
+,{"stream_name":"stdout","time":6810.387860391,"data":"step   7004160  sps   77.9  return    72.59  x  2257.1  flag 0.99  kl 0.0038\n"}
+,{"stream_name":"stdout","time":6856.782308238,"data":"step   7008256  sps   78.0  return    72.59  x  2256.9  flag 0.99  kl 0.0038\n"}
+,{"stream_name":"stdout","time":6903.97563184,"data":"step   7012352  sps   78.0  return    72.93  x  2266.6  flag 1.00  kl 0.0032\n"}
+,{"stream_name":"stdout","time":6951.298774884,"data":"step   7016448  sps   78.1  return    72.92  x  2266.7  flag 1.00  kl 0.0033\n"}
+,{"stream_name":"stdout","time":6998.588679126,"data":"step   7020544  sps   78.2  return    72.92  x  2266.5  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":7046.366467794,"data":"step   7024640  sps   78.2  return    72.94  x  2266.7  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":7092.972257824,"data":"step   7028736  sps   78.3  return    72.58  x  2256.5  flag 0.99  kl 0.0031\n"}
+,{"stream_name":"stdout","time":7140.43329186,"data":"step   7032832  sps   78.3  return    72.57  x  2256.5  flag 0.99  kl 0.0024\n"}
+,{"stream_name":"stdout","time":7187.862803684,"data":"step   7036928  sps   78.4  return    72.58  x  2256.4  flag 0.99  kl 0.0031\n"}
+,{"stream_name":"stdout","time":7235.581579822,"data":"step   7041024  sps   78.4  return    72.59  x  2256.6  flag 0.99  kl 0.0027\n"}
+,{"stream_name":"stdout","time":7282.3622825,"data":"step   7045120  sps   78.5  return    72.64  x  2258.0  flag 0.99  kl 0.0018\n"}
+,{"stream_name":"stdout","time":7329.790231839,"data":"step   7049216  sps   78.6  return    72.64  x  2258.0  flag 0.99  kl 0.0035\n"}
+,{"stream_name":"stdout","time":7378.214325165,"data":"step   7053312  sps   78.6  return    72.63  x  2257.9  flag 0.99  kl 0.0031\n"}
+,{"stream_name":"stdout","time":7425.011297858,"data":"step   7057408  sps   78.7  return    72.63  x  2257.9  flag 0.99  kl 0.0036\n"}
+,{"stream_name":"stdout","time":7471.784369296,"data":"step   7061504  sps   78.7  return    72.63  x  2258.1  flag 0.99  kl 0.0042\n"}
+,{"stream_name":"stdout","time":7519.175933458,"data":"step   7065600  sps   78.8  return    72.94  x  2266.9  flag 1.00  kl 0.0030\n"}
+,{"stream_name":"stdout","time":7565.596841384,"data":"step   7069696  sps   78.8  return    72.95  x  2267.0  flag 1.00  kl 0.0034\n"}
+,{"stream_name":"stdout","time":7612.730217591,"data":"step   7073792  sps   78.9  return    72.94  x  2267.1  flag 1.00  kl 0.0031\n"}
+,{"stream_name":"stdout","time":7658.595680204,"data":"step   7077888  sps   78.9  return    72.93  x  2267.1  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":7704.721740354,"data":"step   7081984  sps   79.0  return    72.91  x  2266.6  flag 1.00  kl 0.0030\n"}
+,{"stream_name":"stdout","time":7750.994965948,"data":"step   7086080  sps   79.1  return    72.92  x  2266.8  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":7797.402407206,"data":"step   7090176  sps   79.1  return    72.91  x  2266.6  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":7843.926349707,"data":"step   7094272  sps   79.2  return    72.92  x  2266.7  flag 1.00  kl 0.0028\n"}
+,{"stream_name":"stdout","time":7891.904318783,"data":"step   7098368  sps   79.2  return    72.94  x  2266.8  flag 1.00  kl 0.0032\n"}
+,{"stream_name":"stdout","time":7939.457853175,"data":"step   7102464  sps   79.3  return    72.94  x  2266.9  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":7985.780896702,"data":"step   7106560  sps   79.3  return    72.94  x  2266.9  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":8033.033037776,"data":"step   7110656  sps   79.4  return    72.95  x  2267.2  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":8079.195276049,"data":"step   7114752  sps   79.4  return    72.96  x  2267.1  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":8127.07888638,"data":"step   7118848  sps   79.5  return    72.96  x  2267.0  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":8175.115104631,"data":"step   7122944  sps   79.5  return    72.96  x  2266.9  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":8223.590259655,"data":"step   7127040  sps   79.5  return    72.92  x  2266.3  flag 0.99  kl 0.0030\n"}
+,{"stream_name":"stdout","time":8275.589042024,"data":"step   7131136  sps   79.5  return    72.92  x  2266.3  flag 0.99  kl 0.0028\n"}
+,{"stream_name":"stdout","time":8326.982255591,"data":"step   7135232  sps   79.5  return    72.92  x  2266.4  flag 0.99  kl 0.0030\n"}
+,{"stream_name":"stdout","time":8378.067849915,"data":"step   7139328  sps   79.5  return    72.92  x  2266.3  flag 0.99  kl 0.0024\n"}
+,{"stream_name":"stdout","time":8427.603188152,"data":"step   7143424  sps   79.5  return    72.92  x  2266.4  flag 0.99  kl 0.0029\n"}
+,{"stream_name":"stdout","time":8476.668473164,"data":"step   7147520  sps   79.6  return    72.96  x  2267.2  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":8525.203682426,"data":"step   7151616  sps   79.6  return    72.96  x  2267.2  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":8574.442988071,"data":"step   7155712  sps   79.6  return    72.96  x  2267.2  flag 1.00  kl 0.0034\n"}
+,{"stream_name":"stdout","time":8624.438247318,"data":"step   7159808  sps   79.6  return    72.97  x  2267.3  flag 1.00  kl 0.0022\n"}
+,{"stream_name":"stdout","time":8674.649040908,"data":"step   7163904  sps   79.6  return    72.98  x  2267.3  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":8722.735272038,"data":"step   7168000  sps   79.7  return    72.97  x  2267.2  flag 1.00  kl 0.0022\n"}
+,{"stream_name":"stdout","time":8771.17542932,"data":"step   7172096  sps   79.7  return    72.97  x  2267.2  flag 1.00  kl 0.0022\n"}
+,{"stream_name":"stdout","time":8819.502342875,"data":"step   7176192  sps   79.7  return    72.97  x  2267.2  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":8866.246301599,"data":"step   7180288  sps   79.8  return    72.97  x  2267.2  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":8913.84832087,"data":"step   7184384  sps   79.8  return    72.96  x  2267.0  flag 1.00  kl 0.0021\n"}
+,{"stream_name":"stdout","time":8961.352061673,"data":"step   7188480  sps   79.9  return    72.88  x  2265.1  flag 0.99  kl 0.0021\n"}
+,{"stream_name":"stdout","time":9007.602546219,"data":"step   7192576  sps   79.9  return    72.88  x  2265.1  flag 0.99  kl 0.0022\n"}
+,{"stream_name":"stdout","time":9056.437816852,"data":"step   7196672  sps   79.9  return    72.78  x  2262.5  flag 0.98  kl 0.0020\n"}
+,{"stream_name":"stdout","time":9104.322263866,"data":"step   7200768  sps   80.0  return    72.78  x  2262.4  flag 0.98  kl 0.0026\n"}
+,{"stream_name":"stdout","time":9150.051811284,"data":"step   7204864  sps   80.0  return    72.84  x  2264.1  flag 0.99  kl 0.0022\n"}
+,{"stream_name":"stdout","time":9196.257338534,"data":"step   7208960  sps   80.0  return    72.84  x  2263.8  flag 0.99  kl 0.0023\n"}
+,{"stream_name":"stdout","time":9243.739059345,"data":"step   7213056  sps   80.1  return    72.83  x  2263.8  flag 0.99  kl 0.0029\n"}
+,{"stream_name":"stdout","time":9291.847773131,"data":"step   7217152  sps   80.1  return    72.93  x  2266.3  flag 1.00  kl 0.0021\n"}
+,{"stream_name":"stdout","time":9340.496465139,"data":"step   7221248  sps   80.1  return    72.93  x  2266.4  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":9390.465877279,"data":"step   7225344  sps   80.1  return    72.96  x  2267.0  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":9438.366999945,"data":"step   7229440  sps   80.2  return    72.96  x  2267.2  flag 1.00  kl 0.0018\n"}
+,{"stream_name":"stdout","time":9488.050762723,"data":"step   7233536  sps   80.2  return    72.97  x  2267.3  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":9536.241906026,"data":"step   7237632  sps   80.2  return    72.97  x  2267.3  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":9583.67689122,"data":"step   7241728  sps   80.2  return    72.97  x  2267.2  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":9631.749768926,"data":"step   7245824  sps   80.3  return    72.81  x  2263.1  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":9680.833749032,"data":"step   7249920  sps   80.3  return    72.80  x  2262.7  flag 0.99  kl 0.0021\n"}
+,{"stream_name":"stdout","time":9728.423310031,"data":"step   7254016  sps   80.3  return    72.74  x  2261.6  flag 0.98  kl 0.0031\n"}
+,{"stream_name":"stdout","time":9777.061156436,"data":"step   7258112  sps   80.3  return    72.73  x  2261.5  flag 0.98  kl 0.0023\n"}
+,{"stream_name":"stdout","time":9825.11594633,"data":"step   7262208  sps   80.4  return    72.73  x  2261.5  flag 0.98  kl 0.0022\n"}
+,{"stream_name":"stdout","time":9872.824145481,"data":"step   7266304  sps   80.4  return    72.88  x  2265.5  flag 0.99  kl 0.0022\n"}
+,{"stream_name":"stdout","time":9922.763642724,"data":"step   7270400  sps   80.4  return    72.89  x  2265.7  flag 0.99  kl 0.0025\n"}
+,{"stream_name":"stdout","time":9972.777758019,"data":"step   7274496  sps   80.4  return    72.94  x  2266.8  flag 1.00  kl 0.0021\n"}
+,{"stream_name":"stdout","time":10020.812199025,"data":"step   7278592  sps   80.4  return    72.89  x  2265.7  flag 0.99  kl 0.0029\n"}
+,{"stream_name":"stdout","time":10068.68543778,"data":"step   7282688  sps   80.5  return    72.89  x  2265.7  flag 0.99  kl 0.0027\n"}
+,{"stream_name":"stdout","time":10116.884611761,"data":"step   7286784  sps   80.5  return    72.88  x  2265.4  flag 0.99  kl 0.0028\n"}
+,{"stream_name":"stdout","time":10163.784824792,"data":"step   7290880  sps   80.5  return    72.88  x  2265.4  flag 0.99  kl 0.0025\n"}
+,{"stream_name":"stdout","time":10211.233700945,"data":"step   7294976  sps   80.5  return    72.88  x  2265.4  flag 0.99  kl 0.0022\n"}
+,{"stream_name":"stdout","time":10257.71654815,"data":"step   7299072  sps   80.6  return    72.57  x  2255.9  flag 0.99  kl 0.0025\n"}
+,{"stream_name":"stdout","time":10302.792552533,"data":"step   7303168  sps   80.6  return    72.55  x  2255.8  flag 0.98  kl 0.0023\n"}
+,{"stream_name":"stdout","time":10348.722628506,"data":"step   7307264  sps   80.7  return    72.56  x  2256.1  flag 0.98  kl 0.0027\n"}
+,{"stream_name":"stdout","time":10395.455870833,"data":"step   7311360  sps   80.7  return    72.56  x  2255.9  flag 0.98  kl 0.0022\n"}
+,{"stream_name":"stdout","time":10440.096208356,"data":"step   7315456  sps   80.7  return    72.55  x  2255.9  flag 0.98  kl 0.0026\n"}
+,{"stream_name":"stdout","time":10485.106196227,"data":"step   7319552  sps   80.8  return    72.91  x  2266.4  flag 0.99  kl 0.0028\n"}
+,{"stream_name":"stdout","time":10531.580778393,"data":"step   7323648  sps   80.8  return    72.94  x  2266.8  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":10576.015422971,"data":"step   7327744  sps   80.9  return    72.93  x  2266.8  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":10622.663313718,"data":"step   7331840  sps   80.9  return    72.94  x  2267.0  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":10668.411837973,"data":"step   7335936  sps   80.9  return    72.94  x  2266.8  flag 1.00  kl 0.0028\n"}
+,{"stream_name":"stdout","time":10714.643154041,"data":"step   7340032  sps   81.0  return    72.93  x  2266.7  flag 1.00  kl 0.0036\n"}
+,{"stream_name":"stdout","time":10761.178829826,"data":"step   7344128  sps   81.0  return    72.94  x  2266.7  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":10808.213868307,"data":"step   7348224  sps   81.0  return    72.94  x  2266.7  flag 1.00  kl 0.0021\n"}
+,{"stream_name":"stdout","time":10854.908784827,"data":"step   7352320  sps   81.1  return    72.88  x  2265.4  flag 0.99  kl 0.0024\n"}
+,{"stream_name":"stdout","time":10901.443715443,"data":"step   7356416  sps   81.1  return    72.89  x  2265.7  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":10947.804962334,"data":"step   7360512  sps   81.1  return    72.84  x  2264.7  flag 0.98  kl 0.0034\n"}
+,{"stream_name":"stdout","time":10994.746468731,"data":"step   7364608  sps   81.2  return    72.73  x  2261.8  flag 0.97  kl 0.0023\n"}
+,{"stream_name":"stdout","time":11040.91708188,"data":"step   7368704  sps   81.2  return    72.79  x  2263.0  flag 0.98  kl 0.0022\n"}
+,{"stream_name":"stdout","time":11087.657630859,"data":"step   7372800  sps   81.2  return    72.79  x  2263.0  flag 0.98  kl 0.0022\n"}
+,{"stream_name":"stdout","time":11134.054259023,"data":"step   7376896  sps   81.2  return    72.78  x  2262.6  flag 0.98  kl 0.0026\n"}
+,{"stream_name":"stdout","time":11180.045069423,"data":"step   7380992  sps   81.3  return    72.82  x  2263.3  flag 0.99  kl 0.0029\n"}
+,{"stream_name":"stdout","time":11225.340162752,"data":"step   7385088  sps   81.3  return    72.93  x  2266.3  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":11270.646759474,"data":"step   7389184  sps   81.4  return    72.93  x  2266.2  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":11316.180743639,"data":"step   7393280  sps   81.4  return    72.95  x  2266.7  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":11361.546454522,"data":"step   7397376  sps   81.4  return    72.95  x  2266.8  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":11407.438448225,"data":"step   7401472  sps   81.5  return    72.95  x  2266.9  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":11453.523370795,"data":"step   7405568  sps   81.5  return    72.95  x  2266.9  flag 1.00  kl 0.0035\n"}
+,{"stream_name":"stdout","time":11500.343469446,"data":"step   7409664  sps   81.5  return    72.96  x  2267.0  flag 1.00  kl 0.0031\n"}
+,{"stream_name":"stdout","time":11546.705894931,"data":"step   7413760  sps   81.5  return    72.96  x  2267.0  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":11593.053652729,"data":"step   7417856  sps   81.6  return    72.96  x  2267.0  flag 1.00  kl 0.0031\n"}
+,{"stream_name":"stdout","time":11639.380286996,"data":"step   7421952  sps   81.6  return    72.96  x  2266.8  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":11686.193146944,"data":"step   7426048  sps   81.6  return    72.94  x  2266.4  flag 1.00  kl 0.0026\n"}
+,{"stream_name":"stdout","time":11733.153342943,"data":"step   7430144  sps   81.6  return    72.94  x  2266.4  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":11780.775485924,"data":"step   7434240  sps   81.7  return    72.91  x  2265.7  flag 1.00  kl 0.0021\n"}
+,{"stream_name":"stdout","time":11830.073786879,"data":"step   7438336  sps   81.7  return    72.90  x  2265.3  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":11876.577340891,"data":"step   7442432  sps   81.7  return    72.91  x  2265.6  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":11921.870636261,"data":"step   7446528  sps   81.7  return    72.92  x  2265.8  flag 1.00  kl 0.0018\n"}
+,{"stream_name":"stdout","time":11967.587809843,"data":"step   7450624  sps   81.8  return    72.91  x  2265.4  flag 1.00  kl 0.0035\n"}
+,{"stream_name":"stdout","time":12013.400243218,"data":"step   7454720  sps   81.8  return    72.87  x  2265.5  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":12059.937135485,"data":"step   7458816  sps   81.8  return    72.88  x  2265.9  flag 1.00  kl 0.0030\n"}
+,{"stream_name":"stdout","time":12106.548079133,"data":"step   7462912  sps   81.8  return    72.53  x  2255.7  flag 0.99  kl 0.0029\n"}
+,{"stream_name":"stdout","time":12152.644980909,"data":"step   7467008  sps   81.9  return    72.51  x  2255.2  flag 0.99  kl 0.0024\n"}
+,{"stream_name":"stdout","time":12198.434314812,"data":"step   7471104  sps   81.9  return    72.52  x  2255.6  flag 0.99  kl 0.0029\n"}
+,{"stream_name":"stdout","time":12243.211519775,"data":"step   7475200  sps   81.9  return    72.57  x  2255.8  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":12289.349652838,"data":"step   7479296  sps   82.0  return    72.58  x  2255.8  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":12334.137012706,"data":"step   7483392  sps   82.0  return    72.92  x  2265.9  flag 1.00  kl 0.0029\n"}
+,{"stream_name":"stdout","time":12380.247110088,"data":"step   7487488  sps   82.0  return    72.94  x  2266.3  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":12427.64806257,"data":"step   7491584  sps   82.0  return    72.94  x  2266.5  flag 1.00  kl 0.0022\n"}
+,{"stream_name":"stdout","time":12474.973888507,"data":"step   7495680  sps   82.1  return    72.93  x  2266.2  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":12521.024610833,"data":"step   7499776  sps   82.1  return    72.92  x  2266.1  flag 1.00  kl 0.0022\n"}
+,{"stream_name":"stdout","time":12567.031371674,"data":"step   7503872  sps   82.1  return    72.56  x  2255.9  flag 0.98  kl 0.0023\n"}
+,{"stream_name":"stdout","time":12586.300774436,"data":"[eval] step 7503872: flag_rate 1.00 x_pos [2267, 2267, 2267, 2267, 2266]\n"}
+,{"stream_name":"stdout","time":12632.662296852,"data":"step   7507968  sps   82.0  return    72.55  x  2255.6  flag 0.98  kl 0.0022\n"}
+,{"stream_name":"stdout","time":12678.95170024,"data":"step   7512064  sps   82.0  return    72.54  x  2255.5  flag 0.98  kl 0.0021\n"}
+,{"stream_name":"stdout","time":12724.271196493,"data":"step   7516160  sps   82.1  return    72.56  x  2256.0  flag 0.98  kl 0.0033\n"}
+,{"stream_name":"stdout","time":12769.902165225,"data":"step   7520256  sps   82.1  return    72.55  x  2255.8  flag 0.98  kl 0.0023\n"}
+,{"stream_name":"stdout","time":12816.481919643,"data":"step   7524352  sps   82.1  return    72.91  x  2265.7  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":12862.068280735,"data":"step   7528448  sps   82.1  return    72.91  x  2265.3  flag 1.00  kl 0.0027\n"}
+,{"stream_name":"stdout","time":12907.695823499,"data":"step   7532544  sps   82.2  return    72.91  x  2265.4  flag 1.00  kl 0.0021\n"}
+,{"stream_name":"stdout","time":12954.055392349,"data":"step   7536640  sps   82.2  return    72.91  x  2265.3  flag 1.00  kl 0.0032\n"}
+,{"stream_name":"stdout","time":13000.626631255,"data":"step   7540736  sps   82.2  return    72.90  x  2265.2  flag 1.00  kl 0.0028\n"}
+,{"stream_name":"stdout","time":13048.101321381,"data":"step   7544832  sps   82.2  return    72.75  x  2261.1  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":13096.825088847,"data":"step   7548928  sps   82.2  return    72.77  x  2261.7  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":13143.603430533,"data":"step   7553024  sps   82.3  return    72.77  x  2261.7  flag 0.99  kl 0.0028\n"}
+,{"stream_name":"stdout","time":13189.395850684,"data":"step   7557120  sps   82.3  return    72.77  x  2261.7  flag 0.99  kl 0.0025\n"}
+,{"stream_name":"stdout","time":13235.660579641,"data":"step   7561216  sps   82.3  return    72.92  x  2266.2  flag 1.00  kl 0.0034\n"}
+,{"stream_name":"stdout","time":13282.562817064,"data":"step   7565312  sps   82.3  return    72.93  x  2266.5  flag 1.00  kl 0.0020\n"}
+,{"stream_name":"stdout","time":13328.299533172,"data":"step   7569408  sps   82.3  return    72.93  x  2266.4  flag 1.00  kl 0.0022\n"}
+,{"stream_name":"stdout","time":13374.965008733,"data":"step   7573504  sps   82.4  return    72.93  x  2266.4  flag 1.00  kl 0.0020\n"}
+,{"stream_name":"stdout","time":13422.270440908,"data":"step   7577600  sps   82.4  return    72.95  x  2266.7  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":13467.983288004,"data":"step   7581696  sps   82.4  return    72.91  x  2266.1  flag 0.99  kl 0.0027\n"}
+,{"stream_name":"stdout","time":13513.595409623,"data":"step   7585792  sps   82.4  return    72.91  x  2266.1  flag 0.99  kl 0.0025\n"}
+,{"stream_name":"stdout","time":13559.845310758,"data":"step   7589888  sps   82.5  return    72.92  x  2266.2  flag 0.99  kl 0.0026\n"}
+,{"stream_name":"stdout","time":13605.847076505,"data":"step   7593984  sps   82.5  return    72.92  x  2266.1  flag 0.99  kl 0.0022\n"}
+,{"stream_name":"stdout","time":13651.821416449,"data":"step   7598080  sps   82.5  return    72.92  x  2266.4  flag 0.99  kl 0.0024\n"}
+,{"stream_name":"stdout","time":13701.634615239,"data":"step   7602176  sps   82.5  return    72.95  x  2266.7  flag 1.00  kl 0.0019\n"}
+,{"stream_name":"stdout","time":13750.867200844,"data":"step   7606272  sps   82.5  return    72.84  x  2263.9  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":13796.07446201,"data":"step   7610368  sps   82.5  return    72.84  x  2263.7  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":13844.019655015,"data":"step   7614464  sps   82.5  return    72.68  x  2259.6  flag 0.98  kl 0.0018\n"}
+,{"stream_name":"stdout","time":13890.170014668,"data":"step   7618560  sps   82.6  return    72.68  x  2259.6  flag 0.98  kl 0.0021\n"}
+,{"stream_name":"stdout","time":13936.087489592,"data":"step   7622656  sps   82.6  return    72.68  x  2259.6  flag 0.98  kl 0.0022\n"}
+,{"stream_name":"stdout","time":13982.821472619,"data":"step   7626752  sps   82.6  return    72.80  x  2262.6  flag 0.99  kl 0.0021\n"}
+,{"stream_name":"stdout","time":14028.625126022,"data":"step   7630848  sps   82.6  return    72.95  x  2266.7  flag 1.00  kl 0.0019\n"}
+,{"stream_name":"stdout","time":14074.415423598,"data":"step   7634944  sps   82.6  return    72.95  x  2266.4  flag 1.00  kl 0.0017\n"}
+,{"stream_name":"stdout","time":14120.739303971,"data":"step   7639040  sps   82.7  return    72.87  x  2264.5  flag 0.99  kl 0.0025\n"}
+,{"stream_name":"stdout","time":14167.094392984,"data":"step   7643136  sps   82.7  return    72.87  x  2264.5  flag 0.99  kl 0.0014\n"}
+,{"stream_name":"stdout","time":14214.529152037,"data":"step   7647232  sps   82.7  return    72.78  x  2263.0  flag 0.97  kl 0.0024\n"}
+,{"stream_name":"stdout","time":14261.702973834,"data":"step   7651328  sps   82.7  return    72.78  x  2263.1  flag 0.97  kl 0.0017\n"}
+,{"stream_name":"stdout","time":14309.724456776,"data":"step   7655424  sps   82.7  return    72.78  x  2263.1  flag 0.97  kl 0.0027\n"}
+,{"stream_name":"stdout","time":14356.995735496,"data":"step   7659520  sps   82.7  return    72.81  x  2264.1  flag 0.97  kl 0.0024\n"}
+,{"stream_name":"stdout","time":14404.284099857,"data":"step   7663616  sps   82.7  return    72.89  x  2265.6  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":14451.321391625,"data":"step   7667712  sps   82.8  return    72.89  x  2265.6  flag 0.99  kl 0.0018\n"}
+,{"stream_name":"stdout","time":14499.743334122,"data":"step   7671808  sps   82.8  return    72.90  x  2265.5  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":14546.727999093,"data":"step   7675904  sps   82.8  return    72.90  x  2265.6  flag 0.99  kl 0.0023\n"}
+,{"stream_name":"stdout","time":14595.591514134,"data":"step   7680000  sps   82.8  return    72.59  x  2256.0  flag 0.99  kl 0.0013\n"}
+,{"stream_name":"stdout","time":14643.500654888,"data":"step   7684096  sps   82.8  return    72.59  x  2256.0  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":14691.419496091,"data":"step   7688192  sps   82.8  return    72.59  x  2256.0  flag 0.99  kl 0.0022\n"}
+,{"stream_name":"stdout","time":14738.645052391,"data":"step   7692288  sps   82.8  return    72.59  x  2255.9  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":14785.349224522,"data":"step   7696384  sps   82.8  return    72.40  x  2251.2  flag 0.97  kl 0.0015\n"}
+,{"stream_name":"stdout","time":14831.435846294,"data":"step   7700480  sps   82.8  return    72.76  x  2261.7  flag 0.98  kl 0.0015\n"}
+,{"stream_name":"stdout","time":14878.235586006,"data":"step   7704576  sps   82.9  return    72.72  x  2261.1  flag 0.97  kl 0.0016\n"}
+,{"stream_name":"stdout","time":14924.255126015,"data":"step   7708672  sps   82.9  return    72.68  x  2260.4  flag 0.96  kl 0.0015\n"}
+,{"stream_name":"stdout","time":14969.974229042,"data":"step   7712768  sps   82.9  return    72.32  x  2250.1  flag 0.95  kl 0.0012\n"}
+,{"stream_name":"stdout","time":15015.735195508,"data":"step   7716864  sps   82.9  return    72.52  x  2254.9  flag 0.97  kl 0.0020\n"}
+,{"stream_name":"stdout","time":15061.325632984,"data":"step   7720960  sps   82.9  return    72.52  x  2254.9  flag 0.97  kl 0.0015\n"}
+,{"stream_name":"stdout","time":15108.964430166,"data":"step   7725056  sps   83.0  return    71.88  x  2236.0  flag 0.96  kl 0.0018\n"}
+,{"stream_name":"stdout","time":15155.595821006,"data":"step   7729152  sps   83.0  return    71.92  x  2236.6  flag 0.97  kl 0.0017\n"}
+,{"stream_name":"stdout","time":15202.888670778,"data":"step   7733248  sps   83.0  return    72.27  x  2247.0  flag 0.98  kl 0.0022\n"}
+,{"stream_name":"stdout","time":15248.467250501,"data":"step   7737344  sps   83.0  return    72.27  x  2247.0  flag 0.98  kl 0.0021\n"}
+,{"stream_name":"stdout","time":15295.463209881,"data":"step   7741440  sps   83.0  return    72.36  x  2249.2  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":15340.977721515,"data":"step   7745536  sps   83.0  return    72.94  x  2266.4  flag 1.00  kl 0.0016\n"}
+,{"stream_name":"stdout","time":15386.341430415,"data":"step   7749632  sps   83.1  return    72.93  x  2266.3  flag 1.00  kl 0.0016\n"}
+,{"stream_name":"stdout","time":15433.72693745,"data":"step   7753728  sps   83.1  return    72.58  x  2256.1  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":15480.981353221,"data":"step   7757824  sps   83.1  return    72.45  x  2252.4  flag 0.98  kl 0.0011\n"}
+,{"stream_name":"stdout","time":15527.78713577,"data":"step   7761920  sps   83.1  return    72.46  x  2252.6  flag 0.98  kl 0.0019\n"}
+,{"stream_name":"stdout","time":15575.616499663,"data":"step   7766016  sps   83.1  return    72.46  x  2252.6  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":15623.001172583,"data":"step   7770112  sps   83.1  return    72.46  x  2252.8  flag 0.98  kl 0.0024\n"}
+,{"stream_name":"stdout","time":15669.583272392,"data":"step   7774208  sps   83.1  return    72.81  x  2262.9  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":15716.265096204,"data":"step   7778304  sps   83.1  return    72.96  x  2266.7  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":15762.822590355,"data":"step   7782400  sps   83.2  return    72.95  x  2266.7  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":15809.036676432,"data":"step   7786496  sps   83.2  return    72.96  x  2266.7  flag 1.00  kl 0.0018\n"}
+,{"stream_name":"stdout","time":15854.352941926,"data":"step   7790592  sps   83.2  return    72.92  x  2266.1  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":15901.720519174,"data":"step   7794688  sps   83.2  return    72.91  x  2266.1  flag 0.99  kl 0.0016\n"}
+,{"stream_name":"stdout","time":15948.112559991,"data":"step   7798784  sps   83.2  return    72.91  x  2265.8  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":15997.232790159,"data":"step   7802880  sps   83.2  return    72.90  x  2265.7  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":16046.079473268,"data":"step   7806976  sps   83.2  return    72.90  x  2265.6  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":16093.706662575,"data":"step   7811072  sps   83.2  return    72.94  x  2266.2  flag 1.00  kl 0.0017\n"}
+,{"stream_name":"stdout","time":16140.269249265,"data":"step   7815168  sps   83.2  return    72.95  x  2266.5  flag 1.00  kl 0.0025\n"}
+,{"stream_name":"stdout","time":16186.989254193,"data":"step   7819264  sps   83.3  return    72.95  x  2266.6  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":16233.982970147,"data":"step   7823360  sps   83.3  return    72.95  x  2266.6  flag 1.00  kl 0.0013\n"}
+,{"stream_name":"stdout","time":16279.847445729,"data":"step   7827456  sps   83.3  return    72.92  x  2266.1  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":16328.022440097,"data":"step   7831552  sps   83.3  return    72.92  x  2266.1  flag 0.99  kl 0.0018\n"}
+,{"stream_name":"stdout","time":16374.683158189,"data":"step   7835648  sps   83.3  return    72.92  x  2266.1  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":16420.037457864,"data":"step   7839744  sps   83.3  return    72.92  x  2266.1  flag 0.99  kl 0.0022\n"}
+,{"stream_name":"stdout","time":16466.369056633,"data":"step   7843840  sps   83.3  return    72.95  x  2266.7  flag 1.00  kl 0.0023\n"}
+,{"stream_name":"stdout","time":16512.885946589,"data":"step   7847936  sps   83.4  return    72.83  x  2263.4  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":16558.536353521,"data":"step   7852032  sps   83.4  return    72.83  x  2263.4  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":16605.273932067,"data":"step   7856128  sps   83.4  return    72.82  x  2263.1  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":16653.080979222,"data":"step   7860224  sps   83.4  return    72.82  x  2263.2  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":16701.010597665,"data":"step   7864320  sps   83.4  return    72.91  x  2265.6  flag 1.00  kl 0.0022\n"}
+,{"stream_name":"stdout","time":16749.643350053,"data":"step   7868416  sps   83.4  return    72.89  x  2265.3  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":16797.022515295,"data":"step   7872512  sps   83.4  return    72.89  x  2265.5  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":16843.001802008,"data":"step   7876608  sps   83.4  return    72.89  x  2265.4  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":16890.835609745,"data":"step   7880704  sps   83.4  return    72.89  x  2265.4  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":16937.08995754,"data":"step   7884800  sps   83.4  return    72.89  x  2265.3  flag 0.99  kl 0.0022\n"}
+,{"stream_name":"stdout","time":16982.565760913,"data":"step   7888896  sps   83.5  return    72.94  x  2266.3  flag 1.00  kl 0.0021\n"}
+,{"stream_name":"stdout","time":17030.089409825,"data":"step   7892992  sps   83.5  return    72.60  x  2256.3  flag 0.99  kl 0.0009\n"}
+,{"stream_name":"stdout","time":17075.917319315,"data":"step   7897088  sps   83.5  return    72.60  x  2256.3  flag 0.99  kl 0.0014\n"}
+,{"stream_name":"stdout","time":17121.933080193,"data":"step   7901184  sps   83.5  return    72.60  x  2256.3  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":17168.258307871,"data":"step   7905280  sps   83.5  return    72.60  x  2256.3  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":17215.014496947,"data":"step   7909376  sps   83.5  return    72.57  x  2256.0  flag 0.98  kl 0.0012\n"}
+,{"stream_name":"stdout","time":17261.810834375,"data":"step   7913472  sps   83.5  return    72.57  x  2256.0  flag 0.98  kl 0.0017\n"}
+,{"stream_name":"stdout","time":17307.991691922,"data":"step   7917568  sps   83.6  return    72.57  x  2255.9  flag 0.98  kl 0.0019\n"}
+,{"stream_name":"stdout","time":17353.349591165,"data":"step   7921664  sps   83.6  return    72.57  x  2256.1  flag 0.98  kl 0.0015\n"}
+,{"stream_name":"stdout","time":17399.089161965,"data":"step   7925760  sps   83.6  return    72.58  x  2256.3  flag 0.98  kl 0.0019\n"}
+,{"stream_name":"stdout","time":17445.098833892,"data":"step   7929856  sps   83.6  return    72.96  x  2266.7  flag 1.00  kl 0.0022\n"}
+,{"stream_name":"stdout","time":17491.560560802,"data":"step   7933952  sps   83.6  return    72.28  x  2246.6  flag 0.99  kl 0.0013\n"}
+,{"stream_name":"stdout","time":17537.107159059,"data":"step   7938048  sps   83.6  return    72.28  x  2246.6  flag 0.99  kl 0.0011\n"}
+,{"stream_name":"stdout","time":17582.037831423,"data":"step   7942144  sps   83.7  return    72.28  x  2246.6  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":17627.44507012,"data":"step   7946240  sps   83.7  return    72.25  x  2246.0  flag 0.98  kl 0.0016\n"}
+,{"stream_name":"stdout","time":17673.895142486,"data":"step   7950336  sps   83.7  return    72.25  x  2246.0  flag 0.98  kl 0.0020\n"}
+,{"stream_name":"stdout","time":17720.714310534,"data":"step   7954432  sps   83.7  return    72.93  x  2266.4  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":17767.917751157,"data":"step   7958528  sps   83.7  return    72.93  x  2266.5  flag 0.99  kl 0.0018\n"}
+,{"stream_name":"stdout","time":17813.932509684,"data":"step   7962624  sps   83.7  return    72.97  x  2267.2  flag 1.00  kl 0.0018\n"}
+,{"stream_name":"stdout","time":17859.908449565,"data":"step   7966720  sps   83.7  return    72.93  x  2266.5  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":17905.613460865,"data":"step   7970816  sps   83.7  return    72.94  x  2266.7  flag 0.99  kl 0.0016\n"}
+,{"stream_name":"stdout","time":17951.760901817,"data":"step   7974912  sps   83.8  return    72.94  x  2266.6  flag 0.99  kl 0.0023\n"}
+,{"stream_name":"stdout","time":17997.82581759,"data":"step   7979008  sps   83.8  return    72.94  x  2266.6  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":18044.523001381,"data":"step   7983104  sps   83.8  return    72.94  x  2266.7  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":18091.782951781,"data":"step   7987200  sps   83.8  return    72.98  x  2267.4  flag 1.00  kl 0.0024\n"}
+,{"stream_name":"stdout","time":18137.398714069,"data":"step   7991296  sps   83.8  return    72.98  x  2267.4  flag 1.00  kl 0.0019\n"}
+,{"stream_name":"stdout","time":18184.412371516,"data":"step   7995392  sps   83.8  return    72.98  x  2267.6  flag 1.00  kl 0.0025\n"}
+,{"stream_name":"stdout","time":18232.661282212,"data":"step   7999488  sps   83.8  return    72.99  x  2267.6  flag 1.00  kl 0.0021\n"}
+,{"stream_name":"stdout","time":18278.474739915,"data":"step   8003584  sps   83.8  return    72.99  x  2267.6  flag 1.00  kl 0.0015\n"}
+,{"stream_name":"stdout","time":18297.937705987,"data":"[eval] step 8003584: flag_rate 1.00 x_pos [2268, 2267, 2268, 2268, 2268]\n"}
+,{"stream_name":"stdout","time":18343.825621652,"data":"step   8007680  sps   83.8  return    72.99  x  2267.6  flag 1.00  kl 0.0017\n"}
+,{"stream_name":"stdout","time":18390.291601113,"data":"step   8011776  sps   83.8  return    72.99  x  2267.7  flag 1.00  kl 0.0018\n"}
+,{"stream_name":"stdout","time":18436.29463052,"data":"step   8015872  sps   83.8  return    72.99  x  2267.7  flag 1.00  kl 0.0022\n"}
+,{"stream_name":"stdout","time":18482.571106155,"data":"step   8019968  sps   83.8  return    72.95  x  2267.1  flag 0.99  kl 0.0023\n"}
+,{"stream_name":"stdout","time":18528.999313469,"data":"step   8024064  sps   83.8  return    72.95  x  2267.1  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":18574.511876049,"data":"step   8028160  sps   83.8  return    72.95  x  2267.1  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":18620.945250785,"data":"step   8032256  sps   83.8  return    72.91  x  2266.2  flag 0.98  kl 0.0016\n"}
+,{"stream_name":"stdout","time":18668.718889527,"data":"step   8036352  sps   83.8  return    72.52  x  2254.3  flag 0.98  kl 0.0009\n"}
+,{"stream_name":"stdout","time":18715.64146153,"data":"step   8040448  sps   83.8  return    72.42  x  2252.0  flag 0.97  kl 0.0012\n"}
+,{"stream_name":"stdout","time":18761.706452692,"data":"step   8044544  sps   83.9  return    72.42  x  2251.9  flag 0.97  kl 0.0017\n"}
+,{"stream_name":"stdout","time":18807.046960697,"data":"step   8048640  sps   83.9  return    72.42  x  2251.8  flag 0.97  kl 0.0021\n"}
+,{"stream_name":"stdout","time":18852.1688414,"data":"step   8052736  sps   83.9  return    72.13  x  2243.0  flag 0.97  kl 0.0009\n"}
+,{"stream_name":"stdout","time":18896.903566124,"data":"step   8056832  sps   83.9  return    72.55  x  2255.2  flag 0.98  kl 0.0013\n"}
+,{"stream_name":"stdout","time":18943.534173419,"data":"step   8060928  sps   83.9  return    72.61  x  2257.2  flag 0.98  kl 0.0018\n"}
+,{"stream_name":"stdout","time":18990.192487777,"data":"step   8065024  sps   83.9  return    72.59  x  2257.0  flag 0.97  kl 0.0012\n"}
+,{"stream_name":"stdout","time":19036.335214507,"data":"step   8069120  sps   83.9  return    72.91  x  2266.5  flag 0.98  kl 0.0015\n"}
+,{"stream_name":"stdout","time":19084.261645904,"data":"step   8073216  sps   83.9  return    72.91  x  2266.5  flag 0.98  kl 0.0015\n"}
+,{"stream_name":"stdout","time":19130.825315908,"data":"step   8077312  sps   84.0  return    72.95  x  2267.0  flag 0.99  kl 0.0018\n"}
+,{"stream_name":"stdout","time":19176.251566415,"data":"step   8081408  sps   84.0  return    72.98  x  2267.3  flag 1.00  kl 0.0019\n"}
+,{"stream_name":"stdout","time":19222.479525713,"data":"step   8085504  sps   84.0  return    72.53  x  2254.7  flag 0.98  kl 0.0009\n"}
+,{"stream_name":"stdout","time":19269.252659963,"data":"step   8089600  sps   84.0  return    72.52  x  2254.4  flag 0.98  kl 0.0016\n"}
+,{"stream_name":"stdout","time":19314.413995938,"data":"step   8093696  sps   84.0  return    72.52  x  2254.3  flag 0.98  kl 0.0019\n"}
+,{"stream_name":"stdout","time":19360.670479877,"data":"step   8097792  sps   84.0  return    72.48  x  2253.9  flag 0.97  kl 0.0011\n"}
+,{"stream_name":"stdout","time":19407.299596475,"data":"step   8101888  sps   84.0  return    72.83  x  2264.1  flag 0.98  kl 0.0022\n"}
+,{"stream_name":"stdout","time":19453.213606599,"data":"step   8105984  sps   84.0  return    72.93  x  2266.5  flag 0.99  kl 0.0018\n"}
+,{"stream_name":"stdout","time":19498.940895288,"data":"step   8110080  sps   84.0  return    72.94  x  2266.6  flag 0.99  kl 0.0016\n"}
+,{"stream_name":"stdout","time":19545.844825953,"data":"step   8114176  sps   84.1  return    72.58  x  2256.2  flag 0.98  kl 0.0012\n"}
+,{"stream_name":"stdout","time":19591.942066638,"data":"step   8118272  sps   84.1  return    72.31  x  2248.1  flag 0.98  kl 0.0013\n"}
+,{"stream_name":"stdout","time":19638.684973593,"data":"step   8122368  sps   84.1  return    72.31  x  2248.1  flag 0.98  kl 0.0016\n"}
+,{"stream_name":"stdout","time":19685.882536897,"data":"step   8126464  sps   84.1  return    71.96  x  2237.8  flag 0.97  kl 0.0014\n"}
+,{"stream_name":"stdout","time":19733.16941767,"data":"step   8130560  sps   84.1  return    71.15  x  2214.7  flag 0.94  kl 0.0016\n"}
+,{"stream_name":"stdout","time":19778.801247361,"data":"step   8134656  sps   84.1  return    71.50  x  2225.0  flag 0.95  kl 0.0011\n"}
+,{"stream_name":"stdout","time":19825.918183945,"data":"step   8138752  sps   84.1  return    71.68  x  2230.5  flag 0.95  kl 0.0011\n"}
+,{"stream_name":"stdout","time":19871.701772057,"data":"step   8142848  sps   84.1  return    71.93  x  2237.9  flag 0.95  kl 0.0016\n"}
+,{"stream_name":"stdout","time":19917.973944886,"data":"step   8146944  sps   84.1  return    71.93  x  2238.0  flag 0.95  kl 0.0014\n"}
+,{"stream_name":"stdout","time":19963.910850074,"data":"step   8151040  sps   84.1  return    72.74  x  2261.1  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":20009.444705994,"data":"step   8155136  sps   84.2  return    72.51  x  2254.2  flag 0.98  kl 0.0017\n"}
+,{"stream_name":"stdout","time":20055.362955049,"data":"step   8159232  sps   84.2  return    72.50  x  2254.2  flag 0.98  kl 0.0010\n"}
+,{"stream_name":"stdout","time":20103.303181358,"data":"step   8163328  sps   84.2  return    72.62  x  2257.3  flag 0.99  kl 0.0018\n"}
+,{"stream_name":"stdout","time":20149.101568019,"data":"step   8167424  sps   84.2  return    72.62  x  2257.3  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":20195.433487595,"data":"step   8171520  sps   84.2  return    72.62  x  2257.3  flag 0.99  kl 0.0016\n"}
+,{"stream_name":"stdout","time":20242.532634871,"data":"step   8175616  sps   84.2  return    72.92  x  2266.2  flag 0.99  kl 0.0019\n"}
+,{"stream_name":"stdout","time":20288.193952824,"data":"step   8179712  sps   84.2  return    72.93  x  2266.2  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":20334.268791771,"data":"step   8183808  sps   84.2  return    72.93  x  2266.3  flag 0.99  kl 0.0016\n"}
+,{"stream_name":"stdout","time":20380.54698126,"data":"step   8187904  sps   84.2  return    72.93  x  2266.4  flag 0.99  kl 0.0022\n"}
+,{"stream_name":"stdout","time":20426.23653819,"data":"step   8192000  sps   84.2  return    72.93  x  2266.6  flag 0.99  kl 0.0013\n"}
+,{"stream_name":"stdout","time":20472.2172581,"data":"step   8196096  sps   84.3  return    72.88  x  2265.0  flag 0.99  kl 0.0010\n"}
+,{"stream_name":"stdout","time":20518.340651453,"data":"step   8200192  sps   84.3  return    72.88  x  2264.9  flag 0.99  kl 0.0014\n"}
+,{"stream_name":"stdout","time":20564.922891277,"data":"step   8204288  sps   84.3  return    72.88  x  2264.8  flag 0.99  kl 0.0016\n"}
+,{"stream_name":"stdout","time":20612.31977164,"data":"step   8208384  sps   84.3  return    72.88  x  2264.8  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":20659.737069082,"data":"step   8212480  sps   84.3  return    72.98  x  2267.5  flag 1.00  kl 0.0013\n"}
+,{"stream_name":"stdout","time":20706.220321159,"data":"step   8216576  sps   84.3  return    72.98  x  2267.3  flag 1.00  kl 0.0014\n"}
+,{"stream_name":"stdout","time":20752.554109421,"data":"step   8220672  sps   84.3  return    72.98  x  2267.3  flag 1.00  kl 0.0013\n"}
+,{"stream_name":"stdout","time":20800.475801012,"data":"step   8224768  sps   84.3  return    72.94  x  2266.6  flag 0.99  kl 0.0014\n"}
+,{"stream_name":"stdout","time":20846.856936987,"data":"step   8228864  sps   84.3  return    72.93  x  2266.5  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":20893.145663827,"data":"step   8232960  sps   84.3  return    72.58  x  2256.3  flag 0.98  kl 0.0007\n"}
+,{"stream_name":"stdout","time":20938.999312401,"data":"step   8237056  sps   84.3  return    72.58  x  2256.2  flag 0.98  kl 0.0012\n"}
+,{"stream_name":"stdout","time":20985.591952123,"data":"step   8241152  sps   84.3  return    72.57  x  2256.1  flag 0.98  kl 0.0015\n"}
+,{"stream_name":"stdout","time":21031.759605435,"data":"step   8245248  sps   84.4  return    72.61  x  2256.8  flag 0.99  kl 0.0013\n"}
+,{"stream_name":"stdout","time":21078.006173798,"data":"step   8249344  sps   84.4  return    72.61  x  2256.8  flag 0.99  kl 0.0011\n"}
+,{"stream_name":"stdout","time":21123.506296886,"data":"step   8253440  sps   84.4  return    72.86  x  2264.4  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":21170.250354444,"data":"step   8257536  sps   84.4  return    72.86  x  2264.5  flag 0.99  kl 0.0014\n"}
+,{"stream_name":"stdout","time":21216.154176654,"data":"step   8261632  sps   84.4  return    72.86  x  2264.5  flag 0.99  kl 0.0010\n"}
+,{"stream_name":"stdout","time":21263.413379632,"data":"step   8265728  sps   84.4  return    72.72  x  2261.2  flag 0.97  kl 0.0014\n"}
+,{"stream_name":"stdout","time":21310.488323938,"data":"step   8269824  sps   84.4  return    72.36  x  2250.8  flag 0.96  kl 0.0007\n"}
+,{"stream_name":"stdout","time":21356.607993509,"data":"step   8273920  sps   84.4  return    72.47  x  2253.4  flag 0.97  kl 0.0012\n"}
+,{"stream_name":"stdout","time":21403.749152034,"data":"step   8278016  sps   84.4  return    72.47  x  2253.4  flag 0.97  kl 0.0010\n"}
+,{"stream_name":"stdout","time":21451.479649941,"data":"step   8282112  sps   84.4  return    72.57  x  2256.0  flag 0.98  kl 0.0012\n"}
+,{"stream_name":"stdout","time":21497.789015568,"data":"step   8286208  sps   84.4  return    72.25  x  2246.4  flag 0.98  kl 0.0009\n"}
+,{"stream_name":"stdout","time":21544.247414385,"data":"step   8290304  sps   84.4  return    72.61  x  2256.8  flag 0.99  kl 0.0010\n"}
+,{"stream_name":"stdout","time":21590.85914145,"data":"step   8294400  sps   84.4  return    72.61  x  2256.7  flag 0.99  kl 0.0020\n"}
+,{"stream_name":"stdout","time":21638.146211472,"data":"step   8298496  sps   84.5  return    72.56  x  2255.9  flag 0.98  kl 0.0010\n"}
+,{"stream_name":"stdout","time":21684.705181304,"data":"step   8302592  sps   84.5  return    72.57  x  2256.0  flag 0.98  kl 0.0013\n"}
+,{"stream_name":"stdout","time":21731.327571319,"data":"step   8306688  sps   84.5  return    72.92  x  2266.3  flag 0.99  kl 0.0016\n"}
+,{"stream_name":"stdout","time":21777.33171963,"data":"step   8310784  sps   84.5  return    72.57  x  2255.8  flag 0.98  kl 0.0015\n"}
+,{"stream_name":"stdout","time":21823.209856553,"data":"step   8314880  sps   84.5  return    72.57  x  2255.9  flag 0.98  kl 0.0019\n"}
+,{"stream_name":"stdout","time":21870.05370011,"data":"step   8318976  sps   84.5  return    72.61  x  2256.7  flag 0.99  kl 0.0013\n"}
+,{"stream_name":"stdout","time":21916.497117581,"data":"step   8323072  sps   84.5  return    72.61  x  2256.6  flag 0.99  kl 0.0014\n"}
+,{"stream_name":"stdout","time":21963.836926338,"data":"step   8327168  sps   84.5  return    72.61  x  2256.6  flag 0.99  kl 0.0018\n"}
+,{"stream_name":"stdout","time":22009.500387827,"data":"step   8331264  sps   84.5  return    72.97  x  2267.1  flag 1.00  kl 0.0016\n"}
+,{"stream_name":"stdout","time":22054.919757789,"data":"step   8335360  sps   84.5  return    72.97  x  2267.1  flag 1.00  kl 0.0010\n"}
+,{"stream_name":"stdout","time":22100.966249802,"data":"step   8339456  sps   84.5  return    72.96  x  2266.8  flag 1.00  kl 0.0012\n"}
+,{"stream_name":"stdout","time":22148.315458744,"data":"step   8343552  sps   84.5  return    72.95  x  2266.5  flag 1.00  kl 0.0017\n"}
+,{"stream_name":"stdout","time":22194.24497748,"data":"step   8347648  sps   84.6  return    72.93  x  2266.1  flag 1.00  kl 0.0015\n"}
+,{"stream_name":"stdout","time":22240.099256341,"data":"step   8351744  sps   84.6  return    72.27  x  2247.1  flag 0.98  kl 0.0011\n"}
+,{"stream_name":"stdout","time":22285.510877518,"data":"step   8355840  sps   84.6  return    72.27  x  2247.2  flag 0.98  kl 0.0013\n"}
+,{"stream_name":"stdout","time":22331.918544361,"data":"step   8359936  sps   84.6  return    72.28  x  2247.5  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":22378.113980157,"data":"step   8364032  sps   84.6  return    71.96  x  2238.3  flag 0.97  kl 0.0008\n"}
+,{"stream_name":"stdout","time":22425.36056962,"data":"step   8368128  sps   84.6  return    72.58  x  2256.8  flag 0.98  kl 0.0015\n"}
+,{"stream_name":"stdout","time":22472.847273986,"data":"step   8372224  sps   84.6  return    72.50  x  2255.1  flag 0.97  kl 0.0015\n"}
+,{"stream_name":"stdout","time":22522.145563576,"data":"step   8376320  sps   84.6  return    72.44  x  2254.2  flag 0.96  kl 0.0013\n"}
+,{"stream_name":"stdout","time":22569.499955294,"data":"step   8380416  sps   84.6  return    72.44  x  2254.1  flag 0.96  kl 0.0013\n"}
+,{"stream_name":"stdout","time":22616.194924916,"data":"step   8384512  sps   84.6  return    72.74  x  2263.5  flag 0.97  kl 0.0012\n"}
+,{"stream_name":"stdout","time":22662.558124775,"data":"step   8388608  sps   84.6  return    72.66  x  2262.4  flag 0.95  kl 0.0016\n"}
+,{"stream_name":"stdout","time":22709.699773117,"data":"step   8392704  sps   84.6  return    72.72  x  2263.9  flag 0.96  kl 0.0012\n"}
+,{"stream_name":"stdout","time":22755.945069691,"data":"step   8396800  sps   84.6  return    72.75  x  2264.5  flag 0.97  kl 0.0009\n"}
+,{"stream_name":"stdout","time":22801.624022985,"data":"step   8400896  sps   84.6  return    72.74  x  2264.6  flag 0.97  kl 0.0019\n"}
+,{"stream_name":"stdout","time":22848.449285961,"data":"step   8404992  sps   84.6  return    72.73  x  2264.5  flag 0.97  kl 0.0017\n"}
+,{"stream_name":"stdout","time":22895.329310607,"data":"step   8409088  sps   84.7  return    72.78  x  2265.4  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":22942.267679146,"data":"step   8413184  sps   84.7  return    72.82  x  2266.1  flag 1.00  kl 0.0018\n"}
+,{"stream_name":"stdout","time":22988.054821095,"data":"step   8417280  sps   84.7  return    72.81  x  2266.1  flag 1.00  kl 0.0017\n"}
+,{"stream_name":"stdout","time":23034.384139393,"data":"step   8421376  sps   84.7  return    72.47  x  2256.3  flag 0.99  kl 0.0014\n"}
+,{"stream_name":"stdout","time":23081.289712985,"data":"step   8425472  sps   84.7  return    72.47  x  2256.3  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":23127.724902471,"data":"step   8429568  sps   84.7  return    72.43  x  2256.3  flag 0.98  kl 0.0024\n"}
+,{"stream_name":"stdout","time":23174.336537457,"data":"step   8433664  sps   84.7  return    72.41  x  2256.5  flag 0.98  kl 0.0025\n"}
+,{"stream_name":"stdout","time":23223.636891833,"data":"step   8437760  sps   84.7  return    72.39  x  2256.3  flag 0.98  kl 0.0018\n"}
+,{"stream_name":"stdout","time":23270.91608585,"data":"step   8441856  sps   84.7  return    72.02  x  2246.1  flag 0.97  kl 0.0012\n"}
+,{"stream_name":"stdout","time":23316.910882831,"data":"step   8445952  sps   84.7  return    72.32  x  2255.1  flag 0.97  kl 0.0014\n"}
+,{"stream_name":"stdout","time":23362.623571748,"data":"step   8450048  sps   84.7  return    72.33  x  2255.2  flag 0.97  kl 0.0015\n"}
+,{"stream_name":"stdout","time":23407.927182312,"data":"step   8454144  sps   84.7  return    72.37  x  2255.2  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":23453.601557452,"data":"step   8458240  sps   84.7  return    72.35  x  2254.5  flag 0.97  kl 0.0016\n"}
+,{"stream_name":"stdout","time":23498.624447902,"data":"step   8462336  sps   84.7  return    72.72  x  2264.5  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":23544.767546983,"data":"step   8466432  sps   84.8  return    72.75  x  2265.2  flag 0.99  kl 0.0018\n"}
+,{"stream_name":"stdout","time":23590.167110264,"data":"step   8470528  sps   84.8  return    72.73  x  2264.8  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":23636.515649549,"data":"step   8474624  sps   84.8  return    72.04  x  2244.3  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":23682.875379412,"data":"step   8478720  sps   84.8  return    71.76  x  2235.6  flag 0.98  kl 0.0008\n"}
+,{"stream_name":"stdout","time":23730.698172464,"data":"step   8482816  sps   84.8  return    71.39  x  2225.0  flag 0.97  kl 0.0014\n"}
+,{"stream_name":"stdout","time":23776.4536195,"data":"step   8486912  sps   84.8  return    71.31  x  2222.3  flag 0.96  kl 0.0007\n"}
+,{"stream_name":"stdout","time":23822.140598466,"data":"step   8491008  sps   84.8  return    71.33  x  2222.7  flag 0.96  kl 0.0012\n"}
+,{"stream_name":"stdout","time":23868.853380793,"data":"step   8495104  sps   84.8  return    72.03  x  2243.2  flag 0.97  kl 0.0019\n"}
+,{"stream_name":"stdout","time":23913.80544698,"data":"step   8499200  sps   84.8  return    72.36  x  2253.0  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":23959.455861378,"data":"step   8503296  sps   84.8  return    72.35  x  2253.0  flag 0.98  kl 0.0017\n"}
+,{"stream_name":"stdout","time":23981.603707586,"data":"[eval] step 8503296: flag_rate 1.00 x_pos [2263, 2268, 2266, 2267, 2268]\n"}
+,{"stream_name":"stdout","time":24027.670981564,"data":"step   8507392  sps   84.8  return    72.72  x  2263.6  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":24074.106071214,"data":"step   8511488  sps   84.8  return    72.68  x  2262.9  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":24120.638946938,"data":"step   8515584  sps   84.8  return    72.66  x  2262.5  flag 0.98  kl 0.0010\n"}
+,{"stream_name":"stdout","time":24167.210737401,"data":"step   8519680  sps   84.8  return    72.67  x  2262.4  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":24213.557088564,"data":"step   8523776  sps   84.8  return    72.69  x  2262.6  flag 0.98  kl 0.0010\n"}
+,{"stream_name":"stdout","time":24261.286225314,"data":"step   8527872  sps   84.8  return    72.65  x  2261.4  flag 0.98  kl 0.0009\n"}
+,{"stream_name":"stdout","time":24309.068358538,"data":"step   8531968  sps   84.8  return    72.68  x  2262.0  flag 0.98  kl 0.0011\n"}
+,{"stream_name":"stdout","time":24355.934427941,"data":"step   8536064  sps   84.8  return    72.59  x  2259.6  flag 0.97  kl 0.0008\n"}
+,{"stream_name":"stdout","time":24402.515703949,"data":"step   8540160  sps   84.8  return    72.59  x  2259.9  flag 0.97  kl 0.0012\n"}
+,{"stream_name":"stdout","time":24449.089847057,"data":"step   8544256  sps   84.8  return    72.59  x  2259.9  flag 0.97  kl 0.0012\n"}
+,{"stream_name":"stdout","time":24495.595753179,"data":"step   8548352  sps   84.8  return    72.52  x  2258.1  flag 0.95  kl 0.0009\n"}
+,{"stream_name":"stdout","time":24542.009380498,"data":"step   8552448  sps   84.8  return    72.50  x  2257.4  flag 0.95  kl 0.0013\n"}
+,{"stream_name":"stdout","time":24588.559449181,"data":"step   8556544  sps   84.8  return    71.57  x  2229.3  flag 0.94  kl 0.0010\n"}
+,{"stream_name":"stdout","time":24634.477371754,"data":"step   8560640  sps   84.8  return    71.57  x  2229.2  flag 0.94  kl 0.0007\n"}
+,{"stream_name":"stdout","time":24680.374124274,"data":"step   8564736  sps   84.8  return    71.54  x  2228.6  flag 0.93  kl 0.0010\n"}
+,{"stream_name":"stdout","time":24726.839367938,"data":"step   8568832  sps   84.8  return    71.77  x  2234.4  flag 0.96  kl 0.0014\n"}
+,{"stream_name":"stdout","time":24772.830187144,"data":"step   8572928  sps   84.9  return    71.80  x  2235.0  flag 0.97  kl 0.0011\n"}
+,{"stream_name":"stdout","time":24818.70985448,"data":"step   8577024  sps   84.9  return    72.62  x  2259.1  flag 0.98  kl 0.0008\n"}
+,{"stream_name":"stdout","time":24865.176091136,"data":"step   8581120  sps   84.9  return    72.29  x  2249.4  flag 0.97  kl 0.0008\n"}
+,{"stream_name":"stdout","time":24911.775205455,"data":"step   8585216  sps   84.9  return    72.24  x  2248.7  flag 0.96  kl 0.0011\n"}
+,{"stream_name":"stdout","time":24958.724240075,"data":"step   8589312  sps   84.9  return    72.24  x  2248.6  flag 0.96  kl 0.0012\n"}
+,{"stream_name":"stdout","time":25005.541399388,"data":"step   8593408  sps   84.9  return    72.38  x  2252.9  flag 0.96  kl 0.0012\n"}
+,{"stream_name":"stdout","time":25052.004986374,"data":"step   8597504  sps   84.9  return    72.35  x  2252.8  flag 0.96  kl 0.0029\n"}
+,{"stream_name":"stdout","time":25098.491265001,"data":"step   8601600  sps   84.9  return    72.60  x  2260.5  flag 0.96  kl 0.0011\n"}
+,{"stream_name":"stdout","time":25145.580569412,"data":"step   8605696  sps   84.9  return    72.64  x  2261.0  flag 0.97  kl 0.0008\n"}
+,{"stream_name":"stdout","time":25191.947863006,"data":"step   8609792  sps   84.9  return    72.64  x  2260.9  flag 0.97  kl 0.0009\n"}
+,{"stream_name":"stdout","time":25238.741054877,"data":"step   8613888  sps   84.9  return    72.74  x  2263.4  flag 0.98  kl 0.0009\n"}
+,{"stream_name":"stdout","time":25285.579028791,"data":"step   8617984  sps   84.9  return    72.75  x  2263.4  flag 0.98  kl 0.0014\n"}
+,{"stream_name":"stdout","time":25333.216401114,"data":"step   8622080  sps   84.9  return    72.79  x  2264.4  flag 0.98  kl 0.0007\n"}
+,{"stream_name":"stdout","time":25379.2455894,"data":"step   8626176  sps   84.9  return    72.84  x  2265.3  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":25426.082449089,"data":"step   8630272  sps   84.9  return    72.84  x  2265.3  flag 0.99  kl 0.0010\n"}
+,{"stream_name":"stdout","time":25472.419851534,"data":"step   8634368  sps   84.9  return    72.84  x  2265.6  flag 0.99  kl 0.0017\n"}
+,{"stream_name":"stdout","time":25517.793841775,"data":"step   8638464  sps   84.9  return    72.85  x  2265.6  flag 0.99  kl 0.0011\n"}
+,{"stream_name":"stdout","time":25564.599543491,"data":"step   8642560  sps   84.9  return    72.89  x  2266.4  flag 1.00  kl 0.0012\n"}
+,{"stream_name":"stdout","time":25612.61469733,"data":"step   8646656  sps   84.9  return    72.89  x  2266.3  flag 1.00  kl 0.0014\n"}
+,{"stream_name":"stdout","time":25658.268470625,"data":"step   8650752  sps   85.0  return    72.87  x  2266.0  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":25705.004574444,"data":"step   8654848  sps   85.0  return    72.87  x  2266.0  flag 0.99  kl 0.0013\n"}
+,{"stream_name":"stdout","time":25750.929819475,"data":"step   8658944  sps   85.0  return    72.87  x  2266.1  flag 0.99  kl 0.0011\n"}
+,{"stream_name":"stdout","time":25797.494236402,"data":"step   8663040  sps   85.0  return    72.88  x  2266.3  flag 0.99  kl 0.0011\n"}
+,{"stream_name":"stdout","time":25842.999765583,"data":"step   8667136  sps   85.0  return    72.86  x  2266.2  flag 0.99  kl 0.0010\n"}
+,{"stream_name":"stdout","time":25889.555763321,"data":"step   8671232  sps   85.0  return    72.09  x  2243.2  flag 0.98  kl 0.0008\n"}
+,{"stream_name":"stdout","time":25935.195500523,"data":"step   8675328  sps   85.0  return    71.40  x  2222.9  flag 0.97  kl 0.0006\n"}
+,{"stream_name":"stdout","time":25981.365351816,"data":"step   8679424  sps   85.0  return    71.35  x  2221.8  flag 0.96  kl 0.0008\n"}
+,{"stream_name":"stdout","time":26028.18454246,"data":"step   8683520  sps   85.0  return    71.34  x  2221.7  flag 0.96  kl 0.0012\n"}
+,{"stream_name":"stdout","time":26074.829594692,"data":"step   8687616  sps   85.0  return    71.32  x  2221.2  flag 0.95  kl 0.0009\n"}
+,{"stream_name":"stdout","time":26121.730626963,"data":"step   8691712  sps   85.0  return    72.09  x  2243.9  flag 0.96  kl 0.0007\n"}
+,{"stream_name":"stdout","time":26168.11646167,"data":"step   8695808  sps   85.0  return    72.78  x  2264.1  flag 0.97  kl 0.0008\n"}
+,{"stream_name":"stdout","time":26215.837438188,"data":"step   8699904  sps   85.0  return    72.82  x  2265.1  flag 0.98  kl 0.0008\n"}
+,{"stream_name":"stdout","time":26266.662239987,"data":"step   8704000  sps   85.0  return    72.83  x  2265.2  flag 0.98  kl 0.0013\n"}
+,{"stream_name":"stdout","time":26314.146112666,"data":"step   8708096  sps   85.0  return    72.81  x  2264.8  flag 0.98  kl 0.0006\n"}
+,{"stream_name":"stdout","time":26360.151620374,"data":"step   8712192  sps   85.0  return    72.84  x  2265.5  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":26406.207018683,"data":"step   8716288  sps   85.0  return    72.84  x  2265.5  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":26450.963733123,"data":"step   8720384  sps   85.0  return    72.85  x  2265.5  flag 0.99  kl 0.0011\n"}
+,{"stream_name":"stdout","time":26495.892556754,"data":"step   8724480  sps   85.1  return    72.84  x  2265.5  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":26542.002580843,"data":"step   8728576  sps   85.1  return    72.82  x  2264.7  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":26589.568193745,"data":"step   8732672  sps   85.1  return    72.83  x  2264.7  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":26634.711086232,"data":"step   8736768  sps   85.1  return    72.83  x  2264.8  flag 0.99  kl 0.0013\n"}
+,{"stream_name":"stdout","time":26682.540617969,"data":"step   8740864  sps   85.1  return    72.82  x  2264.8  flag 0.99  kl 0.0011\n"}
+,{"stream_name":"stdout","time":26729.18379279,"data":"step   8744960  sps   85.1  return    72.83  x  2264.8  flag 0.99  kl 0.0009\n"}
+,{"stream_name":"stdout","time":26774.824130534,"data":"step   8749056  sps   85.1  return    72.88  x  2266.3  flag 0.99  kl 0.0012\n"}
+,{"stream_name":"stdout","time":26821.163746901,"data":"step   8753152  sps   85.1  return    72.19  x  2245.9  flag 0.98  kl 0.0006\n"}
+,{"stream_name":"stdout","time":26868.652555438,"data":"step   8757248  sps   85.1  return    72.19  x  2245.8  flag 0.98  kl 0.0009\n"}
+,{"stream_name":"stdout","time":26914.88086698,"data":"step   8761344  sps   85.1  return    72.20  x  2245.7  flag 0.98  kl 0.0009\n"}
+,{"stream_name":"stdout","time":26961.594349725,"data":"step   8765440  sps   85.1  return    72.19  x  2245.5  flag 0.98  kl 0.0010\n"}
+,{"stream_name":"stdout","time":27009.238800527,"data":"step   8769536  sps   85.1  return    72.23  x  2245.9  flag 0.99  kl 0.0015\n"}
+,{"stream_name":"stdout","time":27060.936703905,"data":"step   8773632  sps   85.1  return    72.92  x  2266.2  flag 1.00  kl 0.0010\n"}
+,{"stream_name":"stdout","time":27107.264634299,"data":"step   8777728  sps   85.1  return    72.91  x  2266.3  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":27154.248503376,"data":"step   8781824  sps   85.1  return    72.87  x  2265.5  flag 0.99  kl 0.0011\n"}
+,{"stream_name":"stdout","time":27201.381348616,"data":"step   8785920  sps   85.1  return    72.87  x  2265.5  flag 0.99  kl 0.0007\n"}
+,{"stream_name":"stdout","time":27247.341381335,"data":"step   8790016  sps   85.1  return    72.88  x  2265.5  flag 0.99  kl 0.0009\n"}
+,{"stream_name":"stdout","time":27293.186422767,"data":"step   8794112  sps   85.1  return    72.88  x  2265.6  flag 0.99  kl 0.0009\n"}
+,{"stream_name":"stdout","time":27339.593103331,"data":"step   8798208  sps   85.1  return    72.88  x  2265.5  flag 0.99  kl 0.0007\n"}
+,{"stream_name":"stdout","time":27386.862158171,"data":"step   8802304  sps   85.1  return    72.93  x  2266.5  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":27432.795301541,"data":"step   8806400  sps   85.1  return    72.93  x  2266.5  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":27478.546444614,"data":"step   8810496  sps   85.1  return    72.93  x  2266.5  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":27525.602331804,"data":"step   8814592  sps   85.1  return    72.93  x  2266.5  flag 1.00  kl 0.0012\n"}
+,{"stream_name":"stdout","time":27570.792174216,"data":"step   8818688  sps   85.2  return    72.92  x  2266.4  flag 1.00  kl 0.0010\n"}
+,{"stream_name":"stdout","time":27617.946662195,"data":"step   8822784  sps   85.2  return    72.92  x  2266.4  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":27664.469349432,"data":"step   8826880  sps   85.2  return    72.84  x  2264.3  flag 0.99  kl 0.0006\n"}
+,{"stream_name":"stdout","time":27710.543706275,"data":"step   8830976  sps   85.2  return    72.51  x  2254.7  flag 0.98  kl 0.0008\n"}
+,{"stream_name":"stdout","time":27756.988233699,"data":"step   8835072  sps   85.2  return    72.50  x  2254.5  flag 0.98  kl 0.0007\n"}
+,{"stream_name":"stdout","time":27807.013185,"data":"step   8839168  sps   85.2  return    72.51  x  2254.5  flag 0.98  kl 0.0009\n"}
+,{"stream_name":"stdout","time":27855.2842154,"data":"step   8843264  sps   85.2  return    72.59  x  2256.4  flag 0.99  kl 0.0007\n"}
+,{"stream_name":"stdout","time":27901.283749602,"data":"step   8847360  sps   85.2  return    72.59  x  2256.6  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":27948.907507664,"data":"step   8851456  sps   85.2  return    72.94  x  2266.5  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":27994.765533226,"data":"step   8855552  sps   85.2  return    72.94  x  2266.6  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":28040.417944256,"data":"step   8859648  sps   85.2  return    72.95  x  2266.9  flag 1.00  kl 0.0009\n"}
+,{"stream_name":"stdout","time":28087.263264676,"data":"step   8863744  sps   85.2  return    72.94  x  2266.7  flag 1.00  kl 0.0009\n"}
+,{"stream_name":"stdout","time":28133.026553604,"data":"step   8867840  sps   85.2  return    72.94  x  2266.6  flag 1.00  kl 0.0009\n"}
+,{"stream_name":"stdout","time":28179.312277638,"data":"step   8871936  sps   85.2  return    72.94  x  2266.6  flag 1.00  kl 0.0009\n"}
+,{"stream_name":"stdout","time":28225.764123915,"data":"step   8876032  sps   85.2  return    72.89  x  2265.7  flag 0.99  kl 0.0006\n"}
+,{"stream_name":"stdout","time":28271.942935225,"data":"step   8880128  sps   85.2  return    72.89  x  2265.7  flag 0.99  kl 0.0007\n"}
+,{"stream_name":"stdout","time":28318.593273218,"data":"step   8884224  sps   85.2  return    72.90  x  2265.8  flag 0.99  kl 0.0010\n"}
+,{"stream_name":"stdout","time":28364.410163069,"data":"step   8888320  sps   85.2  return    72.90  x  2265.7  flag 0.99  kl 0.0006\n"}
+,{"stream_name":"stdout","time":28412.264233393,"data":"step   8892416  sps   85.2  return    72.89  x  2265.6  flag 0.99  kl 0.0006\n"}
+,{"stream_name":"stdout","time":28457.96995094,"data":"step   8896512  sps   85.2  return    72.94  x  2266.4  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":28504.293445738,"data":"step   8900608  sps   85.2  return    72.82  x  2263.4  flag 0.99  kl 0.0009\n"}
+,{"stream_name":"stdout","time":28550.934891029,"data":"step   8904704  sps   85.2  return    72.82  x  2263.4  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":28597.139933491,"data":"step   8908800  sps   85.3  return    72.71  x  2260.8  flag 0.98  kl 0.0008\n"}
+,{"stream_name":"stdout","time":28642.738534485,"data":"step   8912896  sps   85.3  return    72.62  x  2258.4  flag 0.97  kl 0.0006\n"}
+,{"stream_name":"stdout","time":28688.709302147,"data":"step   8916992  sps   85.3  return    71.24  x  2217.5  flag 0.95  kl 0.0006\n"}
+,{"stream_name":"stdout","time":28733.942804768,"data":"step   8921088  sps   85.3  return    71.35  x  2220.4  flag 0.96  kl 0.0008\n"}
+,{"stream_name":"stdout","time":28778.955595326,"data":"step   8925184  sps   85.3  return    71.45  x  2223.0  flag 0.97  kl 0.0004\n"}
+,{"stream_name":"stdout","time":28824.930183416,"data":"step   8929280  sps   85.3  return    71.45  x  2222.9  flag 0.97  kl 0.0009\n"}
+,{"stream_name":"stdout","time":28871.261814968,"data":"step   8933376  sps   85.3  return    72.23  x  2245.8  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":28917.401670643,"data":"step   8937472  sps   85.3  return    72.93  x  2266.4  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":28964.709896843,"data":"step   8941568  sps   85.3  return    72.93  x  2266.6  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":29010.075337856,"data":"step   8945664  sps   85.3  return    72.93  x  2266.6  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":29056.62108921,"data":"step   8949760  sps   85.3  return    72.93  x  2266.8  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":29103.125465949,"data":"step   8953856  sps   85.3  return    72.93  x  2266.8  flag 1.00  kl 0.0009\n"}
+,{"stream_name":"stdout","time":29148.966668145,"data":"step   8957952  sps   85.3  return    72.92  x  2266.7  flag 1.00  kl 0.0012\n"}
+,{"stream_name":"stdout","time":29194.648139962,"data":"step   8962048  sps   85.3  return    72.92  x  2266.6  flag 1.00  kl 0.0005\n"}
+,{"stream_name":"stdout","time":29241.500818416,"data":"step   8966144  sps   85.3  return    72.93  x  2266.7  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":29287.382877135,"data":"step   8970240  sps   85.3  return    72.93  x  2266.7  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":29333.494694421,"data":"step   8974336  sps   85.4  return    72.92  x  2266.4  flag 1.00  kl 0.0012\n"}
+,{"stream_name":"stdout","time":29378.907325987,"data":"step   8978432  sps   85.4  return    72.23  x  2246.1  flag 0.99  kl 0.0006\n"}
+,{"stream_name":"stdout","time":29425.122168651,"data":"step   8982528  sps   85.4  return    72.19  x  2245.6  flag 0.98  kl 0.0008\n"}
+,{"stream_name":"stdout","time":29471.355510124,"data":"step   8986624  sps   85.4  return    72.19  x  2245.4  flag 0.98  kl 0.0005\n"}
+,{"stream_name":"stdout","time":29518.117492611,"data":"step   8990720  sps   85.4  return    72.20  x  2245.4  flag 0.98  kl 0.0010\n"}
+,{"stream_name":"stdout","time":29564.731232074,"data":"step   8994816  sps   85.4  return    71.29  x  2218.6  flag 0.96  kl 0.0006\n"}
+,{"stream_name":"stdout","time":29610.058181791,"data":"step   8998912  sps   85.4  return    71.98  x  2238.9  flag 0.97  kl 0.0004\n"}
+,{"stream_name":"stdout","time":29656.688657223,"data":"step   9003008  sps   85.4  return    72.01  x  2239.4  flag 0.98  kl 0.0008\n"}
+,{"stream_name":"stdout","time":29675.85053152,"data":"[eval] step 9003008: flag_rate 1.00 x_pos [2266, 2267, 2267, 2259, 2267]\n"}
+,{"stream_name":"stdout","time":29722.243249843,"data":"step   9007104  sps   85.3  return    72.01  x  2239.3  flag 0.98  kl 0.0010\n"}
+,{"stream_name":"stdout","time":29767.595299306,"data":"step   9011200  sps   85.3  return    72.25  x  2246.2  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":29813.173926241,"data":"step   9015296  sps   85.4  return    72.93  x  2266.4  flag 1.00  kl 0.0009\n"}
+,{"stream_name":"stdout","time":29860.172851896,"data":"step   9019392  sps   85.4  return    72.93  x  2266.5  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":29905.822177323,"data":"step   9023488  sps   85.4  return    72.93  x  2266.5  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":29951.662767095,"data":"step   9027584  sps   85.4  return    72.93  x  2266.5  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":29997.667715173,"data":"step   9031680  sps   85.4  return    72.93  x  2266.4  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":30043.559556577,"data":"step   9035776  sps   85.4  return    72.94  x  2266.6  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":30090.193820669,"data":"step   9039872  sps   85.4  return    72.89  x  2265.6  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":30134.981768411,"data":"step   9043968  sps   85.4  return    72.89  x  2265.7  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":30180.616474634,"data":"step   9048064  sps   85.4  return    72.88  x  2265.5  flag 0.99  kl 0.0007\n"}
+,{"stream_name":"stdout","time":30226.580578218,"data":"step   9052160  sps   85.4  return    72.85  x  2265.0  flag 0.98  kl 0.0008\n"}
+,{"stream_name":"stdout","time":30273.314506746,"data":"step   9056256  sps   85.4  return    72.84  x  2264.9  flag 0.98  kl 0.0005\n"}
+,{"stream_name":"stdout","time":30318.705951844,"data":"step   9060352  sps   85.4  return    72.89  x  2265.9  flag 0.99  kl 0.0005\n"}
+,{"stream_name":"stdout","time":30365.191910878,"data":"step   9064448  sps   85.4  return    72.89  x  2265.8  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":30412.643756248,"data":"step   9068544  sps   85.4  return    72.90  x  2266.0  flag 0.99  kl 0.0007\n"}
+,{"stream_name":"stdout","time":30459.110804021,"data":"step   9072640  sps   85.4  return    72.93  x  2266.5  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":30505.858165829,"data":"step   9076736  sps   85.4  return    72.94  x  2266.6  flag 1.00  kl 0.0005\n"}
+,{"stream_name":"stdout","time":30552.039935775,"data":"step   9080832  sps   85.4  return    72.93  x  2266.5  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":30597.609973147,"data":"step   9084928  sps   85.4  return    72.90  x  2265.8  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":30643.01931235,"data":"step   9089024  sps   85.4  return    72.90  x  2265.6  flag 0.99  kl 0.0005\n"}
+,{"stream_name":"stdout","time":30688.889192791,"data":"step   9093120  sps   85.5  return    72.90  x  2265.7  flag 0.99  kl 0.0007\n"}
+,{"stream_name":"stdout","time":30735.898428966,"data":"step   9097216  sps   85.5  return    72.89  x  2265.5  flag 0.99  kl 0.0006\n"}
+,{"stream_name":"stdout","time":30781.548545624,"data":"step   9101312  sps   85.5  return    72.89  x  2265.7  flag 0.99  kl 0.0005\n"}
+,{"stream_name":"stdout","time":30827.687571574,"data":"step   9105408  sps   85.5  return    72.93  x  2266.4  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":30874.026153436,"data":"step   9109504  sps   85.5  return    72.93  x  2266.4  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":30919.709265711,"data":"step   9113600  sps   85.5  return    72.93  x  2266.4  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":30966.487011512,"data":"step   9117696  sps   85.5  return    72.93  x  2266.4  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":31014.215737386,"data":"step   9121792  sps   85.5  return    72.94  x  2266.5  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":31061.941153406,"data":"step   9125888  sps   85.5  return    72.93  x  2266.4  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":31109.579621795,"data":"step   9129984  sps   85.5  return    72.94  x  2266.6  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":31157.946469836,"data":"step   9134080  sps   85.5  return    72.93  x  2266.5  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":31204.25755667,"data":"step   9138176  sps   85.5  return    72.59  x  2256.4  flag 0.99  kl 0.0003\n"}
+,{"stream_name":"stdout","time":31250.269322257,"data":"step   9142272  sps   85.5  return    72.59  x  2256.5  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":31296.757606955,"data":"step   9146368  sps   85.5  return    72.60  x  2256.7  flag 0.99  kl 0.0007\n"}
+,{"stream_name":"stdout","time":31344.348277945,"data":"step   9150464  sps   85.5  return    72.61  x  2256.7  flag 0.99  kl 0.0006\n"}
+,{"stream_name":"stdout","time":31390.958180756,"data":"step   9154560  sps   85.5  return    72.61  x  2256.7  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":31437.75521191,"data":"step   9158656  sps   85.5  return    72.96  x  2266.9  flag 1.00  kl 0.0005\n"}
+,{"stream_name":"stdout","time":31484.955041538,"data":"step   9162752  sps   85.5  return    72.95  x  2266.8  flag 1.00  kl 0.0005\n"}
+,{"stream_name":"stdout","time":31530.985578995,"data":"step   9166848  sps   85.5  return    72.96  x  2266.9  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":31577.909906183,"data":"step   9170944  sps   85.5  return    72.28  x  2246.7  flag 0.99  kl 0.0008\n"}
+,{"stream_name":"stdout","time":31624.670325415,"data":"step   9175040  sps   85.5  return    72.28  x  2246.6  flag 0.99  kl 0.0005\n"}
+,{"stream_name":"stdout","time":31671.25499932,"data":"step   9179136  sps   85.5  return    72.28  x  2246.6  flag 0.99  kl 0.0005\n"}
+,{"stream_name":"stdout","time":31720.731535209,"data":"step   9183232  sps   85.5  return    72.28  x  2246.7  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":31767.02055267,"data":"step   9187328  sps   85.5  return    72.28  x  2246.6  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":31813.645652006,"data":"step   9191424  sps   85.5  return    72.96  x  2267.0  flag 1.00  kl 0.0005\n"}
+,{"stream_name":"stdout","time":31860.213913745,"data":"step   9195520  sps   85.5  return    72.96  x  2266.8  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":31907.460102139,"data":"step   9199616  sps   85.5  return    72.80  x  2262.6  flag 0.99  kl 0.0005\n"}
+,{"stream_name":"stdout","time":31954.709823874,"data":"step   9203712  sps   85.5  return    72.79  x  2262.6  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32002.415750349,"data":"step   9207808  sps   85.5  return    72.79  x  2262.6  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32049.304533541,"data":"step   9211904  sps   85.5  return    72.79  x  2262.6  flag 0.99  kl 0.0005\n"}
+,{"stream_name":"stdout","time":32095.561614347,"data":"step   9216000  sps   85.5  return    72.79  x  2262.7  flag 0.99  kl 0.0006\n"}
+,{"stream_name":"stdout","time":32142.980752633,"data":"step   9220096  sps   85.5  return    72.54  x  2254.7  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32189.363220804,"data":"step   9224192  sps   85.5  return    72.54  x  2254.8  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32236.026729598,"data":"step   9228288  sps   85.5  return    72.55  x  2254.7  flag 0.99  kl 0.0005\n"}
+,{"stream_name":"stdout","time":32282.825513458,"data":"step   9232384  sps   85.5  return    72.54  x  2254.8  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32329.299814928,"data":"step   9236480  sps   85.6  return    72.96  x  2267.0  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":32375.78187671,"data":"step   9240576  sps   85.6  return    72.96  x  2266.9  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":32422.357718223,"data":"step   9244672  sps   85.6  return    72.95  x  2266.7  flag 1.00  kl 0.0005\n"}
+,{"stream_name":"stdout","time":32469.233397812,"data":"step   9248768  sps   85.6  return    72.95  x  2266.7  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":32515.563951716,"data":"step   9252864  sps   85.6  return    72.95  x  2266.7  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":32562.980364389,"data":"step   9256960  sps   85.6  return    72.95  x  2266.7  flag 1.00  kl 0.0005\n"}
+,{"stream_name":"stdout","time":32609.555565961,"data":"step   9261056  sps   85.6  return    72.95  x  2266.7  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32655.707629515,"data":"step   9265152  sps   85.6  return    72.95  x  2266.9  flag 1.00  kl 0.0007\n"}
+,{"stream_name":"stdout","time":32702.738660465,"data":"step   9269248  sps   85.6  return    72.96  x  2266.9  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":32749.754713549,"data":"step   9273344  sps   85.6  return    72.96  x  2267.0  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32796.321526552,"data":"step   9277440  sps   85.6  return    72.96  x  2267.0  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32843.431419244,"data":"step   9281536  sps   85.6  return    72.96  x  2267.0  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32890.163670552,"data":"step   9285632  sps   85.6  return    72.96  x  2267.0  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":32937.3893656,"data":"step   9289728  sps   85.6  return    72.95  x  2266.8  flag 1.00  kl 0.0008\n"}
+,{"stream_name":"stdout","time":32984.054360327,"data":"step   9293824  sps   85.6  return    72.95  x  2266.9  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33030.837688263,"data":"step   9297920  sps   85.6  return    72.95  x  2266.9  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33077.100333717,"data":"step   9302016  sps   85.6  return    72.95  x  2266.9  flag 1.00  kl 0.0006\n"}
+,{"stream_name":"stdout","time":33123.804843341,"data":"step   9306112  sps   85.6  return    72.95  x  2266.8  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33170.337879681,"data":"step   9310208  sps   85.6  return    72.95  x  2266.9  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":33216.980169242,"data":"step   9314304  sps   85.6  return    72.95  x  2266.8  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":33264.597459392,"data":"step   9318400  sps   85.6  return    72.94  x  2266.7  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33311.656922318,"data":"step   9322496  sps   85.6  return    72.95  x  2266.8  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33358.768824047,"data":"step   9326592  sps   85.6  return    72.95  x  2266.9  flag 1.00  kl 0.0005\n"}
+,{"stream_name":"stdout","time":33407.189931808,"data":"step   9330688  sps   85.6  return    72.95  x  2267.0  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33454.054581465,"data":"step   9334784  sps   85.6  return    72.95  x  2267.0  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33501.437192299,"data":"step   9338880  sps   85.6  return    72.95  x  2267.2  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":33548.375592462,"data":"step   9342976  sps   85.6  return    72.95  x  2267.1  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33594.112086943,"data":"step   9347072  sps   85.6  return    72.95  x  2267.2  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33640.823743288,"data":"step   9351168  sps   85.6  return    72.95  x  2267.2  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":33687.29026625,"data":"step   9355264  sps   85.6  return    72.96  x  2267.1  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":33733.35061381,"data":"step   9359360  sps   85.6  return    72.96  x  2267.1  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":33781.858614289,"data":"step   9363456  sps   85.6  return    72.96  x  2267.1  flag 1.00  kl 0.0002\n"}
+,{"stream_name":"stdout","time":33829.636628839,"data":"step   9367552  sps   85.6  return    72.95  x  2267.0  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":33876.402860418,"data":"step   9371648  sps   85.6  return    72.93  x  2267.0  flag 1.00  kl 0.0005\n"}
+,{"stream_name":"stdout","time":33922.591907602,"data":"step   9375744  sps   85.6  return    72.90  x  2266.7  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":33968.145573881,"data":"step   9379840  sps   85.6  return    72.88  x  2266.7  flag 0.99  kl 0.0003\n"}
+,{"stream_name":"stdout","time":34014.971795854,"data":"step   9383936  sps   85.6  return    72.89  x  2266.8  flag 0.99  kl 0.0004\n"}
+,{"stream_name":"stdout","time":34061.555671139,"data":"step   9388032  sps   85.7  return    72.87  x  2266.5  flag 0.99  kl 0.0006\n"}
+,{"stream_name":"stdout","time":34107.66962544,"data":"step   9392128  sps   85.7  return    72.88  x  2266.4  flag 0.99  kl 0.0002\n"}
+,{"stream_name":"stdout","time":34155.480011046,"data":"step   9396224  sps   85.7  return    72.92  x  2266.8  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":34203.470861709,"data":"step   9400320  sps   85.7  return    72.93  x  2266.8  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":34250.689241938,"data":"step   9404416  sps   85.7  return    72.92  x  2266.8  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":34296.974389386,"data":"step   9408512  sps   85.7  return    72.94  x  2267.1  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":34343.730404215,"data":"step   9412608  sps   85.7  return    72.94  x  2267.1  flag 1.00  kl 0.0002\n"}
+,{"stream_name":"stdout","time":34390.19446445,"data":"step   9416704  sps   85.7  return    72.94  x  2267.2  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":34436.195762163,"data":"step   9420800  sps   85.7  return    72.95  x  2267.2  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":34482.036146998,"data":"step   9424896  sps   85.7  return    72.95  x  2267.2  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":34528.096586625,"data":"step   9428992  sps   85.7  return    72.94  x  2267.1  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":34574.905200941,"data":"step   9433088  sps   85.7  return    72.93  x  2267.0  flag 1.00  kl 0.0002\n"}
+,{"stream_name":"stdout","time":34620.612094242,"data":"step   9437184  sps   85.7  return    72.93  x  2266.8  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":34666.898189671,"data":"step   9441280  sps   85.7  return    72.92  x  2266.9  flag 1.00  kl 0.0004\n"}
+,{"stream_name":"stdout","time":34712.896703647,"data":"step   9445376  sps   85.7  return    72.88  x  2266.1  flag 0.99  kl 0.0003\n"}
+,{"stream_name":"stdout","time":34758.942468197,"data":"step   9449472  sps   85.7  return    72.88  x  2266.2  flag 0.99  kl 0.0002\n"}
+,{"stream_name":"stdout","time":34804.624515604,"data":"step   9453568  sps   85.7  return    72.89  x  2265.9  flag 0.99  kl 0.0003\n"}
+,{"stream_name":"stdout","time":34850.756583434,"data":"step   9457664  sps   85.7  return    72.89  x  2265.9  flag 0.99  kl 0.0002\n"}
+,{"stream_name":"stdout","time":34897.678187495,"data":"step   9461760  sps   85.7  return    72.89  x  2265.9  flag 0.99  kl 0.0002\n"}
+,{"stream_name":"stdout","time":34943.259713561,"data":"step   9465856  sps   85.7  return    72.94  x  2266.8  flag 1.00  kl 0.0002\n"}
+,{"stream_name":"stdout","time":34989.785291623,"data":"step   9469952  sps   85.7  return    72.91  x  2266.5  flag 0.99  kl 0.0002\n"}
+,{"stream_name":"stdout","time":35036.106823186,"data":"step   9474048  sps   85.7  return    72.92  x  2266.8  flag 0.99  kl 0.0003\n"}
+,{"stream_name":"stdout","time":35083.317314506,"data":"step   9478144  sps   85.7  return    72.92  x  2266.7  flag 0.99  kl 0.0001\n"}
+,{"stream_name":"stdout","time":35129.254116901,"data":"step   9482240  sps   85.7  return    72.92  x  2266.6  flag 0.99  kl 0.0002\n"}
+,{"stream_name":"stdout","time":35176.330095552,"data":"step   9486336  sps   85.7  return    72.92  x  2266.7  flag 0.99  kl 0.0003\n"}
+,{"stream_name":"stdout","time":35222.535990234,"data":"step   9490432  sps   85.7  return    72.95  x  2267.0  flag 1.00  kl 0.0002\n"}
+,{"stream_name":"stdout","time":35268.4324962,"data":"step   9494528  sps   85.7  return    72.95  x  2267.0  flag 1.00  kl 0.0002\n"}
+,{"stream_name":"stdout","time":35315.425279631,"data":"step   9498624  sps   85.7  return    72.94  x  2266.9  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":35361.465199536,"data":"step   9502720  sps   85.7  return    72.93  x  2267.1  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":35381.217687041,"data":"[eval] step 9502720: flag_rate 1.00 x_pos [2268, 2268, 2267, 2268, 2267]\n"}
+,{"stream_name":"stdout","time":35427.625040663,"data":"step   9506816  sps   85.7  return    72.93  x  2267.0  flag 1.00  kl 0.0003\n"}
+,{"stream_name":"stdout","time":35447.611208944,"data":"[eval] step 9506816: flag_rate 1.00 x_pos [2268, 2268, 2268, 2268, 2266]\n"}
+,{"stream_name":"stdout","time":35447.744159441,"data":"run dir: /kaggle/working/linh-1-4-transfer-seed2-10m-part3\n"}
+,{"stream_name":"stdout","time":35448.832721673,"data":"command: ['/usr/bin/python3', '-m', 'mario_ppo.evaluate', '--ckpt', '/kaggle/working/linh-1-4-transfer-seed2-10m-part3/checkpoints/step_009506816.pt', '--level', '1-4', '--episodes', '20', '--seed', '2026', '--out', '/kaggle/working/linh-1-4-transfer-seed2-part3-evaluation-20.json', '--video', '/kaggle/working/linh-1-4-transfer-seed2-part3-evaluation-20.mp4']\n"}
+,{"stream_name":"stderr","time":35450.951879413,"data":"/usr/local/lib/python3.13/dist-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools\u003c81.\n"}
+,{"stream_name":"stderr","time":35450.951924981,"data":"  from pkg_resources import resource_stream, resource_exists\n"}
+,{"stream_name":"stderr","time":35451.364010994,"data":"Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\n"}
+,{"stream_name":"stderr","time":35451.364065098,"data":"Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\n"}
+,{"stream_name":"stderr","time":35451.364069505,"data":"Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.\n"}
+,{"stream_name":"stderr","time":35451.364072587,"data":"See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n"}
+,{"stream_name":"stdout","time":35530.158292294,"data":"1-4: flag_rate 1.00 (20 lượt), x_pos trung bình 2268 -\u003e VƯỢT\n"}
+,{"stream_name":"stdout","time":35530.886890381,"data":"LINH_TRANSFER_PART3_COMPLETE {\"commit\": \"f66606d059420a63c9058913331e8a384d956ca0\", \"level\": \"1-4\", \"source_checkpoint\": \"/kaggle/input/datasets/dieulinhvuhoang/mario-ppo-linh-1-4-seed2-step6504448/step_006504448.pt\", \"seed\": 2, \"gamma\": 0.99, \"num_envs\": 16, \"torch_threads\": 2, \"total_schedule_steps\": 10000000, \"max_final_steps_without_overshoot\": 9998336, \"part_stop_at_steps\": 9506816, \"global_step\": 9506816, \"sps\": 85.7, \"training_x_pos\": 2267.0, \"training_flag_rate\": 1.0, \"evaluation_20_flag_rate\": 1.0, \"final_checkpoint\": \"/kaggle/working/linh-1-4-transfer-seed2-10m-part3/checkpoints/step_009506816.pt\", \"wall_seconds\": 35157.3, \"run_dir\": \"/kaggle/working/linh-1-4-transfer-seed2-10m-part3\"}\n"}
+,{"stream_name":"stderr","time":35534.53856587,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":35534.538608498,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":35534.989580099,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":35534.989612162,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":35536.284449513,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":35537.9680921,"data":"[NbConvertApp] Writing 295718 bytes to __results__.html\n"}
+]

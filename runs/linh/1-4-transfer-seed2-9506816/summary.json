@@ -1,0 +1,20 @@
+{
+  "commit": "f66606d059420a63c9058913331e8a384d956ca0",
+  "level": "1-4",
+  "source_checkpoint": "/kaggle/input/datasets/dieulinhvuhoang/mario-ppo-linh-1-4-seed2-step6504448/step_006504448.pt",
+  "seed": 2,
+  "gamma": 0.99,
+  "num_envs": 16,
+  "torch_threads": 2,
+  "total_schedule_steps": 10000000,
+  "max_final_steps_without_overshoot": 9998336,
+  "part_stop_at_steps": 9506816,
+  "global_step": 9506816,
+  "sps": 85.7,
+  "training_x_pos": 2267.0,
+  "training_flag_rate": 1.0,
+  "evaluation_20_flag_rate": 1.0,
+  "final_checkpoint": "/kaggle/working/linh-1-4-transfer-seed2-10m-part3/checkpoints/step_009506816.pt",
+  "wall_seconds": 35157.3,
+  "run_dir": "/kaggle/working/linh-1-4-transfer-seed2-10m-part3"
+}
