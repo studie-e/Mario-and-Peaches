@@ -1,0 +1,31 @@
+{
+  "source_checkpoint": "/mnt/d/hien/Dai hoc/Nam 3/RL/Mario-and-Peaches/best_models/1-4/checkpoint_1m.pt",
+  "start_step": 1003520,
+  "target_total_steps": 10000000,
+  "additional_target_steps": 8996480,
+  "expected_final_step": 10002432,
+  "source_sha256": "8f68b78ddc7746895c04154c892fb4db8b615d1ed6ad3de3d2f9b22fe43e232c",
+  "code_commit": "9332882560a1de955a7f6cd03f42edefbc3ac37d",
+  "train_command": [
+    "/home/oshien/venv-mario312/bin/python",
+    "-u",
+    "-m",
+    "mario_ppo.train",
+    "--config",
+    "/mnt/d/hien/Dai hoc/Nam 3/RL/Mario-and-Peaches/best_models/1-4/config.yaml",
+    "level=1-4",
+    "device=cpu",
+    "seed=1",
+    "torch_threads=2",
+    "algo.num_envs=16",
+    "algo.num_steps=256",
+    "algo.gamma=0.99",
+    "algo.total_steps=10000000",
+    "checkpoint_every=500000",
+    "eval_episodes=5",
+    "video=true",
+    "resume=/mnt/d/hien/Dai hoc/Nam 3/RL/Mario-and-Peaches/best_models/1-4/checkpoint_1m.pt",
+    "run_dir=/mnt/d/hien/Dai hoc/Nam 3/RL/Mario-and-Peaches/runs/1-4/hien-cuc-resume-10m-20261130"
+  ],
+  "note": "Plan budget includes probe. Resume optimizer and step; linear LR schedule extended from 1M to 10M, not equivalent to uninterrupted 10M training. Original best model preserved."
+}
