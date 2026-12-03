@@ -1,0 +1,16 @@
+{
+  "level": "1-4",
+  "episodes": 100,
+  "seed": 2026,
+  "max_steps": 3000,
+  "torch_threads_per_worker": 1,
+  "candidates": {
+    "hien": "runs/1-4/hien-cuc-selected-5m-20261130/checkpoints/step_005001216.pt",
+    "linh": "runs/1-4/linh/transfer-seed2-step009506816/checkpoints/step_009506816.pt",
+    "cuc": "runs/1-4/cuc-tu-dau-g099-seed1-2m/checkpoints/step_002002944.pt",
+    "chi": "runs/1-4/chi/checkpoint_3m.pt"
+  },
+  "code_commit": "86e47eca1d231f7bfdf95836d7e6cbd735fbe8ff",
+  "selection_rule": "Highest flag_rate; ties reported as ties, representative chosen by fewer training steps.",
+  "caveat": "Different training budgets, seeds and methods: checkpoint selection, not a controlled algorithm comparison."
+}

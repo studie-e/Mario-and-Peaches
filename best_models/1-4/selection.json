@@ -1,0 +1,18 @@
+﻿{
+    "level":  "1-4",
+    "selected_owner":  "chi",
+    "checkpoint":  "best_models/1-4/selected-20261204/checkpoint.pt",
+    "source_checkpoint":  "runs/1-4/chi/checkpoint_3m.pt",
+    "sha256":  "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "global_step":  3002368,
+    "flag_rate":  1.0,
+    "episodes":  100,
+    "seed":  2026,
+    "top_owners":  [
+                       "chi",
+                       "linh"
+                   ],
+    "selection_rule":  "Highest flag_rate; ties reported as ties, representative chosen by fewer training steps.",
+    "comparison":  "results/so-sanh-1-4-bon-nguoi-100-luot-20261204/selection.json",
+    "caveat":  "Chi and Linh tied at 100/100; Chi chosen for lower training-step budget, not proven superior success probability. Original 1M model retained in parent directory."
+}
