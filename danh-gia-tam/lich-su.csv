@@ -12,3 +12,4 @@ thoi_diem,level,ckpt,global_step,flag_rate,mean_x_pos,solved
 2026-12-04 00:35,1-4,runs/1-4/cuc-tu-dau-g099-seed1-2m/checkpoints/step_001003520.pt,1003520,0.9,2208,True
 2026-12-04 00:36,1-4,runs/1-4/cuc-tu-dau-g099-seed1-2m/checkpoints/step_001503232.pt,1503232,1.0,2267,True
 2026-12-04 00:37,1-4,runs/1-4/cuc-tu-dau-g099-seed1-2m/checkpoints/step_002002944.pt,2002944,1.0,2266,True
+2026-12-04 02:27,1-1,runs/1-1/cuc/gamma099-seed1-3m/checkpoints/step_003002368.pt,3002368,1.0,3161,True

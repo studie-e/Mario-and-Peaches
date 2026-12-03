@@ -1,8 +1,8 @@
-level: 1-4
+level: 4-2
 seed: 1
 device: cpu
-run_dir: runs/1-4/hien-tham-do-1m
-resume: checkpoints/xuat-phat-1-1.pt
+run_dir: runs/4-2/hien-transfer-seed1-1m
+resume: best_models/1-1/xuat-phat-1-1.pt
 torch_threads: 2
 checkpoint_every: 500000
 eval_episodes: 5
@@ -31,7 +31,7 @@ algo:
   lr: 0.00025
   anneal_lr: true
   adam_eps: 1.0e-05
-  gamma: 0.9
+  gamma: 0.99
   gae_lambda: 0.95
   clip_coef: 0.2
   clip_vloss: false
