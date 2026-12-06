@@ -1,0 +1,58 @@
+# Cấu hình màn ngoài danh sách 4-2 của Chi:
+# học chuyển giao từ checkpoint 1-4 đã định hình phần thưởng + seed mới + tiếp tục định hình.
+# Chạy: python -m mario_ppo.train --config configs/chi_4-2_shaping.yaml
+#
+# Lưu ý: 4-2 là màn underground (ống, hố, kẻ địch), không phải lâu đài như 1-4.
+# Wrapper CastleRewardShaping vẫn dùng được vì các thành phần đều chung:
+#   - thưởng chạm cờ,
+#   - thưởng tiến độ theo best_x,
+#   - phạt đứng yên và cắt lượt kẹt.
+level: "4-2"
+seed: 3
+device: cpu
+run_dir: null
+resume: null          # notebook tự tạo checkpoint chuyển giao từ 1-4 rồi truyền resume=...
+torch_threads: 2
+checkpoint_every: 500000
+eval_episodes: 5
+eval_max_steps: 3000
+video: true
+env:
+  actions: simple
+  frame_skip: 4
+  frame_stack: 4
+  size: 84
+  weights:
+  - 1.0
+  - 1.0
+  - 2.0
+  - 0.05
+  - 0.05
+  noop_max: 30
+  normalize_reward: true
+  # Định hình phần thưởng cho 4-2 (chỉ bật khi train, tắt khi eval_mode=True).
+  # 4-2 có hố đầu màn ở x ≈ 200; thưởng tiến độ giúp vượt hố, phạt đứng yên giúp tránh kẹt.
+  shaping_flag_bonus: 10.0
+  shaping_progress_bonus: 0.01
+  shaping_stall_grace_steps: 30
+  shaping_stall_penalty: 0.05
+  max_no_progress_steps: 150
+model: {}
+algo:
+  num_envs: 16
+  num_steps: 256
+  num_minibatches: 8
+  update_epochs: 4
+  total_steps: 5000000
+  lr: 0.00025
+  anneal_lr: true
+  adam_eps: 1.0e-05
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  clip_vloss: false
+  norm_adv: true
+  ent_coef: 0.01
+  vf_coef: 0.25
+  max_grad_norm: 0.5
+  target_kl: null

@@ -74,6 +74,9 @@ Mẹo đặt trong khối này không chạy khi đánh giá, nên không ảnh 
 |---|---|
 | `ke-hoach-mario-ppo.md` | Kế hoạch, phân công, lịch họp |
 | `notebooks/kaggle_train.ipynb` | Notebook huấn luyện trên Kaggle (phiên CPU, resume qua nhiều phiên 12 giờ) |
+| `notebooks/kaggle_train_chi_1-4.ipynb` | Notebook màn thưởng 1-4 của Chi (chuyển giao + shaping, seed 2) |
+| `notebooks/kaggle_train_chi_4-2.ipynb` | Notebook màn ngoài danh sách 4-2 của Chi (chuyển giao từ 1-4 shaping, seed 3) |
+| `docs/chi-tuan-5.md` | Tổng hợp Tuần 5 của Chi: chốt 1-4, kết quả shaping, baseline 4-2 |
 | `scripts/chuyen_giao.py` | Tạo checkpoint xuất phát cho học chuyển giao (giữ trọng số, đưa số bước về 0) |
 | `scripts/cham_diem.py` | Chấm checkpoint bằng đúng lệnh Mục 4; `--nop` chép vào `nop-bai/` |
 | `scripts/dong_goi.py` | Kiểm tra và nén `nhom-<số>.zip` |
