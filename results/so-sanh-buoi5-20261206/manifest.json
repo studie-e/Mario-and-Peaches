@@ -1,0 +1,69 @@
+{
+  "episodes": 20,
+  "seed": 2026,
+  "max_steps": 3000,
+  "code_commit": "74fd864af65ca275a13f65412de4d46b66815788",
+  "rule": "Final saved checkpoint per run. Identical weights evaluated once. Rank within level by flag_rate; preserve ties.",
+  "inventory": [
+    {
+      "id": "model_000",
+      "run": "runs/2-4/hien-transfer-seed1-1m",
+      "checkpoint": "runs/2-4/hien-transfer-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "2-4",
+      "global_step": 1003520,
+      "sha256": "dbee078d57b3634d8572c76ced6020d539c45a8c6327bc05247a1d574cb3df0b",
+      "model_sha256": "a93e6d7eb4605ea79772f2390a8f9a3c355725cb91a844006f3f68b15f2c0479",
+      "aliases": []
+    },
+    {
+      "id": "model_001",
+      "run": "runs/4-2/chi",
+      "checkpoint": "runs/4-2/chi/checkpoint_1m.pt",
+      "level": "4-2",
+      "global_step": 1003520,
+      "sha256": "3334aaa72a02b73a6fc025c45ca473056efbc73a95ec5ebab4a3cdb12213a977",
+      "model_sha256": "ca9ae60f2f647362c2f576e8ac7f5af4523b17ab42592b9fb7f10be079a8e930",
+      "aliases": []
+    },
+    {
+      "id": "model_002",
+      "run": "runs/4-2/hien-transfer-seed1-1m",
+      "checkpoint": "runs/4-2/hien-transfer-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "4-2",
+      "global_step": 1003520,
+      "sha256": "be2beae85dbfeffa2990791a43265230925c682469aae29f0dbc7060a00c6c95",
+      "model_sha256": "3b0a0e0bfaacf6b14b4683cdb850f4b3819e4ad1c17d11c5bcbdf9ef954707fc",
+      "aliases": []
+    },
+    {
+      "id": "model_003",
+      "run": "runs/7-1/hien-transfer-seed1-1m",
+      "checkpoint": "runs/7-1/hien-transfer-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "7-1",
+      "global_step": 1003520,
+      "sha256": "0d6c4212a3f675864d06504f64f87cb8d400b35a5e2ad85126952ad05406fe53",
+      "model_sha256": "bd9bf213da1839d21ba1483e306a024e31f7fbf152a6ad5cacb5dc7e69c7b87d",
+      "aliases": []
+    },
+    {
+      "id": "model_004",
+      "run": "runs/7-1/linh/transfer-seed2-part1-cancelled",
+      "checkpoint": "runs/7-1/linh/transfer-seed2-part1-cancelled/checkpoints/step_002502656.pt",
+      "level": "7-1",
+      "global_step": 2502656,
+      "sha256": "dc2e4d14ede3d996d15911ad37e96c966cb32ff6f970c1b260a81c9a8befe94f",
+      "model_sha256": "ded3b4b7f36f20c5f26a77f2568f7552f08205426ccbbad4113c8c61d5bf427e",
+      "aliases": []
+    },
+    {
+      "id": "model_005",
+      "run": "runs/8-1/hien-transfer-seed1-1m",
+      "checkpoint": "runs/8-1/hien-transfer-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "8-1",
+      "global_step": 1003520,
+      "sha256": "bb9cd397e76288949883900f19256aee1093dd5ae81a6a2d07f1c7c789ca7cba",
+      "model_sha256": "6a3f6d2f2f06b6079a8ea2f112e9d02845bb525f6fa80c20d3baab89a06d3aa0",
+      "aliases": []
+    }
+  ]
+}
