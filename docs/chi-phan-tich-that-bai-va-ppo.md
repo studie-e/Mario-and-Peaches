@@ -1,6 +1,6 @@
 # Phần báo cáo của Chi: Hàm mất mát PPO, Tổng hợp kết quả và Phân tích thất bại
 
-Tài liệu này tổng hợp đầy đủ các phần việc của **Chi** theo phân công trong `ke-hoach-mario-ppo.md` (từ Buổi 2 đến hết Tuần 4 / Buổi 6), giữ nguyên toàn bộ kết quả và mã nguồn đã hoàn thành trước đó.
+Tài liệu này tổng hợp đầy đủ các phần việc của **Chi** theo phân công trong `ke-hoach-mario-ppo.md` (từ Buổi 2 đến hết Tuần 5 / Buổi 6), giữ nguyên toàn bộ kết quả và mã nguồn đã hoàn thành trước đó. Bản cập nhật ngày 06/12/2026 bổ sung kết quả chấm chính thức màn thưởng `1-4` và kế hoạch màn ngoài danh sách `4-2`.
 
 ---
 
@@ -35,6 +35,7 @@ Trong `mario_ppo/ppo.py`, Chi phụ trách 3 hàm cốt lõi của bước cập
 | Màn | Thư mục chạy | Cấu hình chính | Số bước | Tốc độ (sps) | `flag_rate` (20 lượt, seed 2026) | `flag_rate` (100 lượt, seed 2026) | `mean_x_pos` | Ghi chú từ log & đánh giá |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | `1-1` | `runs/chi/` | Từ đầu, `gamma=0.99`, `seed=2` | 3.002.368 | 90,4 | **1,00** (20/20) | **0,98** (98/100) | 3161,0 (20L) / 3145,4 (100L) | Hội tụ ổn định, 2 lượt hụt ở 100L tại `x=2009` và `2752` |
+| `1-4` | `runs/1-4/chi/` | Chuyển giao từ `xuat-phat-1-1.pt`, `gamma=0.99`, `seed=2`, `CastleRewardShaping` | 3.002.368 | 139,5 | **1,00** (20/20) | **1,00** (100/100) | 2253,8 (20L) / 2252,9 (100L) | Không còn lượt chết ở cụm Bowser/rìu; mọi lượt kết thúc ở `x≈2244–2256` sau `189–190` bước |
 | `5-2` | `runs/5-2/` | Chuyển giao từ `xuat-phat-1-1.pt`, `gamma=0.99`, `seed=1` | 1.003.520 | 81,2 | — | **0,00** (0/100) | 1595,5 | Train cuối có 0,01 trên 100L gần nhất nhưng đánh giá 100L đạt 0/100; chết dày ở đầu màn (`x ≈ 710–748`) |
 | `6-1` | `runs/6-1/` | Chuyển giao từ `xuat-phat-1-1.pt`, `gamma=0.99`, `seed=1` | 1.003.520 | 85,1 | — | **0,88** (88/100) | 2908,7 | Chuyển giao tốt sau 1M bước, 12 lượt thất bại rải trong `x = 1633–2809` |
 
@@ -72,6 +73,14 @@ Dữ liệu đánh giá hiện có trên màn 1-4 (từ các lần chạy của 
 3. **Lưỡng lự / kẹt hết giờ ở cuối màn (`steps = 1454` và `1481` tại `x ≈ 2266–2270`):**
    - Ở `hien-tham-do-1m` mốc 500k, có 2 lượt đạt `x = 2266` và `2270` nhưng kéo dài tới `1454` và `1481` bước thay vì kết thúc ở `~193` bước: Mario đi tới sát rìu/vùng Bowser rồi chần chừ hoặc kẹt hành động mà không chạm rìu thành công.
 
+**Kết quả sau khi áp dụng `CastleRewardShaping` (checkpoint 3M của Chi, chấm đúng Mục 4):**
+- **20 lượt:** `flag_rate = 1,00` (20/20), `mean_x_pos = 2253,75`.
+- **100 lượt:** `flag_rate = 1,00` (100/100), `mean_x_pos = 2252,86`.
+- Không còn lượt chết ở các cụm `x ≈ 1297–1299`, `1591`, `2226–2233`; mọi lượt kết thúc ở `x ≈ 2244–2256` sau `189–190` bước, tức không còn trạng thái kẹt `>1400` bước.
+- JSON: `runs/1-4/chi/evaluation_20.json`, `runs/1-4/chi/evaluation_100.json`; video demo: `runs/1-4/chi/1-4-demo.mp4`.
+- Biểu đồ trước/sau: `figures/chi-x-cuoi-1-4-truoc-sau-shaping.png`; sau shaping: `figures/chi-x-cuoi-1-4-sau-shaping.png`.
+- So với baseline `best_models/1-4` (17/20 = 0,85 và 94/100 = 0,94), shaping nâng lên 20/20 và 100/100. Đây là **một seed** cho mỗi bên, nên báo cáo ghi nhận là bằng chứng mạnh, không khẳng định chắc chắn cho mọi seed.
+
 ---
 
 ## 4. Mẹo định hình phần thưởng của Chi cho màn 1-4 và kế hoạch chạy Kaggle
@@ -92,8 +101,35 @@ Từ 3 dạng thất bại trên, Chi đề xuất wrapper `CastleRewardShaping`
   2. Tải `notebooks/kaggle_train_chi_1-4.ipynb` lên Kaggle (Accelerator = `None`, Internet = `On`).
   3. Bấm **Save & Run All (Commit)**. Notebook tự chạy `pytest`, huấn luyện 3M bước (hoặc resume nếu cần lên 5M–10M), chấm lại mọi checkpoint theo đúng lệnh Mục 4 (`20` lượt, `seed=2026`), ghi video tốt nhất, và sinh biểu đồ `failure_analysis.py` + `ve_do_thi.py`.
 
-### Khung điền kết quả sau khi chạy xong trên Kaggle (cập nhật vào báo cáo cuối)
-- Commit chạy Kaggle: `________`
-- Tốc độ thực tế (`sps`): `________` | Tổng bước đạt được: `________`
-- `flag_rate` (20 lượt, `seed=2026`): `________` | `mean_x_pos`: `________`
-- So sánh trước vs. sau shaping trên 1-4: đối chiếu với baseline chuyển giao không shaping (`85%` ở 20 lượt, `94%` ở 100 lượt của `best_models/1-4/`), kiểm tra xem cụm chết `x = 2231–2233` và lỗi kẹt cuối màn có giảm hay không.
+### Kết quả chạy Kaggle và so sánh trước/sau shaping trên 1-4
+- Commit chạy Kaggle: `6354e09` (run `runs/1-4/chi/`, 3M bước; log/progress/evals đã có trong repo).
+- Tốc độ thực tế: `139,5` sps | Tổng bước đạt được: `3.002.368`.
+- `flag_rate` (20 lượt, `seed=2026`): **1,00** (20/20) | `mean_x_pos`: `2253,75`.
+- `flag_rate` (100 lượt, `seed=2026`): **1,00** (100/100) | `mean_x_pos`: `2252,86`.
+- So với baseline chuyển giao không shaping (`best_models/1-4/`: `0,85` ở 20 lượt, `0,94` ở 100 lượt): shaping nâng lên **20/20** và **100/100**; cụm chết `x = 2231–2233` và lỗi kẹt cuối màn không còn xuất hiện. Đây là một seed mỗi bên, nên kết luận trong báo cáo là "bằng chứng mạnh", không phải "chắc chắn cho mọi seed".
+
+---
+
+## 5. Màn ngoài danh sách 4-2 (chuẩn bị cho Buổi 6)
+
+Sau khi 1-4 đã đạt, Chi chuyển sang ứng viên ngoài danh sách `4-2` để lấy tối đa +10 điểm thưởng. `4-2` là màn underground (ống, hố, kẻ địch), **không thay thế** kết quả 1-4.
+
+### 5.1 Thăm dò baseline trên 4-2
+- Checkpoint 1-1 (`best_models/1-1/xuat-phat-1-1.pt`): **0/20**, `mean_x_pos = 235,7`; chết ở `x ≈ 197–345` sau `22–39` bước.
+- Checkpoint 1-4 shaping của Chi (`runs/1-4/chi/checkpoint_3m.pt`): **0/20**, `mean_x_pos = 215,6`; chết ở `x ≈ 191–350` sau `23–38` bước.
+- Nút thắt đầu tiên là hố/ống ngay đầu màn (`x ≈ 200`). Vì vậy shaping cho 4-2 giữ nguyên ba thành phần: thưởng tiến độ theo `best_x`, phạt đứng yên/cắt lượt kẹt, và thưởng chạm cờ.
+- JSON baseline: `results/chi-4-2-baseline-20261206/`.
+
+### 5.2 Notebook và cấu hình
+- **Notebook:** `notebooks/kaggle_train_chi_4-2.ipynb`
+- **Cấu hình:** `configs/chi_4-2_shaping.yaml`
+- **Nguồn chuyển giao:** `runs/1-4/chi/checkpoint_3m.pt` (1-4 shaping, 100/100); notebook tự tạo checkpoint chuyển giao bằng `scripts/chuyen_giao.py` (giữ trọng số, đưa `global_step` về 0, optimizer mới).
+- **Seed:** `3` (khác seed 2 của 1-4).
+- **Ngân sách:** `5.000.000` bước, `num_envs=16`, `num_steps=256`, `gamma=0.99`, `torch_threads=2`; dự kiến ~10 giờ ở 140 sps. Notebook đặt `TIME_LIMIT=10.5h` để chừa ~1,5 giờ cho cài đặt và chấm checkpoint cuối trong giới hạn 12 giờ của Kaggle.
+- **Định hình phần thưởng:** giống 1-4 (`flag_bonus=10.0`, `progress_bonus=0.01`, `stall_grace_steps=30`, `stall_penalty=0.05`, `max_no_progress_steps=150`).
+- **Đánh giá:** notebook chấm mọi checkpoint bằng 20 lượt `seed=2026`, chọn checkpoint tốt nhất, chấm thêm 100 lượt, ghi video và vẽ `failure_analysis.py` + `ve_do_thi.py`.
+
+### 5.3 Cách kết luận
+- Nếu `flag_rate ≥ 0,80` (16/20): 4-2 đạt điểm thưởng; nộp JSON/video/checkpoint và ghi rõ đây là màn ngoài danh sách.
+- Nếu `0 < flag_rate < 0,80`: vẫn nộp JSON/video/checkpoint để lấy điểm thưởng một phần (đề tính theo tỉ lệ), đồng thời dùng biểu đồ để tìm nút thắt tiếp theo.
+- Nếu `flag_rate = 0`: dùng biểu đồ `chi-x-cuoi-4-2-sau-shaping.png` để tìm nút thắt tiếp theo, rồi mới quyết định chạy thêm hay dừng; không hy sinh thời gian báo cáo và demo 1-4.
