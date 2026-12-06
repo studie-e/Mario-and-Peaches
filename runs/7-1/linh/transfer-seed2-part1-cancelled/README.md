@@ -2,7 +2,7 @@
 
 Phiên Kaggle part 1 được dừng theo yêu cầu của nhóm ở khoảng 2,81 triệu bước. Các checkpoint đã ghi trước khi dừng vẫn tải được. Đây **không phải** lượt 10 triệu bước hoàn chỉnh.
 
-Để so sánh công bằng với các thành viên chỉ train 1 triệu bước, checkpoint được chọn để push là `checkpoints/step_001003520.pt` (mốc PPO đầu tiên sau 1M bước). Các checkpoint khác chỉ lưu local, không đưa lên Git.
+Toàn bộ checkpoint đã ghi trước khi dừng được lưu và push trong `checkpoints/`. Để so sánh công bằng với các thành viên chỉ train 1 triệu bước, dùng `checkpoints/step_001003520.pt` (mốc PPO đầu tiên sau 1M bước).
 
 - Nguồn transfer: `best_models/1-1/xuat-phat-1-1.pt` của nhóm (trọng số 1-1, reset bước và optimizer).
 - Cấu hình: `level=7-1`, `seed=2`, `gamma=0.99`, `num_envs=16`, `num_steps=256`, `torch_threads=2`; lịch LR đặt theo `total_steps=10_000_000`.
