@@ -1,0 +1,338 @@
+{
+  "episodes": 20,
+  "seed": 2026,
+  "max_steps": 3000,
+  "code_commit": "74fd864af65ca275a13f65412de4d46b66815788",
+  "rule": "Final saved checkpoint per run. Identical weights evaluated once. Rank within level by flag_rate; preserve ties.",
+  "inventory": [
+    {
+      "id": "model_000",
+      "run": "runs/1-1/chi/gamma099-seed2-3m",
+      "checkpoint": "runs/1-1/chi/gamma099-seed2-3m/checkpoints/step_003002368.pt",
+      "level": "1-1",
+      "global_step": 3002368,
+      "sha256": "1c5c33dfdbfeeded14b0de48875d296b918d0bde144b907760eab6a0c08f9d75",
+      "model_sha256": "02c695f35d9002f1261dec0dee74dc0c1340e5cad3f261fc9ea0c6f9afe7773a",
+      "aliases": []
+    },
+    {
+      "id": "model_001",
+      "run": "runs/1-1/cuc/gamma099-seed1-3m",
+      "checkpoint": "runs/1-1/cuc/gamma099-seed1-3m/checkpoints/step_003002368.pt",
+      "level": "1-1",
+      "global_step": 3002368,
+      "sha256": "090bac5d7b14ebc063f974408d4ee739ab7d65f76be3b9e76813a65385f1e8dd",
+      "model_sha256": "324fdc06caec8746873ac219f7a95ff7299601aaa294a8a67aa7a75956bc8886",
+      "aliases": []
+    },
+    {
+      "id": "model_002",
+      "run": "runs/1-1/hien-benchmark-16env-2threads",
+      "checkpoint": "runs/1-1/hien-benchmark-16env-2threads/checkpoints/step_000053248.pt",
+      "level": "1-1",
+      "global_step": 53248,
+      "sha256": "2289d9489d57819fe2f59b6e1dbe6415d453949b5a2819ae16df48cac6af00de",
+      "model_sha256": "c346e1e58a8bc8ca44e12eb437317a0bc66f319fd092274cdc7e968ae1d6b35e",
+      "aliases": []
+    },
+    {
+      "id": "model_003",
+      "run": "runs/1-1/hien-gamma09-seed1-3m",
+      "checkpoint": "runs/1-1/hien-gamma09-seed1-3m/checkpoints/step_003002368.pt",
+      "level": "1-1",
+      "global_step": 3002368,
+      "sha256": "49ef2d3aa9f47b84609be864aef2e4cc79ade9720ac1ed2b7f95072741d35b7d",
+      "model_sha256": "1f1643cb15e99bb0b5cdad66068703164d22424e3fe5af3656f92e49e1786b9f",
+      "aliases": [
+        {
+          "id": "model_004",
+          "run": "runs/1-1/hien/gamma09-seed1-3m",
+          "checkpoint": "runs/1-1/hien/gamma09-seed1-3m/checkpoints/step_003002368.pt",
+          "level": "1-1",
+          "global_step": 3002368,
+          "sha256": "49ef2d3aa9f47b84609be864aef2e4cc79ade9720ac1ed2b7f95072741d35b7d",
+          "model_sha256": "1f1643cb15e99bb0b5cdad66068703164d22424e3fe5af3656f92e49e1786b9f"
+        }
+      ]
+    },
+    {
+      "id": "model_004",
+      "run": "runs/1-1/hien/gamma09-seed1-3m",
+      "checkpoint": "runs/1-1/hien/gamma09-seed1-3m/checkpoints/step_003002368.pt",
+      "level": "1-1",
+      "global_step": 3002368,
+      "sha256": "49ef2d3aa9f47b84609be864aef2e4cc79ade9720ac1ed2b7f95072741d35b7d",
+      "model_sha256": "1f1643cb15e99bb0b5cdad66068703164d22424e3fe5af3656f92e49e1786b9f"
+    },
+    {
+      "id": "model_005",
+      "run": "runs/1-1/linh/gamma09-seed2-3m-16env",
+      "checkpoint": "runs/1-1/linh/gamma09-seed2-3m-16env/checkpoints/step_003002368.pt",
+      "level": "1-1",
+      "global_step": 3002368,
+      "sha256": "cce9a8837f5f166fcac9023e191f462aca56b7e86c5cbdf1a908f7c073bc6141",
+      "model_sha256": "cd65f7620d7349d859932653ad6737134b68ada29a7d168194e1851061f1eb01",
+      "aliases": []
+    },
+    {
+      "id": "model_006",
+      "run": "runs/1-1/linh/gamma09-seed2-3m-8env",
+      "checkpoint": "runs/1-1/linh/gamma09-seed2-3m-8env/checkpoints/step_003000320.pt",
+      "level": "1-1",
+      "global_step": 3000320,
+      "sha256": "861248372caf846aa5638e04301d9082b45fa9a23c825d0f0290fc40cabc249b",
+      "model_sha256": "00bc3dd351211248435783274ae6b862a2f744b43fa40d7902fc8d289ada923a",
+      "aliases": []
+    },
+    {
+      "id": "model_007",
+      "run": "runs/1-2/hien-ablation-20261129/entropy003",
+      "checkpoint": "runs/1-2/hien-ablation-20261129/entropy003/checkpoints/step_001003520.pt",
+      "level": "1-2",
+      "global_step": 1003520,
+      "sha256": "4021a91cb95bbcd17b2f2f129d6e86b54759fdecb1fa90e45a46ad3c61e9c1dd",
+      "model_sha256": "79482648e3a10d4be9ccf8928e6e64693272199d3fcb355f535bb6b4a8955c50",
+      "aliases": []
+    },
+    {
+      "id": "model_008",
+      "run": "runs/1-2/hien-ablation-20261129/gamma09",
+      "checkpoint": "runs/1-2/hien-ablation-20261129/gamma09/checkpoints/step_001003520.pt",
+      "level": "1-2",
+      "global_step": 1003520,
+      "sha256": "b1e8b7a7cc6da4e50b6ea277de77023499eec0ffa6fbbfed3f7f5ad2e5c9e4bf",
+      "model_sha256": "2e84b4c71560eee327d04cfbfb8ff39730d23fee22006a8069aac1eed716da26",
+      "aliases": []
+    },
+    {
+      "id": "model_009",
+      "run": "runs/1-2/hien-ablation-20261129/lr1e4",
+      "checkpoint": "runs/1-2/hien-ablation-20261129/lr1e4/checkpoints/step_001003520.pt",
+      "level": "1-2",
+      "global_step": 1003520,
+      "sha256": "ca08a30eff0cecd6e1cb9f3d51fbad37a7be6f6a42b0bc5e1ce3e954e81a786f",
+      "model_sha256": "5b3f2ff91a444ca1f564d61b198e0a13e067d729f69442ebc1b41eecc6d3a173",
+      "aliases": []
+    },
+    {
+      "id": "model_010",
+      "run": "runs/1-2/hien-best-cuc-gamma099-seed1-1m-20261126",
+      "checkpoint": "runs/1-2/hien-best-cuc-gamma099-seed1-1m-20261126/checkpoints/step_001003520.pt",
+      "level": "1-2",
+      "global_step": 1003520,
+      "sha256": "2b8d8b6547950d13017c6a5fd571dcf5d88f7bc12d1e6ed88ff99dadd0159be0",
+      "model_sha256": "cd82ac163406056e79937c69fe1da6405e1526676949379cb086cf9a16a3e5a6",
+      "aliases": []
+    },
+    {
+      "id": "model_011",
+      "run": "runs/1-2/hien-tham-do-1m",
+      "checkpoint": "runs/1-2/hien-tham-do-1m/checkpoints/step_001003520.pt",
+      "level": "1-2",
+      "global_step": 1003520,
+      "sha256": "c7e7e363c27c5fb9d622af1d71f3883658a7840d82fdd4c3215de457701e06d2",
+      "model_sha256": "eb93e0be630ac66e6ddd727316a27e11c1e63fdc3f6f4b14eddcf26f0c5501ee",
+      "aliases": []
+    },
+    {
+      "id": "model_012",
+      "run": "runs/1-4/chi",
+      "checkpoint": "runs/1-4/chi/checkpoint_3m.pt",
+      "level": "1-4",
+      "global_step": 3002368,
+      "sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+      "model_sha256": "4f0228f5bb32239f73e87d131b3b61abe204c09ab6357cb137e630da2a507277",
+      "aliases": []
+    },
+    {
+      "id": "model_013",
+      "run": "runs/1-4/cuc-tu-dau-g099-seed1-1m",
+      "checkpoint": "runs/1-4/cuc-tu-dau-g099-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "1-4",
+      "global_step": 1003520,
+      "sha256": "ec8367c5e4b3103221c61e8c04974b2aa389c39a8e2471d1f145e6becdeef778",
+      "model_sha256": "39c1c757ad8c6c8646be0e636da9def6f879416942fb2d191d1e0dc121be16bb",
+      "aliases": []
+    },
+    {
+      "id": "model_014",
+      "run": "runs/1-4/cuc-tu-dau-g099-seed1-2m",
+      "checkpoint": "runs/1-4/cuc-tu-dau-g099-seed1-2m/checkpoints/step_002002944.pt",
+      "level": "1-4",
+      "global_step": 2002944,
+      "sha256": "dd4da76973bdc220359bb8a971222e8f559bf539a2687ae2f7b1e98b5626a68a",
+      "model_sha256": "ef11e186e8aa6038b59c0df2e91d3e374ca1a71cf41d162c64d057189ba422cf",
+      "aliases": []
+    },
+    {
+      "id": "model_015",
+      "run": "runs/1-4/hien-best-cuc-gamma099-seed1-1m-20261126",
+      "checkpoint": "runs/1-4/hien-best-cuc-gamma099-seed1-1m-20261126/checkpoints/step_001003520.pt",
+      "level": "1-4",
+      "global_step": 1003520,
+      "sha256": "8f68b78ddc7746895c04154c892fb4db8b615d1ed6ad3de3d2f9b22fe43e232c",
+      "model_sha256": "56e12dcfffe19313243b2854b0b3a1ab12be3d3fe6b28a29e081998d809a4a61",
+      "aliases": []
+    },
+    {
+      "id": "model_016",
+      "run": "runs/1-4/hien-cuc-resume-10m-20261130",
+      "checkpoint": "runs/1-4/hien-cuc-resume-10m-20261130/checkpoints/step_006000640.pt",
+      "level": "1-4",
+      "global_step": 6000640,
+      "sha256": "c8f99aa99a58f752875514547555c9c59490a1feb5ca9c77ecead8024ea69857",
+      "model_sha256": "7f09579da3fb48cbed5c1bab08e34fd2a31fba3da5ddef40a2dbc672de79cbe5",
+      "aliases": []
+    },
+    {
+      "id": "model_017",
+      "run": "runs/1-4/hien-cuc-selected-5m-20261130",
+      "checkpoint": "runs/1-4/hien-cuc-selected-5m-20261130/checkpoints/step_005001216.pt",
+      "level": "1-4",
+      "global_step": 5001216,
+      "sha256": "6e576402c84e40ee7563dac56b11d4e1c8214584d533fa3297105406d79de85f",
+      "model_sha256": "bc14a1016a64ed15618c97bbcbfb73d6ca9598069cb9bb95435432a3c8fe7851",
+      "aliases": []
+    },
+    {
+      "id": "model_018",
+      "run": "runs/1-4/hien-tham-do-1m",
+      "checkpoint": "runs/1-4/hien-tham-do-1m/checkpoints/step_001003520.pt",
+      "level": "1-4",
+      "global_step": 1003520,
+      "sha256": "d64e4eeec9009ec8a6d28feb5cb87eeedb084ebf763d9dd4ad47869b322689e5",
+      "model_sha256": "723dd943481a992cfee516d396a60c9e53c803f541df0dcd0b161f4746e75405",
+      "aliases": []
+    },
+    {
+      "id": "model_019",
+      "run": "runs/1-4/linh/transfer-seed2-step009506816",
+      "checkpoint": "runs/1-4/linh/transfer-seed2-step009506816/checkpoints/step_009506816.pt",
+      "level": "1-4",
+      "global_step": 9506816,
+      "sha256": "c52942b4a9c2c734f173829cf91627e5d5f7bdcdeb6a978655a439b84d4b10b0",
+      "model_sha256": "5e1ba362ee390d4c153df02c74049a6c29b48aa3ae02cddcd653adb483ecdbe3",
+      "aliases": []
+    },
+    {
+      "id": "model_020",
+      "run": "runs/2-1/linh/transfer-seed2-1m",
+      "checkpoint": "runs/2-1/linh/transfer-seed2-1m/checkpoints/step_001003520.pt",
+      "level": "2-1",
+      "global_step": 1003520,
+      "sha256": "3f89e6f4259d1f6f69c69c4a361c75c7379b5782cee80c00f3a71b23d4312f87",
+      "model_sha256": "50c14673af0c618286cbfe15a137a3e88602cdc9498cc8354af13271ffcf95f5",
+      "aliases": []
+    },
+    {
+      "id": "model_021",
+      "run": "runs/2-4/hien-transfer-seed1-1m",
+      "checkpoint": "runs/2-4/hien-transfer-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "2-4",
+      "global_step": 1003520,
+      "sha256": "dbee078d57b3634d8572c76ced6020d539c45a8c6327bc05247a1d574cb3df0b",
+      "model_sha256": "a93e6d7eb4605ea79772f2390a8f9a3c355725cb91a844006f3f68b15f2c0479",
+      "aliases": []
+    },
+    {
+      "id": "model_022",
+      "run": "runs/3-1/linh/transfer-seed2-1m",
+      "checkpoint": "runs/3-1/linh/transfer-seed2-1m/checkpoints/step_001003520.pt",
+      "level": "3-1",
+      "global_step": 1003520,
+      "sha256": "3d6a986241248505dc9b894c975132ee616731c00313178d765f76e42600b1fc",
+      "model_sha256": "3c0ffd52adacedd4884d3f303d1b62a1874b54199addf731139f43e2dfe71c19",
+      "aliases": []
+    },
+    {
+      "id": "model_023",
+      "run": "runs/3-3/cuc-chuyen-giao-g099-seed1-1m",
+      "checkpoint": "runs/3-3/cuc-chuyen-giao-g099-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "3-3",
+      "global_step": 1003520,
+      "sha256": "a80d1647b0506d33b8bbc145a34f4f428d5adcb8222156b1fb98ea5b27a9abf5",
+      "model_sha256": "8ff33729d01f93519543558f61c5c6de334cc7abbd378e5cfa52e0277382e6e5",
+      "aliases": []
+    },
+    {
+      "id": "model_024",
+      "run": "runs/4-1/chuyen-giao-tu-1-1-g099-seed1-1m",
+      "checkpoint": "runs/4-1/chuyen-giao-tu-1-1-g099-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "4-1",
+      "global_step": 1003520,
+      "sha256": "7fb055a8fdc1e88cecf29fad635ecec4203cf625539b965b85a751af2ba589f6",
+      "model_sha256": "5f08adecbcc3aeae3127293a4c969f3f8ca56a547c89e475a46217484a75ebd4",
+      "aliases": []
+    },
+    {
+      "id": "model_025",
+      "run": "runs/4-2/chi",
+      "checkpoint": "runs/4-2/chi/checkpoint_1m.pt",
+      "level": "4-2",
+      "global_step": 1003520,
+      "sha256": "3334aaa72a02b73a6fc025c45ca473056efbc73a95ec5ebab4a3cdb12213a977",
+      "model_sha256": "ca9ae60f2f647362c2f576e8ac7f5af4523b17ab42592b9fb7f10be079a8e930",
+      "aliases": []
+    },
+    {
+      "id": "model_026",
+      "run": "runs/4-2/hien-transfer-seed1-1m",
+      "checkpoint": "runs/4-2/hien-transfer-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "4-2",
+      "global_step": 1003520,
+      "sha256": "be2beae85dbfeffa2990791a43265230925c682469aae29f0dbc7060a00c6c95",
+      "model_sha256": "3b0a0e0bfaacf6b14b4683cdb850f4b3819e4ad1c17d11c5bcbdf9ef954707fc",
+      "aliases": []
+    },
+    {
+      "id": "model_027",
+      "run": "runs/5-2",
+      "checkpoint": "runs/5-2/checkpoint_1m.pt",
+      "level": "5-2",
+      "global_step": 1003520,
+      "sha256": "9cff0846ef9288b628c467eb393dbceba25b275b415acca128e752584e515815",
+      "model_sha256": "59b2d84a4155f30b009cdb02519cb220c431690d361558ac0ee6c5a0789eed14",
+      "aliases": []
+    },
+    {
+      "id": "model_028",
+      "run": "runs/6-1",
+      "checkpoint": "runs/6-1/checkpoint_1m.pt",
+      "level": "6-1",
+      "global_step": 1003520,
+      "sha256": "b03be5a17f681998c0efba99d46f996a29886dc21c3eb0b9af850060b5d57bac",
+      "model_sha256": "7c127ab555925feeb0378e73fcc6cafac9209292a4e421c1d11dac5cc30d4d6b",
+      "aliases": []
+    },
+    {
+      "id": "model_029",
+      "run": "runs/7-1/hien-transfer-seed1-1m",
+      "checkpoint": "runs/7-1/hien-transfer-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "7-1",
+      "global_step": 1003520,
+      "sha256": "0d6c4212a3f675864d06504f64f87cb8d400b35a5e2ad85126952ad05406fe53",
+      "model_sha256": "bd9bf213da1839d21ba1483e306a024e31f7fbf152a6ad5cacb5dc7e69c7b87d",
+      "aliases": []
+    },
+    {
+      "id": "model_030",
+      "run": "runs/7-1/linh/transfer-seed2-part1-cancelled",
+      "checkpoint": "runs/7-1/linh/transfer-seed2-part1-cancelled/checkpoints/step_002502656.pt",
+      "level": "7-1",
+      "global_step": 2502656,
+      "sha256": "dc2e4d14ede3d996d15911ad37e96c966cb32ff6f970c1b260a81c9a8befe94f",
+      "model_sha256": "ded3b4b7f36f20c5f26a77f2568f7552f08205426ccbbad4113c8c61d5bf427e",
+      "aliases": []
+    },
+    {
+      "id": "model_031",
+      "run": "runs/8-1/hien-transfer-seed1-1m",
+      "checkpoint": "runs/8-1/hien-transfer-seed1-1m/checkpoints/step_001003520.pt",
+      "level": "8-1",
+      "global_step": 1003520,
+      "sha256": "bb9cd397e76288949883900f19256aee1093dd5ae81a6a2d07f1c7c789ca7cba",
+      "model_sha256": "6a3f6d2f2f06b6079a8ea2f112e9d02845bb525f6fa80c20d3baab89a06d3aa0",
+      "aliases": []
+    }
+  ]
+}
