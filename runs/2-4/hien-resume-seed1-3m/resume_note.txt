@@ -1,0 +1,1 @@
+Resume from 1003520 steps; target 3000000, actual final 3002368. LR schedule extended from 1M to 3M.
