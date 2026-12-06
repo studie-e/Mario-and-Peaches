@@ -13,3 +13,29 @@ Nhóm đã chạy qua 39/39 bài kiểm tra trên mã dùng để so sánh bốn
 Cả ba cấu hình dùng CPU, γ = 0,99, 16 môi trường và 2 luồng Torch. Mỗi lần cập nhật thu 256 bước ở mỗi môi trường, tổng cộng 4.096 mẫu. Một mốc ngân sách có thể nằm giữa hai lần cập nhật. Ví dụ, mốc 3 triệu ứng với checkpoint thực tế ở bước 3.002.368.
 
 Để chọn bản 1-4, nhóm chấm mỗi checkpoint 100 lượt cùng seed 2026. Chi và Linh cùng thắng 100 lượt, Hiền và Cúc cùng thắng 98 lượt. Nhóm chọn Chi vì đạt cùng số lượt thắng với ít bước train hơn Linh (9.506.816 bước). Khi chấm theo đề, nhóm dùng 20 lượt seed 2026 và lưu JSON cùng video. Môi trường đánh giá tắt định hình phần thưởng và chuẩn hóa phần thưởng.
+
+## Kết quả các màn Hiền đã train đến ngày 06/12/2026
+
+**2-4 đạt 18/20 (90%)**, cao nhất trong bốn màn ngoài danh sách Hiền đã thử ở mốc 1M. Cả bốn lượt train dùng seed 1. Mỗi checkpoint được chấm 20 lượt với seed 2026, ngưỡng vượt màn là 16/20.
+
+| Màn ngoài danh sách | Model xuất phát | Thắng ở 503.808 bước | Thắng ở 1.003.520 bước | X trung bình ở 1.003.520 bước |
+|---|---|---:|---:|---:|
+| [2-4](../runs/2-4/hien-transfer-seed1-1m/step_001003520_20.json) | 1-4 của Chi | 8/20 | **18/20** | 2.060,40 |
+| [7-1](../runs/7-1/hien-transfer-seed1-1m/step_001003520_20.json) | 1-1 của Cúc | 1/20 | 4/20 | 1.997,45 |
+| [4-2](../runs/4-2/hien-transfer-seed1-1m/step_001003520_20.json) | 1-1 của Cúc | 0/20 | 1/20 | 2.608,15 |
+| [8-1](../runs/8-1/hien-transfer-seed1-1m/step_001003520_20.json) | 1-4 của Chi | 0/20 | 0/20 | 2.300,90 |
+
+Checkpoint 2-4 đạt ngưỡng kỹ thuật. Việc giảng viên chấp nhận 2-4 cho phần điểm thưởng vẫn là câu hỏi mở trong [kế hoạch nhóm](../ke-hoach-mario-ppo.md).
+
+| Màn | Lượt train của Hiền | Bước | Thắng / 20 | Thắng / 100 |
+|---|---|---:|---:|---:|
+| 1-1 | Benchmark CPU | 53.248 | 0/20 | — |
+| 1-1 | γ = 0,9, seed 1 | 3.002.368 | 19/20 | — |
+| 1-2 | Thăm dò ban đầu | 1.003.520 | 1/20 | — |
+| 1-2 | Chuyển giao từ Cúc, cấu hình cơ sở | 1.003.520 | 0/20 | — |
+| 1-2 | Chuyển giao từ Cúc, hệ số entropy 0,03 | 1.003.520 | 0/20 | 5/100 |
+| 1-4 | Thăm dò ban đầu | 1.003.520 | 18/20 | — |
+| 1-4 | Chuyển giao từ Cúc | 1.003.520 | 17/20 | 94/100 |
+| 1-4 | Tiếp tục từ bản 1M nguồn Cúc | 5.001.216 | — | **98/100** |
+
+Cả hai cột dùng seed đánh giá 2026. Dấu “—” nghĩa là chưa có số liệu cho giao thức đó trong bảng tổng hợp. Xem [kết quả 1-1 của Hiền](../results/so-sanh-1-1-20261126/hien.json), [chi tiết các biến thể 1-2](ket-luan-hien-1-2-20261129.md) và [so sánh hai checkpoint 1-4 của Hiền](../runs/1-4/hien-cuc-selected-5m-20261130/comparison_1m_vs_5m.json).

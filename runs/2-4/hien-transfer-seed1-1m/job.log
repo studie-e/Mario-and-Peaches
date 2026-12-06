@@ -1,0 +1,333 @@
+best_models/1-4/selected-20261204/checkpoint.pt: OK
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+runs/2-4/hien-transfer-seed1-1m/xuat-phat-1-4.pt: trọng số từ best_models/1-4/selected-20261204/checkpoint.pt (bước 3002368, màn 1-4), global_step = 0, optimizer mới
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+resumed from runs/2-4/hien-transfer-seed1-1m/xuat-phat-1-4.pt at step 0
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+step      4096  sps  107.9  return    10.58  x   414.8  flag 0.00  kl 0.0290
+step      8192  sps  107.8  return    13.95  x   518.2  flag 0.00  kl 0.0182
+step     12288  sps  111.5  return    20.72  x   725.6  flag 0.00  kl 0.0173
+step     16384  sps  114.8  return    23.71  x   817.0  flag 0.00  kl 0.0225
+step     20480  sps  117.3  return    27.60  x   936.5  flag 0.00  kl 0.0276
+step     24576  sps  118.6  return    33.36  x  1112.4  flag 0.01  kl 0.0236
+step     28672  sps  119.7  return    33.73  x  1123.8  flag 0.01  kl 0.0194
+step     32768  sps  120.7  return    31.07  x  1043.3  flag 0.00  kl 0.0241
+step     36864  sps  121.3  return    28.93  x   977.3  flag 0.00  kl 0.0217
+step     40960  sps  122.3  return    28.81  x   974.1  flag 0.00  kl 0.0164
+step     45056  sps  123.0  return    29.20  x   985.4  flag 0.01  kl 0.0191
+step     49152  sps  123.1  return    32.93  x  1101.9  flag 0.01  kl 0.0205
+step     53248  sps  123.0  return    34.70  x  1155.3  flag 0.01  kl 0.0191
+step     57344  sps  122.3  return    37.34  x  1236.3  flag 0.00  kl 0.0164
+step     61440  sps  122.6  return    38.68  x  1275.3  flag 0.00  kl 0.0171
+step     65536  sps  123.0  return    39.60  x  1302.9  flag 0.00  kl 0.0163
+step     69632  sps  123.4  return    38.41  x  1266.2  flag 0.00  kl 0.0153
+step     73728  sps  123.9  return    37.24  x  1230.3  flag 0.00  kl 0.0150
+step     77824  sps  124.2  return    37.35  x  1233.8  flag 0.00  kl 0.0188
+step     81920  sps  123.0  return    37.95  x  1252.2  flag 0.00  kl 0.0158
+step     86016  sps  123.4  return    39.51  x  1299.9  flag 0.00  kl 0.0164
+step     90112  sps  123.6  return    40.12  x  1318.2  flag 0.00  kl 0.0179
+step     94208  sps  123.6  return    39.88  x  1310.0  flag 0.00  kl 0.0163
+step     98304  sps  123.9  return    39.09  x  1285.1  flag 0.01  kl 0.0149
+step    102400  sps  124.3  return    37.02  x  1221.0  flag 0.02  kl 0.0135
+step    106496  sps  124.6  return    39.15  x  1286.4  flag 0.03  kl 0.0170
+step    110592  sps  125.1  return    41.45  x  1357.3  flag 0.03  kl 0.0166
+step    114688  sps  125.2  return    41.16  x  1348.5  flag 0.02  kl 0.0170
+step    118784  sps  125.5  return    43.18  x  1410.5  flag 0.02  kl 0.0168
+step    122880  sps  125.8  return    42.55  x  1389.0  flag 0.02  kl 0.0181
+step    126976  sps  126.0  return    41.82  x  1367.5  flag 0.02  kl 0.0180
+step    131072  sps  126.3  return    43.04  x  1406.1  flag 0.04  kl 0.0180
+step    135168  sps  126.4  return    42.83  x  1401.5  flag 0.02  kl 0.0155
+step    139264  sps  126.5  return    43.39  x  1418.3  flag 0.02  kl 0.0205
+step    143360  sps  126.9  return    43.03  x  1404.5  flag 0.02  kl 0.0163
+step    147456  sps  127.1  return    43.52  x  1418.3  flag 0.02  kl 0.0171
+step    151552  sps  127.5  return    44.82  x  1456.4  flag 0.04  kl 0.0182
+step    155648  sps  127.8  return    45.77  x  1485.2  flag 0.04  kl 0.0151
+step    159744  sps  128.0  return    45.11  x  1465.2  flag 0.02  kl 0.0190
+step    163840  sps  128.3  return    47.58  x  1538.2  flag 0.05  kl 0.0153
+step    167936  sps  128.5  return    48.25  x  1555.6  flag 0.10  kl 0.0155
+step    172032  sps  128.8  return    48.65  x  1566.5  flag 0.12  kl 0.0186
+step    176128  sps  129.1  return    50.80  x  1630.4  flag 0.16  kl 0.0158
+step    180224  sps  129.2  return    51.49  x  1652.5  flag 0.14  kl 0.0162
+step    184320  sps  129.4  return    53.34  x  1708.5  flag 0.14  kl 0.0167
+step    188416  sps  129.6  return    54.30  x  1738.1  flag 0.13  kl 0.0167
+step    192512  sps  129.7  return    53.18  x  1704.3  flag 0.11  kl 0.0146
+step    196608  sps  129.8  return    50.44  x  1622.2  flag 0.10  kl 0.0146
+step    200704  sps  130.1  return    52.12  x  1672.5  flag 0.11  kl 0.0159
+step    204800  sps  130.3  return    53.37  x  1707.3  flag 0.17  kl 0.0144
+step    208896  sps  130.4  return    52.27  x  1675.5  flag 0.14  kl 0.0167
+step    212992  sps  130.5  return    53.28  x  1704.1  flag 0.16  kl 0.0222
+step    217088  sps  130.6  return    52.28  x  1674.2  flag 0.15  kl 0.0165
+step    221184  sps  130.8  return    51.14  x  1640.4  flag 0.13  kl 0.0140
+step    225280  sps  131.0  return    53.34  x  1704.8  flag 0.17  kl 0.0148
+step    229376  sps  131.2  return    53.42  x  1708.4  flag 0.15  kl 0.0160
+step    233472  sps  131.3  return    53.63  x  1713.5  flag 0.18  kl 0.0150
+step    237568  sps  131.5  return    54.96  x  1755.1  flag 0.16  kl 0.0135
+step    241664  sps  131.6  return    54.61  x  1743.5  flag 0.17  kl 0.0164
+step    245760  sps  131.7  return    56.54  x  1800.2  flag 0.20  kl 0.0140
+step    249856  sps  131.8  return    58.13  x  1849.6  flag 0.18  kl 0.0159
+step    253952  sps  131.9  return    57.24  x  1821.4  flag 0.18  kl 0.0134
+step    258048  sps  132.1  return    56.22  x  1791.4  flag 0.15  kl 0.0108
+step    262144  sps  132.2  return    57.18  x  1820.8  flag 0.14  kl 0.0121
+step    266240  sps  132.5  return    54.88  x  1751.2  flag 0.13  kl 0.0125
+step    270336  sps  132.5  return    54.62  x  1742.6  flag 0.14  kl 0.0128
+step    274432  sps  132.6  return    55.49  x  1768.3  flag 0.17  kl 0.0137
+step    278528  sps  132.6  return    55.53  x  1767.3  flag 0.21  kl 0.0127
+step    282624  sps  132.6  return    57.82  x  1834.0  flag 0.27  kl 0.0130
+step    286720  sps  132.6  return    57.84  x  1835.8  flag 0.24  kl 0.0141
+step    290816  sps  132.7  return    59.38  x  1881.8  flag 0.25  kl 0.0161
+step    294912  sps  132.7  return    59.95  x  1900.7  flag 0.22  kl 0.0121
+step    299008  sps  132.8  return    58.11  x  1848.4  flag 0.15  kl 0.0146
+step    303104  sps  133.0  return    57.89  x  1840.7  flag 0.18  kl 0.0137
+step    307200  sps  133.0  return    56.97  x  1812.2  flag 0.20  kl 0.0146
+step    311296  sps  133.1  return    57.46  x  1825.6  flag 0.22  kl 0.0124
+step    315392  sps  133.2  return    58.47  x  1853.8  flag 0.27  kl 0.0130
+step    319488  sps  133.2  return    58.92  x  1866.5  flag 0.29  kl 0.0115
+step    323584  sps  133.3  return    58.97  x  1867.7  flag 0.28  kl 0.0132
+step    327680  sps  133.4  return    59.02  x  1868.6  flag 0.29  kl 0.0187
+step    331776  sps  133.3  return    58.06  x  1841.4  flag 0.26  kl 0.0176
+step    335872  sps  133.4  return    58.94  x  1867.2  flag 0.27  kl 0.0144
+step    339968  sps  133.6  return    58.96  x  1868.9  flag 0.26  kl 0.0116
+step    344064  sps  133.7  return    59.57  x  1887.3  flag 0.27  kl 0.0140
+step    348160  sps  133.8  return    60.02  x  1899.2  flag 0.29  kl 0.0131
+step    352256  sps  133.8  return    61.01  x  1927.6  flag 0.32  kl 0.0131
+step    356352  sps  133.8  return    61.08  x  1929.8  flag 0.31  kl 0.0128
+step    360448  sps  133.9  return    58.80  x  1861.0  flag 0.30  kl 0.0162
+step    364544  sps  134.0  return    59.53  x  1882.8  flag 0.31  kl 0.0111
+step    368640  sps  134.1  return    60.01  x  1896.8  flag 0.32  kl 0.0127
+step    372736  sps  134.1  return    59.97  x  1897.3  flag 0.30  kl 0.0132
+step    376832  sps  134.2  return    60.05  x  1900.0  flag 0.29  kl 0.0118
+step    380928  sps  134.2  return    62.21  x  1963.7  flag 0.32  kl 0.0100
+step    385024  sps  134.3  return    61.47  x  1940.7  flag 0.33  kl 0.0117
+step    389120  sps  134.3  return    61.98  x  1953.8  flag 0.38  kl 0.0134
+step    393216  sps  134.3  return    62.59  x  1972.7  flag 0.37  kl 0.0112
+step    397312  sps  134.4  return    63.17  x  1989.0  flag 0.38  kl 0.0106
+step    401408  sps  134.5  return    62.33  x  1964.3  flag 0.37  kl 0.0108
+step    405504  sps  134.5  return    62.47  x  1969.8  flag 0.34  kl 0.0104
+step    409600  sps  134.6  return    61.32  x  1935.6  flag 0.32  kl 0.0099
+step    413696  sps  134.6  return    58.97  x  1867.8  flag 0.26  kl 0.0133
+step    417792  sps  134.7  return    60.38  x  1910.9  flag 0.25  kl 0.0108
+step    421888  sps  134.8  return    59.07  x  1870.8  flag 0.26  kl 0.0123
+step    425984  sps  134.9  return    59.73  x  1889.8  flag 0.28  kl 0.0106
+step    430080  sps  134.9  return    62.39  x  1968.5  flag 0.32  kl 0.0107
+step    434176  sps  135.0  return    62.48  x  1970.0  flag 0.36  kl 0.0110
+step    438272  sps  135.0  return    64.00  x  2012.6  flag 0.42  kl 0.0119
+step    442368  sps  135.0  return    65.14  x  2045.5  flag 0.45  kl 0.0105
+step    446464  sps  135.1  return    63.19  x  1988.2  flag 0.42  kl 0.0114
+step    450560  sps  135.1  return    64.73  x  2034.8  flag 0.43  kl 0.0126
+step    454656  sps  135.1  return    64.78  x  2037.2  flag 0.41  kl 0.0114
+step    458752  sps  135.2  return    64.51  x  2028.6  flag 0.42  kl 0.0097
+step    462848  sps  135.2  return    64.96  x  2042.1  flag 0.42  kl 0.0104
+step    466944  sps  135.3  return    64.50  x  2029.2  flag 0.40  kl 0.0112
+step    471040  sps  135.3  return    63.62  x  2002.8  flag 0.39  kl 0.0096
+step    475136  sps  135.4  return    60.67  x  1917.8  flag 0.30  kl 0.0121
+step    479232  sps  135.4  return    60.84  x  1923.9  flag 0.28  kl 0.0115
+step    483328  sps  135.5  return    60.88  x  1924.1  flag 0.30  kl 0.0110
+step    487424  sps  135.5  return    62.29  x  1965.0  flag 0.35  kl 0.0097
+step    491520  sps  135.6  return    62.00  x  1955.2  flag 0.37  kl 0.0099
+step    495616  sps  135.6  return    63.85  x  2011.4  flag 0.37  kl 0.0081
+step    499712  sps  135.7  return    63.87  x  2012.3  flag 0.37  kl 0.0085
+step    503808  sps  135.7  return    63.76  x  2007.4  flag 0.40  kl 0.0106
+[eval] step 503808: flag_rate 0.60 x_pos [2255, 372, 2244, 247, 2251]
+step    507904  sps  135.1  return    62.40  x  1967.0  flag 0.39  kl 0.0101
+step    512000  sps  135.1  return    62.73  x  1975.2  flag 0.43  kl 0.0092
+step    516096  sps  135.2  return    61.73  x  1943.4  flag 0.45  kl 0.0095
+step    520192  sps  135.2  return    61.43  x  1931.0  flag 0.52  kl 0.0082
+step    524288  sps  135.3  return    62.29  x  1955.7  flag 0.55  kl 0.0089
+step    528384  sps  135.3  return    61.63  x  1935.5  flag 0.55  kl 0.0077
+step    532480  sps  135.4  return    64.43  x  2019.9  flag 0.56  kl 0.0116
+step    536576  sps  135.4  return    64.43  x  2021.2  flag 0.54  kl 0.0092
+step    540672  sps  135.5  return    64.49  x  2024.2  flag 0.52  kl 0.0086
+step    544768  sps  135.6  return    63.53  x  1996.5  flag 0.51  kl 0.0114
+step    548864  sps  135.6  return    66.18  x  2075.5  flag 0.54  kl 0.0100
+step    552960  sps  135.6  return    63.98  x  2009.0  flag 0.53  kl 0.0096
+step    557056  sps  135.7  return    63.83  x  2003.3  flag 0.55  kl 0.0084
+step    561152  sps  135.7  return    63.26  x  1987.2  flag 0.51  kl 0.0081
+step    565248  sps  135.7  return    61.77  x  1943.8  flag 0.47  kl 0.0083
+step    569344  sps  135.8  return    62.11  x  1954.8  flag 0.45  kl 0.0089
+step    573440  sps  135.8  return    61.58  x  1937.2  flag 0.47  kl 0.0076
+step    577536  sps  135.8  return    62.38  x  1959.7  flag 0.51  kl 0.0082
+step    581632  sps  135.9  return    62.67  x  1967.3  flag 0.53  kl 0.0072
+step    585728  sps  135.9  return    62.20  x  1950.7  flag 0.58  kl 0.0079
+step    589824  sps  135.9  return    64.81  x  2028.8  flag 0.60  kl 0.0083
+step    593920  sps  136.0  return    63.80  x  2000.3  flag 0.56  kl 0.0081
+step    598016  sps  136.1  return    63.80  x  2001.8  flag 0.53  kl 0.0083
+step    602112  sps  136.1  return    63.19  x  1984.5  flag 0.51  kl 0.0075
+step    606208  sps  136.2  return    63.73  x  1999.4  flag 0.54  kl 0.0073
+step    610304  sps  136.2  return    65.42  x  2050.4  flag 0.55  kl 0.0080
+step    614400  sps  136.2  return    66.90  x  2092.8  flag 0.60  kl 0.0082
+step    618496  sps  136.3  return    67.48  x  2107.7  flag 0.65  kl 0.0084
+step    622592  sps  136.3  return    68.67  x  2142.3  flag 0.67  kl 0.0105
+step    626688  sps  136.4  return    68.86  x  2147.7  flag 0.67  kl 0.0071
+step    630784  sps  136.4  return    67.28  x  2099.3  flag 0.68  kl 0.0080
+step    634880  sps  136.4  return    67.55  x  2107.0  flag 0.69  kl 0.0074
+step    638976  sps  136.4  return    65.98  x  2063.0  flag 0.62  kl 0.0065
+step    643072  sps  136.4  return    66.04  x  2065.0  flag 0.62  kl 0.0070
+step    647168  sps  136.5  return    63.87  x  2000.9  flag 0.59  kl 0.0058
+step    651264  sps  136.5  return    64.01  x  2005.4  flag 0.58  kl 0.0075
+step    655360  sps  136.5  return    64.52  x  2019.3  flag 0.61  kl 0.0075
+step    659456  sps  136.5  return    65.17  x  2036.9  flag 0.65  kl 0.0071
+step    663552  sps  136.5  return    66.86  x  2085.8  flag 0.69  kl 0.0072
+step    667648  sps  136.5  return    67.31  x  2098.4  flag 0.70  kl 0.0058
+step    671744  sps  136.7  return    66.69  x  2081.2  flag 0.67  kl 0.0062
+step    675840  sps  136.7  return    66.60  x  2077.5  flag 0.69  kl 0.0054
+step    679936  sps  136.8  return    67.36  x  2099.5  flag 0.71  kl 0.0062
+step    684032  sps  136.8  return    66.62  x  2080.2  flag 0.70  kl 0.0052
+step    688128  sps  136.9  return    66.32  x  2070.3  flag 0.72  kl 0.0053
+step    692224  sps  136.9  return    65.45  x  2044.2  flag 0.71  kl 0.0055
+step    696320  sps  136.9  return    65.35  x  2041.2  flag 0.71  kl 0.0065
+step    700416  sps  136.9  return    65.10  x  2035.6  flag 0.67  kl 0.0073
+step    704512  sps  137.0  return    65.53  x  2045.1  flag 0.69  kl 0.0050
+step    708608  sps  137.0  return    65.46  x  2044.0  flag 0.67  kl 0.0060
+step    712704  sps  137.0  return    65.26  x  2039.9  flag 0.63  kl 0.0053
+step    716800  sps  137.0  return    65.49  x  2046.0  flag 0.65  kl 0.0050
+step    720896  sps  137.0  return    65.12  x  2034.0  flag 0.67  kl 0.0053
+step    724992  sps  137.1  return    66.37  x  2071.3  flag 0.68  kl 0.0053
+step    729088  sps  137.1  return    67.18  x  2095.1  flag 0.70  kl 0.0053
+step    733184  sps  137.1  return    67.24  x  2098.3  flag 0.67  kl 0.0051
+step    737280  sps  137.2  return    68.09  x  2123.2  flag 0.68  kl 0.0064
+step    741376  sps  137.2  return    66.76  x  2085.5  flag 0.63  kl 0.0047
+step    745472  sps  137.3  return    67.30  x  2101.4  flag 0.64  kl 0.0047
+step    749568  sps  137.3  return    65.47  x  2046.0  flag 0.63  kl 0.0041
+step    753664  sps  137.3  return    65.93  x  2059.1  flag 0.65  kl 0.0058
+step    757760  sps  137.3  return    66.45  x  2075.6  flag 0.64  kl 0.0049
+step    761856  sps  137.3  return    65.20  x  2037.6  flag 0.64  kl 0.0051
+step    765952  sps  137.4  return    67.09  x  2091.3  flag 0.71  kl 0.0036
+step    770048  sps  137.4  return    66.80  x  2083.9  flag 0.69  kl 0.0037
+step    774144  sps  137.5  return    65.95  x  2057.7  flag 0.70  kl 0.0041
+step    778240  sps  137.5  return    66.40  x  2070.8  flag 0.71  kl 0.0038
+step    782336  sps  137.6  return    66.34  x  2068.8  flag 0.72  kl 0.0036
+step    786432  sps  137.6  return    66.37  x  2069.9  flag 0.71  kl 0.0059
+step    790528  sps  137.7  return    67.76  x  2110.0  flag 0.75  kl 0.0047
+step    794624  sps  137.7  return    67.84  x  2112.4  flag 0.75  kl 0.0032
+step    798720  sps  137.8  return    66.65  x  2076.2  flag 0.75  kl 0.0042
+step    802816  sps  137.8  return    67.38  x  2100.1  flag 0.71  kl 0.0037
+step    806912  sps  137.9  return    66.55  x  2077.6  flag 0.71  kl 0.0040
+step    811008  sps  137.9  return    67.64  x  2112.6  flag 0.67  kl 0.0037
+step    815104  sps  138.0  return    66.74  x  2086.0  flag 0.66  kl 0.0029
+step    819200  sps  138.0  return    67.86  x  2118.2  flag 0.69  kl 0.0032
+step    823296  sps  138.1  return    68.46  x  2133.5  flag 0.75  kl 0.0041
+step    827392  sps  138.1  return    68.53  x  2132.1  flag 0.77  kl 0.0032
+step    831488  sps  138.1  return    69.62  x  2161.4  flag 0.84  kl 0.0024
+step    835584  sps  138.2  return    69.20  x  2150.2  flag 0.81  kl 0.0036
+step    839680  sps  138.2  return    70.01  x  2174.0  flag 0.83  kl 0.0034
+step    843776  sps  138.2  return    69.33  x  2154.6  flag 0.81  kl 0.0029
+step    847872  sps  138.2  return    69.95  x  2172.9  flag 0.82  kl 0.0028
+step    851968  sps  138.2  return    69.03  x  2146.2  flag 0.80  kl 0.0033
+step    856064  sps  138.2  return    69.13  x  2148.3  flag 0.81  kl 0.0021
+step    860160  sps  138.3  return    68.57  x  2132.5  flag 0.79  kl 0.0029
+step    864256  sps  138.3  return    68.96  x  2143.8  flag 0.80  kl 0.0034
+step    868352  sps  138.3  return    68.15  x  2118.7  flag 0.80  kl 0.0025
+step    872448  sps  138.3  return    67.76  x  2107.4  flag 0.79  kl 0.0021
+step    876544  sps  138.3  return    67.47  x  2098.4  flag 0.79  kl 0.0021
+step    880640  sps  138.3  return    66.57  x  2072.9  flag 0.76  kl 0.0015
+step    884736  sps  138.3  return    65.12  x  2031.7  flag 0.71  kl 0.0021
+step    888832  sps  138.3  return    65.00  x  2030.0  flag 0.68  kl 0.0022
+step    892928  sps  138.3  return    64.23  x  2008.3  flag 0.65  kl 0.0014
+step    897024  sps  138.4  return    64.20  x  2007.1  flag 0.65  kl 0.0016
+step    901120  sps  138.4  return    65.73  x  2051.1  flag 0.70  kl 0.0020
+step    905216  sps  138.4  return    67.92  x  2113.2  flag 0.78  kl 0.0017
+step    909312  sps  138.5  return    68.85  x  2140.2  flag 0.80  kl 0.0024
+step    913408  sps  138.5  return    69.15  x  2148.3  flag 0.82  kl 0.0014
+step    917504  sps  138.5  return    69.81  x  2167.5  flag 0.84  kl 0.0013
+step    921600  sps  138.5  return    68.12  x  2118.8  flag 0.79  kl 0.0009
+step    925696  sps  138.5  return    67.02  x  2087.0  flag 0.76  kl 0.0014
+step    929792  sps  138.5  return    67.20  x  2092.7  flag 0.76  kl 0.0015
+step    933888  sps  138.5  return    65.46  x  2043.1  flag 0.70  kl 0.0014
+step    937984  sps  138.5  return    64.30  x  2008.9  flag 0.68  kl 0.0014
+step    942080  sps  138.5  return    66.74  x  2080.9  flag 0.72  kl 0.0006
+step    946176  sps  138.5  return    65.73  x  2050.1  flag 0.72  kl 0.0005
+step    950272  sps  138.5  return    67.21  x  2092.1  flag 0.77  kl 0.0007
+step    954368  sps  138.6  return    69.07  x  2147.3  flag 0.79  kl 0.0006
+step    958464  sps  138.6  return    69.36  x  2155.4  flag 0.80  kl 0.0004
+step    962560  sps  138.6  return    69.06  x  2147.1  flag 0.78  kl 0.0004
+step    966656  sps  138.7  return    70.53  x  2191.3  flag 0.79  kl 0.0004
+step    970752  sps  138.6  return    70.41  x  2187.0  flag 0.80  kl 0.0003
+step    974848  sps  138.7  return    70.21  x  2180.5  flag 0.81  kl 0.0002
+step    978944  sps  138.7  return    69.59  x  2162.4  flag 0.80  kl 0.0002
+step    983040  sps  138.7  return    70.03  x  2173.5  flag 0.85  kl 0.0001
+step    987136  sps  138.7  return    69.44  x  2156.5  flag 0.83  kl 0.0002
+step    991232  sps  138.8  return    67.35  x  2095.2  flag 0.79  kl 0.0001
+step    995328  sps  138.8  return    67.74  x  2105.9  flag 0.81  kl 0.0000
+step    999424  sps  138.8  return    67.25  x  2089.9  flag 0.83  kl 0.0000
+step   1003520  sps  138.9  return    66.79  x  2078.1  flag 0.79  kl 0.0000
+[eval] step 1003520: flag_rate 1.00 x_pos [2255, 2252, 2256, 2250, 2252]
+run dir: runs/2-4/hien-transfer-seed1-1m
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2-4: flag_rate 0.40 (20 lượt), x_pos trung bình 1928 -> chưa vượt
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2-4: flag_rate 0.90 (20 lượt), x_pos trung bình 2060 -> VƯỢT
