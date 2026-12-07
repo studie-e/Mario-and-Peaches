@@ -36,7 +36,16 @@ def read_csv(path):
         rows = list(csv.DictReader(handle))
     if not rows or "global_step" not in rows[0]:
         raise ValueError(f"{path} rỗng hoặc thiếu cột global_step")
-    return rows
+    # A resumed run can repeat a short span of global_step values. Keep the
+    # latest logged value at each step so the curve never doubles back.
+    by_step = {}
+    for row in rows:
+        try:
+            step = int(row["global_step"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        by_step[step] = row
+    return [by_step[step] for step in sorted(by_step)]
 
 
 def series(rows, column):

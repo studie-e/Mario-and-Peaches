@@ -1,71 +1,34 @@
-# Thí nghiệm của Linh: so sánh gamma trên màn 1-1
+# Thí nghiệm của Linh: so sánh γ trên màn 1-1
 
-## Giả thuyết ghi trước khi chạy
+## Câu hỏi và giao thức
 
-Với cùng ngân sách bước và cùng các tham số khác, gamma 0,99 có thể giúp Mario
-ưu tiên tiến về đích hơn gamma 0,9 do tính đến phần thưởng ở xa hơn. Đây là giả
-thuyết để kiểm chứng, chưa phải kết quả. Gamma lớn hơn cũng có thể làm việc học
-dao động hơn; cần xem cả hai seed trước khi kết luận.
+Giả thuyết trước khi chạy: γ = 0,99 có thể giúp Mario tính đến phần thưởng xa hơn và tiến tới cờ tốt hơn γ = 0,9. Bốn lượt train dùng cùng mã và cấu hình, chỉ thay γ và seed. Mỗi γ được chạy với seed 1 và 2. Tất cả dùng CPU, 16 môi trường, 256 bước/môi trường/lần cập nhật, 2 luồng Torch, 4 epoch, 8 minibatch và ngân sách đặt trước là 3.000.000 bước. Checkpoint cuối thực tế ở bước 3.002.368 do kích thước rollout là 4.096 mẫu. Nguồn cấu hình nằm trong từng thư mục `runs/1-1/{hien,linh,cuc,chi}/` dưới đây.
 
-## Thiết kế
+| Người | γ | Seed train | Checkpoint cuối | Chấm 20 lượt, seed 2026 | X trung bình |
+|---|---:|---:|---:|---:|---:|
+| Hiền | 0,9 | 1 | 3.002.368 | 19/20 | 3126,3 |
+| Linh | 0,9 | 2 | 3.002.368 | 19/20 | 3126,5 |
+| Cúc | 0,99 | 1 | 3.002.368 | 20/20 | 3161,0 |
+| Chi | 0,99 | 2 | 3.002.368 | 20/20 | 3161,0 |
 
-| Người | Gamma | Seed |
-|---|---:|---:|
-| Hiền | 0,9 | 1 |
-| Linh | 0,9 | 2 |
-| Cúc | 0,99 | 1 |
-| Chi | 0,99 | 2 |
+Chấm theo cùng giao thức: 20 lượt, seed đánh giá 2026, tối đa 3.000 bước/lượt. Bảng dựa trên [`results/so-sanh-1-1-20261126/summary.json`](../results/so-sanh-1-1-20261126/summary.json). Lưu ý seed đánh giá 2026 khác seed huấn luyện 1 và 2. Bản chạy thử 8 môi trường của Linh **không** nằm trong so sánh này vì kích thước rollout khác.
 
-Tất cả chạy màn 1-1 từ cùng commit `v1-code`, cùng `algo.total_steps` được nhóm
-chốt sau khi đo tốc độ CPU. Giữ nguyên các tham số còn lại, kể cả kiến trúc mạng,
-wrapper, số môi trường và số bước mỗi lần cập nhật. Mỗi người ghi commit, cấu
-hình, số bước/giây và checkpoint vào bảng theo dõi chung.
+## Đường cong học và chẩn đoán PPO
 
-Lệnh chạy của Linh sau khi nhóm chốt `total_steps` (thay `SO_BUOC`):
+Hình [`figures/so-sanh-gamma-1-1.png`](../figures/so-sanh-gamma-1-1.png) chồng bốn lượt train theo số bước: lợi tức, vị trí x, tỷ lệ chạm cờ trên 100 lượt train gần nhất, entropy, approx KL, clipfrac; hàng cuối là tỷ lệ chạm cờ và x trong đánh giá 5 lượt tại mỗi checkpoint. Đường của Cúc đã loại 52 mốc bước lặp do resume, giữ bản ghi cuối ở mỗi mốc.
 
-```bash
-python -m mario_ppo.train level=1-1 device=cpu algo.gamma=0.9 seed=2 algo.total_steps=SO_BUOC
-```
+Trong giai đoạn đầu, hai lượt γ=0,9 tăng x và tỷ lệ chạm cờ sớm hơn hai lượt γ=0,99; đến khoảng 2,5–3M bước cả bốn đường đều gần trần. Vì vậy không thể nói γ=0,99 học nhanh hơn. Ở 50 lần cập nhật cuối, lợi tức trung bình của bốn lượt lần lượt là 101,68; 101,74; 102,22; 102,15 và tỷ lệ chạm cờ trong log train là 0,959; 0,966; 0,979; 0,977. Đây là chỉ số từ cửa sổ 100 episode train, không thay thế kết quả chấm độc lập.
 
-Nếu nhóm chọn `num_envs` và `num_steps` khác mặc định, thêm hai tham số đó vào
-lệnh của **cả bốn** người. `torch_threads` lấy từ kết quả đo tốc độ.
+Entropy giảm từ khoảng 1,94 về khoảng 0,62–0,76: chính sách dần bớt ngẫu nhiên nhưng không mất khám phá ngay đầu. Approx KL và clipfrac đều giảm về gần 0 ở cuối vì learning rate được anneal về 0; không thấy đỉnh kéo dài của hai chỉ số này. Không nên suy ra chính sách "tốt" chỉ từ KL/clipfrac: cần đối chiếu với tỷ lệ chạm cờ. Lượt Chi còn entropy cuối cao hơn ba lượt kia nhưng vẫn đạt 20/20.
 
-## Đọc kết quả
-
-Vẽ đồ thị từ các thư mục chạy:
+Lệnh tạo lại hình (chạy từ gốc repo):
 
 ```bash
-python scripts/ve_do_thi.py RUN_HIEN RUN_LINH RUN_CUC RUN_CHI --label "gamma=.9 seed=1" --label "gamma=.9 seed=2" --label "gamma=.99 seed=1" --label "gamma=.99 seed=2" --output figures/so-sanh-gamma.png
+python scripts/ve_do_thi.py runs/1-1/hien/gamma09-seed1-3m runs/1-1/linh/gamma09-seed2-3m-16env runs/1-1/cuc/gamma099-seed1-3m runs/1-1/chi/gamma099-seed2-3m --label "gamma=.9 seed=1 (Hien)" --label "gamma=.9 seed=2 (Linh)" --label "gamma=.99 seed=1 (Cuc)" --label "gamma=.99 seed=2 (Chi)" --output figures/so-sanh-gamma-1-1.png
 ```
 
-So sánh `x_pos`, phần thưởng, `flag_rate` qua các mốc bước; dùng `entropy`,
-`approx_kl`, `clipfrac` để phát hiện lần chạy bất thường. `evals.csv` chỉ gồm 5
-lượt tại mỗi checkpoint nên dùng để theo dõi xu hướng. Kết quả đạt màn phải
-được Hiền chấm riêng trên 20 lượt, seed 2026, theo lệnh đánh giá của kế hoạch.
+## Kết luận để đưa vào báo cáo
 
-Kết luận chỉ khi cả hai seed của một cấu hình có xu hướng nhất quán. Nếu chênh
-lệch giữa các seed lớn hơn chênh lệch giữa hai gamma, ghi “chưa đủ bằng chứng”.
-Chưa có dữ liệu huấn luyện, nên chưa thể điền kết quả hoặc nhận xét đồ thị.
+Ở cùng ngân sách 3M và hai seed train, γ=0,99 nhỉnh hơn γ=0,9 trong phép chấm 20 lượt: 20/20 ở cả hai seed so với 19/20 ở cả hai seed. Tuy nhiên chênh chỉ **1 lượt/20 mỗi seed**, và dùng một seed đánh giá chung, nên chưa đủ để khẳng định γ=0,99 có xác suất thắng thực sự cao hơn trên mọi seed/chuỗi khởi đầu. Kết luận phù hợp: **ưu tiên checkpoint γ=0,99 cho màn 1-1 theo kết quả đã đo, nhưng không tuyên bố γ=0,99 luôn tốt hơn**. Cúc được chọn làm nguồn chuyển giao vì 100/100 trong đánh giá bổ sung, Chi đạt 98/100; chưa có đánh giá 100 lượt tương ứng cho Hiền/Linh để so sánh hai γ trên giao thức đó. Nguồn: [`results/so-sanh-1-1-100-luot/selection.json`](../results/so-sanh-1-1-100-luot/selection.json), [`best_models/1-1/model_info.json`](../best_models/1-1/model_info.json).
 
-## Nháp nội dung báo cáo và trình bày của Linh
-
-Mạng ActorCritic nhận bốn khung hình xám 84 × 84 được xếp theo kênh. Ba lớp
-tích chập trích đặc trưng ảnh, sau đó một lớp tuyến tính tạo biểu diễn chung.
-Đầu actor xuất logits cho từng hành động; đầu critic xuất một giá trị trạng
-thái. Điểm ảnh được chia 255 trước khi vào mạng. Đầu actor khởi tạo nhỏ để
-chính sách ban đầu gần đều và có cơ hội khám phá nhiều hành động.
-
-Khi có dữ liệu, phần “Đường cong học” cần hình so sánh các seed theo số bước,
-nhận xét rõ giai đoạn Mario bắt đầu tiến xa, giai đoạn tỷ lệ chạm cờ thay đổi,
-và có hay không dấu hiệu bất ổn. Entropy thấp sớm có thể là chính sách hết khám
-phá; approx KL hoặc clipfrac cao bất thường gợi ý mỗi cập nhật đang thay đổi
-chính sách quá nhiều. Đây là dấu hiệu cần kiểm tra cùng video, không tự nó
-chứng minh một lần chạy thất bại.
-
-Phần “Thí nghiệm so sánh” cần bảng bốn lần chạy (gamma, seed, số bước, tốc độ,
-checkpoint, kết quả chấm 20 lượt), hình vẽ chồng, rồi kết luận dựa trên sự
-nhất quán của hai seed. Chỉ điền số liệu sau khi có log và kết quả đánh giá.
-
-Gợi ý ba slide của Linh: (1) mạng actor–critic và ý nghĩa PPO; (2) đường cong
-huấn luyện bốn lần chạy với dấu hiệu từ entropy/KL/clipfrac; (3) so sánh gamma
-và kết luận. Các slide kết quả chỉ hoàn thiện khi nhóm cung cấp log thực tế.
+Để kiểm chứng khác biệt nhỏ này chắc hơn cần thêm seed train hoặc tăng số lượt đánh giá **đồng đều cho cả bốn checkpoint**. Không được lấy 100 lượt của chỉ nhóm γ=0,99 để chứng minh γ=0,99 thắng nhóm γ=0,9.
