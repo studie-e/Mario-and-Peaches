@@ -1,0 +1,26 @@
+﻿{
+    "level":  "2-4",
+    "owner":  "hien",
+    "checkpoint":  "checkpoint_3m.pt",
+    "source_checkpoint":  "runs/2-4/hien-resume-seed1-3m-part2/checkpoints/step_003002368.pt",
+    "sha256":  "c9203741edcdea57a68d2d1b07832b8d71ba04e2fe9d49136aa86f775f568dac",
+    "global_step":  3002368,
+    "evaluation_seed":  2026,
+    "evaluation_20_wins":  20,
+    "evaluation_100_wins":  98,
+    "previous_1m_wins_of_100":  88,
+    "initial_source":  "best_models/1-4/selected-20261204/checkpoint.pt",
+    "history":  [
+                    "runs/2-4/hien-transfer-seed1-1m",
+                    "runs/2-4/hien-resume-seed1-3m",
+                    "runs/2-4/hien-resume-seed1-3m-part2"
+                ],
+    "note":  "Resumed 1M schedule to 3M and recovered interruption at 1503232. Saved progress.csv describes part2 only; full history remains in history directories.",
+    "removed_checkpoints":  [
+                                "runs/2-4/hien-transfer-seed1-1m/checkpoints/step_000503808.pt",
+                                "runs/2-4/hien-transfer-seed1-1m/checkpoints/step_001003520.pt",
+                                "runs/2-4/hien-resume-seed1-3m/checkpoints/step_001503232.pt",
+                                "runs/2-4/hien-resume-seed1-3m-part2/checkpoints/step_002002944.pt",
+                                "runs/2-4/hien-resume-seed1-3m-part2/checkpoints/step_002502656.pt"
+                            ]
+}

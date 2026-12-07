@@ -1,1 +1,1 @@
-TRAINING
+INTERRUPTED; resumed in runs/2-4/hien-resume-seed1-3m-part2 from step 1503232
