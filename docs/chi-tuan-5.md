@@ -1,6 +1,6 @@
 # Chi — Tuần 5 → Buổi 6: chốt 1-4, thử 4-2 và bài học shaping
 
-Cập nhật: **09/12/2026**. Tài liệu này tóm tắt đúng phần việc của Chi theo `ke-hoach-mario-ppo.md`
+Cập nhật: **10/12/2026**. Tài liệu này tóm tắt đúng phần việc của Chi theo `ke-hoach-mario-ppo.md`
 (Buổi 5 → Buổi 6), kèm số liệu đã chấm lại bằng lệnh Mục 4.
 
 ---

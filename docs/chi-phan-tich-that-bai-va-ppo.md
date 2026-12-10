@@ -1,6 +1,6 @@
 # Phần báo cáo của Chi: Hàm mất mát PPO, Tổng hợp kết quả và Phân tích thất bại
 
-Tài liệu này tổng hợp đầy đủ các phần việc của **Chi** theo phân công trong `ke-hoach-mario-ppo.md` (từ Buổi 2 đến hết Tuần 5 / Buổi 6), giữ nguyên toàn bộ kết quả và mã nguồn đã hoàn thành trước đó. Bản cập nhật ngày 09/12/2026 bổ sung kết quả chấm chính thức màn thưởng `1-4` và kết quả âm của màn ngoài danh sách `4-2` (nguyên nhân: progress bonus bị warp zone "hack").
+Tài liệu này tổng hợp đầy đủ các phần việc của **Chi** theo phân công trong `ke-hoach-mario-ppo.md` (từ Buổi 2 đến hết Tuần 5 / Buổi 6), giữ nguyên toàn bộ kết quả và mã nguồn đã hoàn thành trước đó. Bản cập nhật ngày 10/12/2026 bổ sung kết quả chấm chính thức màn thưởng `1-4` và kết quả chưa đạt của màn ngoài danh sách `4-2` (nguyên nhân: progress bonus bị warp zone "hack").
 
 ---
 

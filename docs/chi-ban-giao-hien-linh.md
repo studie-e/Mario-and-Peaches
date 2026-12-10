@@ -1,6 +1,6 @@
 # Chi — bàn giao nội dung báo cáo (Hiền) và slide (Linh)
 
-Cập nhật: **09/12/2026**. Tài liệu này chỉ tóm tắt phần Chi cần gửi; bản đầy đủ ở
+Cập nhật: **10/12/2026**. Tài liệu này chỉ tóm tắt phần Chi cần gửi; bản đầy đủ ở
 `docs/chi-phan-tich-that-bai-va-ppo.md` và `docs/chi-trinh-bay-va-hoi-dap.md`.
 
 ---
@@ -20,7 +20,7 @@ Cập nhật: **09/12/2026**. Tài liệu này chỉ tóm tắt phần Chi cần
   `x ≈ 2244–2256` sau `189–190` bước.
 - **Caveat:** mỗi bên mới có một seed, nên viết "bằng chứng mạnh", không khẳng định cho mọi seed.
 
-### 1.2. Màn ngoài danh sách 4-2: shaping âm, không đạt +10
+### 1.2. Màn ngoài danh sách 4-2: shaping không đạt +10
 
 - Baseline 1-1 và 1-4 đều **0/20**; chết ở hố/ống đầu màn `x ≈ 200` sau `22–39` bước.
 - Chi chuyển giao từ 1-4 shaping + tiếp tục shaping, seed 3, chạy 5M dự kiến; thực tế dừng ở
