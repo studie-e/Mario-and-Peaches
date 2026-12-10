@@ -1,6 +1,6 @@
-# Chi — Tuần 5: chốt màn thưởng 1-4 và chuẩn bị màn ngoài danh sách 4-2
+# Chi — Tuần 5 → Buổi 6: chốt 1-4, thử 4-2 và bài học shaping
 
-Cập nhật: **06/12/2026**. Tài liệu này tóm tắt đúng phần việc của Chi theo `ke-hoach-mario-ppo.md`
+Cập nhật: **09/12/2026**. Tài liệu này tóm tắt đúng phần việc của Chi theo `ke-hoach-mario-ppo.md`
 (Buổi 5 → Buổi 6), kèm số liệu đã chấm lại bằng lệnh Mục 4.
 
 ---
@@ -59,7 +59,7 @@ Kết quả chấm đúng Mục 4 (`--seed 2026`):
 - Lưu ý khi viết báo cáo: mỗi bên mới có một seed, nên ghi "bằng chứng mạnh" thay vì khẳng định
   shaping luôn tốt hơn cho mọi seed.
 
-### 2.3 Chuyển sang màn ngoài danh sách 4-2
+### 2.3 Màn ngoài danh sách 4-2: chạy thật và kết quả
 
 `4-2` là màn underground, nằm ngoài danh sách màn thưởng, chỉ tính **+10 điểm thưởng** và không
 thay thế kết quả `1-4`.
@@ -71,34 +71,48 @@ Thăm dò baseline trên `4-2` (20 lượt, seed 2026):
 | `best_models/1-1/xuat-phat-1-1.pt` | 0/20 | 235,7 | `x ≈ 197–345`, sau 22–39 bước |
 | `runs/1-4/chi/checkpoint_3m.pt` | 0/20 | 215,6 | `x ≈ 191–350`, sau 23–38 bước |
 
-Nút thắt đầu tiên là hố/ống ngay đầu màn (`x ≈ 200`). Kế hoạch:
+Nút thắt đầu tiên là hố/ống ngay đầu màn (`x ≈ 200`), nên Chi giữ nguyên ba thành phần shaping
+của 1-4 cho lần chạy 4-2:
 
 - **Notebook:** `notebooks/kaggle_train_chi_4-2.ipynb`
 - **Cấu hình:** `configs/chi_4-2_shaping.yaml`
 - **Nguồn:** checkpoint `1-4` shaping của Chi (`runs/1-4/chi/checkpoint_3m.pt`, 100/100),
   tạo checkpoint chuyển giao bằng `scripts/chuyen_giao.py`.
 - **Seed:** `3` (khác seed 2 của 1-4).
-- **Ngân sách:** 5M bước, 16 môi trường × 256 bước, `gamma=0.99`, `torch_threads=2`; dự kiến
-  ~10 giờ ở 140 sps. Notebook đặt `TIME_LIMIT=10.5h` để chừa ~1,5 giờ cho cài đặt và chấm cuối
-  trong giới hạn 12 giờ của Kaggle.
-- **Shaping:** giữ nguyên ba thành phần như 1-4.
+- **Ngân sách:** 5M bước, 16 môi trường × 256 bước, `gamma=0.99`, `torch_threads=2`;
+  `TIME_LIMIT=10.5h`.
 - **Đánh giá:** chấm mọi checkpoint 20 lượt seed 2026, chọn tốt nhất, chấm thêm 100 lượt, ghi
   video và vẽ biểu đồ x cuối lượt + đường cong học.
 
-## 3. Checklist trước khi kết thúc Tuần 5
+**Kết quả thực tế:** lần chạy dừng ở `3.325.952` bước sau `10,5` giờ (`100,8` sps); repo chỉ còn
+`checkpoint_1m.pt` (`1.003.520` bước). Chấm chính thức checkpoint 1M:
+
+| Lần chạy | 20 lượt | 100 lượt | `mean_x_pos` | Ghi chú |
+|---|---:|---:|---:|---|
+| 1-1 → 4-2, 1M, không shaping (Hiền) | 1/20 | — | 2608,2 | 10/20 dừng ở ống `x ≈ 2866`; 1 lượt chạm cờ `x ≈ 3161` |
+| 1-4 shaping → 4-2, 1M (Chi) | **0/20** | **0/100** | 2819,7 (20L) | 11/20 đi vào warp zone `x ≈ 3538–3568` rồi hết giờ |
+
+- Trong lúc train, `x_pos` tăng từ 2.715 (782k) lên 3.520 (3,33M), nhưng `flag_rate` train đạt đỉnh
+  **0,16** ở 782k rồi giảm về **0**; checkpoint 1M đã có 11/20 lượt vào warp zone. Đây là dấu hiệu
+  **reward hacking**: `progress_bonus` thưởng theo `x`, mà warp zone có `x ≈ 3500–3568` lớn hơn
+  cột cờ `x ≈ 3161`.
+- Vì vậy 4-2 **chưa đạt**, không có điểm +10 và không thay thế 1-4. Chi tiết phân tích ở
+  `docs/chi-phan-tich-that-bai-va-ppo.md`, Mục 5.
+- Biểu đồ/ảnh: `figures/chi-x-cuoi-4-2-truoc-sau-shaping.png`,
+  `figures/chi-duong-cong-4-2-shaping.png`, `figures/chi-4-2-ba-net-that-bai.png`.
+
+## 3. Checklist trước Buổi 6
 
 - [x] Chốt `1-4` làm màn thưởng và ghi số liệu 100 lượt.
 - [x] Chấm checkpoint shaping `1-4` bằng lệnh Mục 4 (20 và 100 lượt).
 - [x] Vẽ biểu đồ trước/sau shaping và lưu video demo.
 - [x] Thăm dò baseline `4-2` bằng hai checkpoint (1-1 và 1-4).
 - [x] Viết notebook Kaggle và config cho `4-2`.
-- [ ] Chạy notebook `4-2` trên Kaggle, điền kết quả vào `docs/chi-phan-tich-that-bai-va-ppo.md`.
-- [ ] Nếu `4-2` đạt ≥16/20: chạy `python scripts/cham_diem.py --level 4-2 --nop <checkpoint>`
-      và cập nhật báo cáo mục "màn ngoài danh sách".
-- [ ] Nếu `0 < flag_rate < 0,80`: vẫn nộp JSON/video/checkpoint để lấy điểm thưởng một phần
-      (đề tính theo tỉ lệ).
-- [ ] Nếu `4-2` chưa đạt: dùng biểu đồ x cuối lượt để tìm nút thắt, quyết định chạy thêm hay dừng;
-      không hy sinh thời gian báo cáo/demo 1-4.
+- [x] Chạy notebook `4-2` trên Kaggle (dừng ở 3,33M do giới hạn 10,5 giờ; còn checkpoint 1M).
+- [x] Kiểm tra ngưỡng `4-2`: **không đạt** (0/20, 0/100); không nộp thay 1-4, không có +10.
+- [x] Nếu `4-2` chưa đạt: dùng biểu đồ x cuối lượt và ảnh cuối lượt để tìm nút thắt (ống `x≈2866`,
+  warp zone `x≈3500–3568`), quyết định dừng và giữ ưu tiên cho 1-4.
+- [x] Ghi lại bài học shaping cho báo cáo: 1-4 dương, 4-2 âm vì progress bonus bị warp zone "hack".
 
 ## 4. Lệnh tái tạo nhanh
 
@@ -113,6 +127,18 @@ python -m mario_ppo.evaluate --ckpt runs/1-4/chi/checkpoint_3m.pt --level 1-4 \
 python scripts/failure_analysis.py best_models/1-4/evaluation_100.json \
   runs/1-4/chi/evaluation_100.json --out figures/chi-x-cuoi-1-4-truoc-sau-shaping.png \
   --bin-width 80 --flag-x 2258
+
+# Chấm 4-2 checkpoint 1M và vẽ biểu đồ 4 panel
+python -m mario_ppo.evaluate --ckpt runs/4-2/chi/checkpoint_1m.pt --level 4-2 \
+  --episodes 20 --seed 2026 --out runs/4-2/chi/evaluation_20.json
+python -m mario_ppo.evaluate --ckpt runs/4-2/chi/checkpoint_1m.pt --level 4-2 \
+  --episodes 100 --seed 2026 --out runs/4-2/chi/evaluation_100.json
+python scripts/failure_analysis.py \
+  results/chi-4-2-baseline-20261206/chi-1-1-checkpoint-on-4-2-20.json \
+  results/chi-4-2-baseline-20261206/chi-1-4-checkpoint-on-4-2-20.json \
+  runs/4-2/hien-transfer-seed1-1m/step_001003520_20.json \
+  runs/4-2/chi/evaluation_20.json \
+  --out figures/chi-x-cuoi-4-2-truoc-sau-shaping.png --bin-width 80 --flag-x 3161
 
 # Tạo checkpoint chuyển giao cho 4-2 (nếu chạy tay, không dùng notebook)
 python scripts/chuyen_giao.py runs/1-4/chi/checkpoint_3m.pt checkpoints/xuat-phat-4-2.pt

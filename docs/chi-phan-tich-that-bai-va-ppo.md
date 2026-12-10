@@ -1,6 +1,6 @@
 # Phần báo cáo của Chi: Hàm mất mát PPO, Tổng hợp kết quả và Phân tích thất bại
 
-Tài liệu này tổng hợp đầy đủ các phần việc của **Chi** theo phân công trong `ke-hoach-mario-ppo.md` (từ Buổi 2 đến hết Tuần 5 / Buổi 6), giữ nguyên toàn bộ kết quả và mã nguồn đã hoàn thành trước đó. Bản cập nhật ngày 06/12/2026 bổ sung kết quả chấm chính thức màn thưởng `1-4` và kế hoạch màn ngoài danh sách `4-2`.
+Tài liệu này tổng hợp đầy đủ các phần việc của **Chi** theo phân công trong `ke-hoach-mario-ppo.md` (từ Buổi 2 đến hết Tuần 5 / Buổi 6), giữ nguyên toàn bộ kết quả và mã nguồn đã hoàn thành trước đó. Bản cập nhật ngày 09/12/2026 bổ sung kết quả chấm chính thức màn thưởng `1-4` và kết quả âm của màn ngoài danh sách `4-2` (nguyên nhân: progress bonus bị warp zone "hack").
 
 ---
 
@@ -36,6 +36,7 @@ Trong `mario_ppo/ppo.py`, Chi phụ trách 3 hàm cốt lõi của bước cập
 |---|---|---|---:|---:|---:|---:|---:|---|
 | `1-1` | `runs/chi/` | Từ đầu, `gamma=0.99`, `seed=2` | 3.002.368 | 90,4 | **1,00** (20/20) | **0,98** (98/100) | 3161,0 (20L) / 3145,4 (100L) | Hội tụ ổn định, 2 lượt hụt ở 100L tại `x=2009` và `2752` |
 | `1-4` | `runs/1-4/chi/` | Chuyển giao từ `xuat-phat-1-1.pt`, `gamma=0.99`, `seed=2`, `CastleRewardShaping` | 3.002.368 | 139,5 | **1,00** (20/20) | **1,00** (100/100) | 2253,8 (20L) / 2252,9 (100L) | Không còn lượt chết ở cụm Bowser/rìu; mọi lượt kết thúc ở `x≈2244–2256` sau `189–190` bước |
+| `4-2` | `runs/4-2/chi/` | Chuyển giao 1-4 shaping, `seed=3`, tiếp tục shaping | 3.325.952 (chấm checkpoint 1M) | 100,8 | **0,00** (0/20) | **0,00** (0/100) | 2819,7 (20L) / xem JSON 100L | Đi vào warp zone `x≈3538–3568` thay vì chạm cờ `x≈3161`; phân tích ở Mục 5 |
 | `5-2` | `runs/5-2/` | Chuyển giao từ `xuat-phat-1-1.pt`, `gamma=0.99`, `seed=1` | 1.003.520 | 81,2 | — | **0,00** (0/100) | 1595,5 | Train cuối có 0,01 trên 100L gần nhất nhưng đánh giá 100L đạt 0/100; chết dày ở đầu màn (`x ≈ 710–748`) |
 | `6-1` | `runs/6-1/` | Chuyển giao từ `xuat-phat-1-1.pt`, `gamma=0.99`, `seed=1` | 1.003.520 | 85,1 | — | **0,88** (88/100) | 2908,7 | Chuyển giao tốt sau 1M bước, 12 lượt thất bại rải trong `x = 1633–2809` |
 
@@ -83,7 +84,7 @@ Dữ liệu đánh giá hiện có trên màn 1-4 (từ các lần chạy của 
 
 ---
 
-## 4. Mẹo định hình phần thưởng của Chi cho màn 1-4 và kế hoạch chạy Kaggle
+## 4. Mẹo định hình phần thưởng của Chi cho màn 1-4 (đã chạy Kaggle)
 
 Từ 3 dạng thất bại trên, Chi đề xuất wrapper `CastleRewardShaping` (đặt ở cuối `mario_ppo/wrappers.py`, chỉ bật trong khối `if not eval_mode:` của `mario_ppo/env.py`, nên **không thay đổi môi trường đánh giá**):
 
@@ -110,26 +111,83 @@ Từ 3 dạng thất bại trên, Chi đề xuất wrapper `CastleRewardShaping`
 
 ---
 
-## 5. Màn ngoài danh sách 4-2 (chuẩn bị cho Buổi 6)
+## 5. Màn ngoài danh sách 4-2 (kết quả Buổi 6)
 
-Sau khi 1-4 đã đạt, Chi chuyển sang ứng viên ngoài danh sách `4-2` để lấy tối đa +10 điểm thưởng. `4-2` là màn underground (ống, hố, kẻ địch), **không thay thế** kết quả 1-4.
+`4-2` là màn underground (ống, hố, kẻ địch), **không thay thế** kết quả 1-4 và chỉ có thể lấy tối đa +10 điểm thưởng. Kết quả cuối cùng là **chưa đạt**: không có lượt chạm cờ trong lần chấm chính thức, nên nhóm không nộp 4-2 thay cho 1-4. Phần này được giữ lại vì nó cho thấy rất rõ một mặt trái của định hình phần thưởng: thưởng theo `x_pos` có thể bị "hack" bởi một khu vực bí mật có `x` lớn hơn vị trí cờ.
 
 ### 5.1 Thăm dò baseline trên 4-2
-- Checkpoint 1-1 (`best_models/1-1/xuat-phat-1-1.pt`): **0/20**, `mean_x_pos = 235,7`; chết ở `x ≈ 197–345` sau `22–39` bước.
-- Checkpoint 1-4 shaping của Chi (`runs/1-4/chi/checkpoint_3m.pt`): **0/20**, `mean_x_pos = 215,6`; chết ở `x ≈ 191–350` sau `23–38` bước.
-- Nút thắt đầu tiên là hố/ống ngay đầu màn (`x ≈ 200`). Vì vậy shaping cho 4-2 giữ nguyên ba thành phần: thưởng tiến độ theo `best_x`, phạt đứng yên/cắt lượt kẹt, và thưởng chạm cờ.
+
+| Checkpoint nguồn | `flag_rate` (20 lượt) | `mean_x_pos` | Nơi chết |
+|---|---:|---:|---|
+| 1-1 (`best_models/1-1/xuat-phat-1-1.pt`) | 0/20 | 235,7 | `x ≈ 197–345`, sau `22–39` bước |
+| 1-4 shaping của Chi (`runs/1-4/chi/checkpoint_3m.pt`) | 0/20 | 215,6 | `x ≈ 191–350`, sau `23–38` bước |
+
+- Nút thắt đầu tiên là hố/ống ngay đầu màn (`x ≈ 200`), nên shaping cho 4-2 vẫn giữ ba thành phần: thưởng tiến độ theo `best_x`, phạt đứng yên/cắt lượt kẹt, và thưởng chạm cờ.
 - JSON baseline: `results/chi-4-2-baseline-20261206/`.
 
-### 5.2 Notebook và cấu hình
+### 5.2 Lần chạy chuyển giao + shaping
+
 - **Notebook:** `notebooks/kaggle_train_chi_4-2.ipynb`
 - **Cấu hình:** `configs/chi_4-2_shaping.yaml`
-- **Nguồn chuyển giao:** `runs/1-4/chi/checkpoint_3m.pt` (1-4 shaping, 100/100); notebook tự tạo checkpoint chuyển giao bằng `scripts/chuyen_giao.py` (giữ trọng số, đưa `global_step` về 0, optimizer mới).
+- **Nguồn chuyển giao:** `runs/1-4/chi/checkpoint_3m.pt` (1-4 shaping, 100/100); notebook tạo checkpoint chuyển giao bằng `scripts/chuyen_giao.py`.
 - **Seed:** `3` (khác seed 2 của 1-4).
-- **Ngân sách:** `5.000.000` bước, `num_envs=16`, `num_steps=256`, `gamma=0.99`, `torch_threads=2`; dự kiến ~10 giờ ở 140 sps. Notebook đặt `TIME_LIMIT=10.5h` để chừa ~1,5 giờ cho cài đặt và chấm checkpoint cuối trong giới hạn 12 giờ của Kaggle.
+- **Ngân sách dự kiến:** `5.000.000` bước, `num_envs=16`, `num_steps=256`, `gamma=0.99`, `torch_threads=2`; notebook đặt `TIME_LIMIT=10.5h`.
+- **Thực tế:** dừng ở `3.325.952` bước sau khoảng `10,5` giờ, tốc độ `100,8` sps. Repo chỉ còn `checkpoint_1m.pt` (`1.003.520` bước); các checkpoint sau 1M không được đưa về repo, nên **mọi con số chấm chính thức dưới đây là của checkpoint 1M**, còn diễn biến 1M → 3,33M chỉ đọc từ `progress.csv`.
 - **Định hình phần thưởng:** giống 1-4 (`flag_bonus=10.0`, `progress_bonus=0.01`, `stall_grace_steps=30`, `stall_penalty=0.05`, `max_no_progress_steps=150`).
-- **Đánh giá:** notebook chấm mọi checkpoint bằng 20 lượt `seed=2026`, chọn checkpoint tốt nhất, chấm thêm 100 lượt, ghi video và vẽ `failure_analysis.py` + `ve_do_thi.py`.
 
-### 5.3 Cách kết luận
-- Nếu `flag_rate ≥ 0,80` (16/20): 4-2 đạt điểm thưởng; nộp JSON/video/checkpoint và ghi rõ đây là màn ngoài danh sách.
-- Nếu `0 < flag_rate < 0,80`: vẫn nộp JSON/video/checkpoint để lấy điểm thưởng một phần (đề tính theo tỉ lệ), đồng thời dùng biểu đồ để tìm nút thắt tiếp theo.
-- Nếu `flag_rate = 0`: dùng biểu đồ `chi-x-cuoi-4-2-sau-shaping.png` để tìm nút thắt tiếp theo, rồi mới quyết định chạy thêm hay dừng; không hy sinh thời gian báo cáo và demo 1-4.
+Diễn biến trong lúc train (`runs/4-2/chi/progress.csv`):
+
+| Mốc bước | `x_pos` trung bình | `flag_rate` train | Ghi chú |
+|---:|---:|---:|---|
+| 500k | 2.176,6 | 0,01 | Bắt đầu vượt hố đầu màn |
+| 782k | 2.715,0 | **0,16** | Đỉnh `flag_rate` trong toàn bộ lần chạy |
+| 1,0M | ≈ 2.960–3.050 | 0,03–0,08 | Checkpoint còn lại trong repo |
+| 1,25M | 3.133,4 | 0,11 | Đã tiến gần vùng cờ (`x ≈ 3161`) |
+| 1,5M | 3.076,6 | 0,01 | Bắt đầu giảm |
+| 1,75M | 3.276,4 | 0,00 | Vượt qua vùng cờ, không còn chạm cờ |
+| 2,0M | 3.447,2 | 0,00 | Tiến sát vùng warp zone |
+| 3,33M | 3.520,1 | 0,00 | Dừng do giới hạn thời gian |
+
+Điểm đáng chú ý: `flag_rate` train đạt đỉnh `0,16` ở 782k rồi **giảm dần về 0** trong khi `x_pos` vẫn tăng. Đây không phải dao động ngẫu nhiên đơn thuần; nó khớp với việc chính sách chuyển sang một đường đi có `x` cao hơn nhưng không chạm cờ.
+
+### 5.3 Kết quả chấm chính thức checkpoint 1M
+
+- **20 lượt, `seed=2026`:** `flag_rate = 0,00` (0/20), `mean_x_pos = 2819,65`.
+- **100 lượt, `seed=2026`:** `flag_rate = 0,00` (0/100); `mean_x_pos` và phân bố chi tiết xem `runs/4-2/chi/evaluation_100.json`.
+- Trong 20 lượt, **11 lượt** kết thúc ở `x ≈ 3537–3569` sau `1977–2005` bước; đây là các lượt đi vào màn hình **“WELCOME TO WARP ZONE!”** và bị hết giờ (đồng hồ trong màn về `TIME 000`), không phải chết ở một hố. Các lượt còn lại dừng rải rác ở `x = 658, 1437, 1701, 1895`, `2055` (2 lượt), `2271`, `2427`, `2863`.
+- JSON: `runs/4-2/chi/evaluation_20.json`, `runs/4-2/chi/evaluation_100.json`.
+- Biểu đồ: `figures/chi-x-cuoi-4-2-truoc-sau-shaping.png` (4 panel: baseline 1-1, baseline 1-4, Hiền 1-1 → 4-2 1M, Chi 1-4 shaping → 4-2 1M); `figures/chi-duong-cong-4-2-shaping.png` (x và flag_rate trong lúc train, thấy rõ Chi vượt cột cờ vào warp zone); và `figures/chi-4-2-ba-net-that-bai.png` (ảnh ống `x ≈ 2866`, warp zone, cột cờ `x ≈ 3161`).
+
+### 5.4 Nút thắt thật sự và tác động của shaping
+
+Khi đối chiếu ảnh cuối lượt với lần chạy 1-1 → 4-2 của Hiền (1M, không shaping), ba mốc sau hiện ra:
+
+1. **Ống/cụm chướng ngại ở `x ≈ 2866`:** Hiền có **10/20 lượt** dừng đúng ở đây sau `300–500` bước. Đây là nút thắt vật lý đầu tiên sau khi đã qua hố đầu màn.
+2. **Cột cờ ở `x ≈ 3161`:** lượt thắng duy nhất của Hiền (1/20) kết thúc đúng tại cột cờ, xác nhận vị trí đích của 4-2.
+3. **Warp zone ở `x ≈ 3500–3568`:** 11/20 lượt của checkpoint shaping 1M đi tới đây, màn hình hiện “WELCOME TO WARP ZONE!”, rồi hết giờ. Đây là một khu vực bí mật có `x` **lớn hơn** cột cờ `x ≈ 3161`.
+
+Vì sao shaping lại đẩy chính sách vào warp zone?
+
+- `progress_bonus = 0,01` thưởng cho mỗi pixel vượt `best_x`. Về mặt tối ưu hóa, đi vào warp zone vẫn làm `x_pos` tăng, nên vẫn được thưởng, dù không chạm cờ.
+- `flag_bonus = 10,0` chỉ được cộng khi `info["flag_get"]` đúng; nếu chính sách hiếm khi chạm cột cờ thì tín hiệu này quá thưa để cạnh tranh với phần thưởng tiến độ đều đặn.
+- Vì vậy chính sách rơi vào một cực trị địa phương: đi qua ống, nhảy lên phía trên ống, đi tiếp tới warp zone có `x` cao hơn, thay vì hạ xuống chạm cột cờ. `max_no_progress_steps=150` chỉ cắt lượt khi đứng yên; nó không kéo chính sách quay lại cột cờ.
+- Bằng chứng định lượng: `flag_rate` train đạt 0,16 ở 782k rồi về 0, trong khi `x_pos` tăng từ 2.715 lên 3.520. Nếu shaping chỉ đơn thuần "thưởng thêm", flag rate đã không giảm trong khi x tăng.
+
+Đối chiếu với 1-4:
+
+| Màn | Baseline | Sau shaping | Kết luận |
+|---|---:|---:|---|
+| 1-4 | 17/20; 94/100 | **20/20; 100/100** | Shaping dương, xử lý đúng cụm chết sát rìu và kẹt cuối màn |
+| 4-2 | 0/20 (1-1 và 1-4) | 0/20; 0/100 (checkpoint 1M) | Shaping **không chuyển được** sang 4-2; progress bonus bị warp zone "hack" |
+
+Cần nói rõ giới hạn của kết luận: mỗi bên chỉ có một seed, 4-2 lại khác nguồn chuyển giao (1-4 so với 1-1 của Hiền) và lần chạy 4-2 bị dừng ở 3,33M/5M. Vì vậy không thể kết luận "shaping luôn làm giảm flag rate"; chỉ có thể kết luận **progress bonus theo `x_pos` không phù hợp với bố cục 4-2**, vì tồn tại một nhánh có `x` lớn hơn đích.
+
+### 5.5 Kết luận và hướng tiếp
+
+- 4-2 **chưa đạt**: không có JSON/video đạt ngưỡng 16/20, không có điểm +10; 1-4 vẫn là màn thưởng chính thức của nhóm.
+- Nếu còn thời gian, hướng sửa nên nhắm vào việc bỏ "phần thưởng khuyến khích đi xa vô điều kiện":
+  1. Bỏ `progress_bonus`, hoặc chỉ thưởng tiến độ đến `x ≈ 3161` rồi dừng.
+  2. Phạt/không thưởng khi `x` vượt quá vị trí cờ mà chưa có `flag_get` (phát hiện warp zone).
+  3. Thử nguồn 1-1 và không shaping như Hiền (1/20 ở 1M) để có baseline sạch hơn.
+  4. Nếu chạy lại, lưu checkpoint quanh 1,0–1,25M (giai đoạn flag train còn 0,09–0,11) và chấm chính thức trước khi chính sách trôi sang warp zone.
+- Bài học chung: thưởng tiến độ theo trục `x` là một tín hiệu mạnh nhưng không trung tính; khi màn có đường tắt/đường vòng có `x` lớn hơn đích, nó có thể biến thành mục tiêu sai. Với 1-4, đường tới rìu là đường duy nhất nên shaping dương; với 4-2, warp zone tạo ra một "mục tiêu giả" hấp dẫn hơn.

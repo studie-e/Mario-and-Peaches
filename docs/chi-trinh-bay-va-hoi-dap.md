@@ -26,9 +26,24 @@ Theo `ke-hoach-mario-ppo.md`, tổng thời gian trình bày của cả nhóm l�
   - Kết quả: **20/20** và **100/100** theo lệnh Mục 4, so với baseline `17/20` và `94/100`; không còn lượt chết sát rìu hay kẹt cuối màn.
   - Mở video demo màn `1-4` chạy từ checkpoint đánh giá theo chuẩn Mục 4 (`20` lượt, `seed=2026`), chỉ ra cách Mario giữ nhịp nhảy qua thanh lửa và nhảy qua Bowser chạm rìu.
 
-### Slide 3 (nếu còn thời gian): Màn ngoài danh sách 4-2
-- **Hình minh họa:** `notebooks/kaggle_train_chi_4-2.ipynb`, `configs/chi_4-2_shaping.yaml`.
-- **Ý chính (~30 giây):** 1-4 đã đạt nên nhóm thử thêm `4-2` để lấy điểm thưởng. Hai checkpoint 1-1 và 1-4 đều `0/20` trên 4-2 vì chết ở hố đầu màn `x ≈ 200`; em dùng học chuyển giao từ 1-4 shaping, seed 3, tiếp tục shaping và chạy 5M bước trên Kaggle. Kết quả 4-2 chỉ là điểm thưởng, không thay thế 1-4.
+### Slide 3 (nếu còn thời gian): Màn ngoài danh sách 4-2 — một bài học về shaping
+- **Hình minh họa:** `figures/chi-duong-cong-4-2-shaping.png` (x và flag_rate trong lúc train),
+  `figures/chi-x-cuoi-4-2-truoc-sau-shaping.png` và `figures/chi-4-2-ba-net-that-bai.png`
+  (ống `x ≈ 2866`, warp zone, cột cờ `x ≈ 3161`).
+- **Ý chính (~30–40 giây):**
+  - 1-4 đã đạt nên nhóm thử thêm `4-2` để lấy +10. Hai checkpoint 1-1 và 1-4 đều `0/20` vì chết ở
+    hố đầu màn `x ≈ 200`. Hiền thử 1-1 → 4-2 1M: **1/20**, lượt thắng chạm cờ ở `x ≈ 3161`, còn
+    **10/20** dừng ở ống `x ≈ 2866`.
+  - Em thử 1-4 shaping → 4-2, seed 3: checkpoint 1M được **0/20** và **0/100**; **11/20** lượt đi
+    tới warp zone `x ≈ 3500–3568` rồi hết giờ. Trong lúc train lên 3,33M, `x` tăng lên 3.520 nhưng
+    `flag_rate` train đạt đỉnh 0,16 ở 782k rồi về 0.
+  - Nguyên nhân: `progress_bonus` thưởng theo `x`, mà warp zone có `x` lớn hơn cột cờ. Chính sách
+    chọn đường vòng có `x` cao thay vì hạ xuống chạm cờ — đây là **reward hacking**, không phải lỗi
+    của môi trường đánh giá.
+  - Kết luận: 4-2 **chưa đạt**, không có +10 và không thay thế 1-4. Nếu làm tiếp phải bỏ/cắt
+    `progress_bonus` hoặc phạt vùng `x` vượt quá cột cờ; em không hy sinh thời gian demo 1-4 cho 4-2.
+  - Nói thêm nếu bị hỏi: mỗi bên mới có một seed và 4-2 dừng ở 3,33M/5M, nên chỉ kết luận
+    "progress bonus không hợp với bố cục 4-2", không kết luận shaping luôn xấu.
 
 ---
 
@@ -55,4 +70,7 @@ Theo `ke-hoach-mario-ppo.md`, tổng thời gian trình bày của cả nhóm l�
    - **Đáp:** Nhóm chọn `1-4` vì trong 8 màn thăm dò, `1-4` có tỷ lệ chạm cờ cao nhất trên 100 lượt (`94/100`), cao hơn `6-1` (`88/100`) và `5-2` (`0/100`). `4-2` không nằm trong danh sách màn thưởng của đề nên chỉ được tính điểm thưởng (+10), không thay thế hạng mục C. Vì vậy thứ tự ưu tiên là: chốt 1-4 → báo cáo → mới thử 4-2.
 
 6. **Hỏi: Vì sao chuyển giao từ `1-4` sang `4-2` dù hai màn khác kiểu (lâu đài so với underground)?**
-   - **Đáp:** `1-4` là checkpoint mạnh nhất và gần nhất về độ khó (màn cuối world, nhiều bẫy), trong khi checkpoint `1-1` chỉ học màn đầu. Thăm dò cho thấy cả hai đều `0/20` trên `4-2`, nên nhóm chọn `1-4` vì nó đã học các kỹ năng nhảy/tránh bẫy tốt hơn; phần còn lại là học lại bố cục underground ở đoạn đầu. Nếu `4-2` không tiến bộ, nhóm quay lại thử nguồn `1-2` (cùng kiểu underground) hoặc chạy từ đầu.
+   - **Đáp:** Ban đầu nhóm chọn `1-4` vì đây là checkpoint mạnh nhất và gần độ khó màn cuối (nhiều bẫy), còn `1-1` chỉ học màn đầu; cả hai đều `0/20` trên `4-2` ở lần thăm dò đầu. Tuy nhiên kết quả thật cho thấy chuyển giao "mạnh hơn" trên `1-4` **không** bảo đảm tốt hơn trên `4-2`: Hiền dùng 1-1 → 4-2 đạt 1/20, còn Chi dùng 1-4 shaping đạt 0/20 (11/20 lượt đi vào warp zone). Vì `4-2` chỉ là điểm thưởng và không thay thế `1-4`, nhóm ghi nhận đây là kết quả âm và không đổi nguồn giữa chừng; nếu làm lại nên thử 1-1/1-2 và bỏ progress bonus.
+
+7. **Hỏi: Vì sao `progress_bonus` tốt cho `1-4` nhưng lại hại `4-2`?**
+   - **Đáp:** Ở `1-4`, đường tới rìu gần như là đường duy nhất và `x` tăng đơn điệu tới đích, nên thưởng tiến độ là tín hiệu tốt. Ở `4-2`, bố cục có một nhánh bí mật (warp zone) ở `x ≈ 3500–3568`, **lớn hơn** cột cờ `x ≈ 3161`; thưởng theo `x` vì thế vẫn trả thưởng cho việc đi vào warp zone, dù không chạm cờ. Chính sách học cách nhảy lên phía trên ống rồi đi tiếp tới warp zone, trong khi `flag_bonus` quá thưa vì hiếm khi chạm cột cờ. Đây là ví dụ điển hình của reward hacking. Kết luận chỉ nên giới hạn ở bố cục `4-2`, vì mỗi bên mới có một seed và lần chạy 4-2 dừng ở 3,33M/5M.
