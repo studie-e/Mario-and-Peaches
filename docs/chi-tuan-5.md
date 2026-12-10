@@ -90,16 +90,20 @@ của 1-4 cho lần chạy 4-2:
 | Lần chạy | 20 lượt | 100 lượt | `mean_x_pos` | Ghi chú |
 |---|---:|---:|---:|---|
 | 1-1 → 4-2, 1M, không shaping (Hiền) | 1/20 | — | 2608,2 | 10/20 dừng ở ống `x ≈ 2866`; 1 lượt chạm cờ `x ≈ 3161` |
-| 1-4 shaping → 4-2, 1M (Chi) | **0/20** | **0/100** | 2819,7 (20L) | 11/20 đi vào warp zone `x ≈ 3538–3568` rồi hết giờ |
+| 1-4 shaping → 4-2, 1M (Chi) | **0/20** | **6/100** | 2819,7 (20L) / 3035,8 (100L) | 56/100 đi vào warp zone `x ≈ 3518–3569` rồi hết giờ; 6/100 chạm cờ `x ≈ 3161`; 7/100 dừng ở ống `x ≈ 2866` |
 
+- 0/20 là mẫu nhỏ; khi chấm 100 lượt, cùng checkpoint đạt **6/100 = 6%**, xấp xỉ **1/20 = 5%**
+  của Hiền. Vì vậy không có bằng chứng shaping làm giảm flag rate; điều shaping không làm được là
+  nâng tỷ lệ lên ngưỡng 80%, và nó để lại dấu vết rõ ở 56/100 lượt bị warp zone hút.
 - Trong lúc train, `x_pos` tăng từ 2.715 (782k) lên 3.520 (3,33M), nhưng `flag_rate` train đạt đỉnh
-  **0,16** ở 782k rồi giảm về **0**; checkpoint 1M đã có 11/20 lượt vào warp zone. Đây là dấu hiệu
-  **reward hacking**: `progress_bonus` thưởng theo `x`, mà warp zone có `x ≈ 3500–3568` lớn hơn
-  cột cờ `x ≈ 3161`.
-- Vì vậy 4-2 **chưa đạt**, không có điểm +10 và không thay thế 1-4. Chi tiết phân tích ở
+  **0,16** ở 782k rồi giảm về **0**; checkpoint 1M đã có 11/20 lượt (và 56/100 lượt) đi vào warp zone.
+  Đây là dấu hiệu **reward hacking**: `progress_bonus` thưởng theo `x`, mà warp zone có
+  `x ≈ 3500–3569` lớn hơn cột cờ `x ≈ 3161`.
+- Vì vậy 4-2 **chưa đạt** (6/100 < 80%), không có điểm +10 và không thay thế 1-4. Chi tiết phân tích ở
   `docs/chi-phan-tich-that-bai-va-ppo.md`, Mục 5.
 - Biểu đồ/ảnh: `figures/chi-x-cuoi-4-2-truoc-sau-shaping.png`,
-  `figures/chi-duong-cong-4-2-shaping.png`, `figures/chi-4-2-ba-net-that-bai.png`.
+  `figures/chi-x-cuoi-4-2-100-luot.png`, `figures/chi-duong-cong-4-2-shaping.png`,
+  `figures/chi-4-2-ba-net-that-bai.png`.
 
 ## 3. Checklist trước Buổi 6
 
@@ -109,10 +113,10 @@ của 1-4 cho lần chạy 4-2:
 - [x] Thăm dò baseline `4-2` bằng hai checkpoint (1-1 và 1-4).
 - [x] Viết notebook Kaggle và config cho `4-2`.
 - [x] Chạy notebook `4-2` trên Kaggle (dừng ở 3,33M do giới hạn 10,5 giờ; còn checkpoint 1M).
-- [x] Kiểm tra ngưỡng `4-2`: **không đạt** (0/20, 0/100); không nộp thay 1-4, không có +10.
+- [x] Kiểm tra ngưỡng `4-2`: **không đạt** (0/20, 6/100); không nộp thay 1-4, không có +10.
 - [x] Nếu `4-2` chưa đạt: dùng biểu đồ x cuối lượt và ảnh cuối lượt để tìm nút thắt (ống `x≈2866`,
-  warp zone `x≈3500–3568`), quyết định dừng và giữ ưu tiên cho 1-4.
-- [x] Ghi lại bài học shaping cho báo cáo: 1-4 dương, 4-2 âm vì progress bonus bị warp zone "hack".
+  warp zone `x≈3518–3569`), quyết định dừng và giữ ưu tiên cho 1-4.
+- [x] Ghi lại bài học shaping cho báo cáo: 1-4 dương, 4-2 không đạt vì progress bonus bị warp zone "hack".
 
 ## 4. Lệnh tái tạo nhanh
 
