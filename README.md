@@ -76,7 +76,8 @@ Mẹo đặt trong khối này không chạy khi đánh giá, nên không ảnh 
 | `notebooks/kaggle_train.ipynb` | Notebook huấn luyện trên Kaggle (phiên CPU, resume qua nhiều phiên 12 giờ) |
 | `notebooks/kaggle_train_chi_1-4.ipynb` | Notebook màn thưởng 1-4 của Chi (chuyển giao + shaping, seed 2) |
 | `notebooks/kaggle_train_chi_4-2.ipynb` | Notebook màn ngoài danh sách 4-2 của Chi (chuyển giao từ 1-4 shaping, seed 3) |
-| `docs/chi-tuan-5.md` | Tổng hợp Tuần 5 của Chi: chốt 1-4, kết quả shaping, baseline 4-2 |
+| `docs/chi-tuan-5.md` | Tổng hợp Tuần 5 → Buổi 6 của Chi: chốt 1-4, kết quả shaping, thử 4-2 và bài học reward hacking |
+| `docs/chi-ban-giao-hien-linh.md` | Nội dung Chi gửi Hiền (đoạn báo cáo) và Linh (nội dung slide) |
 | `scripts/chuyen_giao.py` | Tạo checkpoint xuất phát cho học chuyển giao (giữ trọng số, đưa số bước về 0) |
 | `scripts/cham_diem.py` | Chấm checkpoint bằng đúng lệnh Mục 4; `--nop` chép vào `nop-bai/` |
 | `scripts/dong_goi.py` | Kiểm tra và nén `nhom-<số>.zip` |
