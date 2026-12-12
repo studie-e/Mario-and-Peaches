@@ -1,5 +1,7 @@
 # Màn thưởng 1-4: học chuyển giao so với huấn luyện từ đầu (Cúc, 03/12/2026)
 
+> **Đã thay bằng [bao-cao-phan-cuc.md](bao-cao-phan-cuc.md) (07/12/2026).** Bản mới bổ sung cặp cùng ngân sách 2M (chuyển giao 97/100, từ đầu 98/100), kết quả màn thưởng 1-4 và màn ngoài danh sách 2-4. Phần dưới đây giữ lại làm lịch sử.
+
 ## Hai lần chạy được so sánh
 
 Hai lần chạy dùng cùng cấu hình: γ = 0,99, seed 1, 16 môi trường × 256 bước, `total_steps` = 1M, `anneal_lr: true` và các khóa còn lại để mặc định. Chỉ khác nhau ở điểm xuất phát:
