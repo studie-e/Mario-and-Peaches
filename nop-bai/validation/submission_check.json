@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "level": "1-1",
+      "sha256": "090bac5d7b14ebc063f974408d4ee739ab7d65f76be3b9e76813a65385f1e8dd",
+      "episodes": 20,
+      "seed": 2026,
+      "wins": 20,
+      "video_decoded": true
+    },
+    {
+      "level": "1-4",
+      "sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+      "episodes": 20,
+      "seed": 2026,
+      "wins": 20,
+      "video_decoded": true
+    },
+    {
+      "level": "2-4",
+      "sha256": "c9203741edcdea57a68d2d1b07832b8d71ba04e2fe9d49136aa86f775f568dac",
+      "episodes": 20,
+      "seed": 2026,
+      "wins": 20,
+      "video_decoded": true
+    }
+  ],
+  "joined_2_4_rows": 733,
+  "joined_2_4_steps": 3002368
+}

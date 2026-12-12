@@ -1,0 +1,18 @@
+{
+  "segments": [
+    [
+      "runs/2-4/hien-transfer-seed1-1m",
+      1003520
+    ],
+    [
+      "runs/2-4/hien-resume-seed1-3m",
+      1503232
+    ],
+    [
+      "runs/2-4/hien-resume-seed1-3m-part2",
+      3002368
+    ]
+  ],
+  "rule": "Keep first run to 1003520, interrupted run only through saved checkpoint 1503232, then part2 to 3002368; last-write record per step.",
+  "note": "Final config uses a 3M schedule extended from original 1M schedule. Environment and RNG reset at resume. Intermediate checkpoint files were removed at user request."
+}

@@ -8,7 +8,7 @@ Nhóm đã chạy qua 39/39 bài kiểm tra trên mã dùng để so sánh bốn
 |---|---|---:|---|
 | 1-1 | PPO của Cúc | 1 | Chọn checkpoint 3.002.368 bước |
 | 1-4 | Trọng số 1-1, Chi bổ sung phần thưởng khi train | 2 | Chọn checkpoint 3.002.368 bước |
-| 4-2 | Trọng số 1-1 của Cúc, đưa bộ đếm bước về 0 và dùng optimizer mới | 1 | Ngân sách đầu tiên 1 triệu bước |
+| 2-4 | Trọng số 1-4 của Chi, đưa bộ đếm bước về 0 và dùng optimizer mới | 1 | 1M rồi resume lên 3M, khôi phục ở 1.503.232 bước |
 
 Cả ba cấu hình dùng CPU, γ = 0,99, 16 môi trường và 2 luồng Torch. Mỗi lần cập nhật thu 256 bước ở mỗi môi trường, tổng cộng 4.096 mẫu. Một mốc ngân sách có thể nằm giữa hai lần cập nhật. Ví dụ, mốc 3 triệu ứng với checkpoint thực tế ở bước 3.002.368.
 
@@ -25,7 +25,7 @@ Cả ba cấu hình dùng CPU, γ = 0,99, 16 môi trường và 2 luồng Torch.
 | [4-2](../runs/4-2/hien-transfer-seed1-1m/step_001003520_20.json) | 1-1 của Cúc | 0/20 | 1/20 | 2.608,15 |
 | [8-1](../runs/8-1/hien-transfer-seed1-1m/step_001003520_20.json) | 1-4 của Chi | 0/20 | 0/20 | 2.300,90 |
 
-Checkpoint 2-4 đạt ngưỡng kỹ thuật. Việc giảng viên chấp nhận 2-4 cho phần điểm thưởng vẫn là câu hỏi mở trong [kế hoạch nhóm](../ke-hoach-mario-ppo.md).
+Checkpoint 2-4 đạt ngưỡng kỹ thuật và nằm ngoài danh sách bắt buộc theo đề; nhóm chọn màn này cho phần điểm thưởng.
 
 Sau mốc 1M, Hiền huấn luyện tiếp 2-4 lên 3M (dừng ở bước 3.002.368): **20/20** và **98/100**, `mean_x_pos = 2256,65` ở 20 lượt và `2237,74` ở 100 lượt. Checkpoint là `best_models/2-4/checkpoint_3m.pt`, kèm `evaluation_20.json` và `evaluation_100.json`; lịch sử nằm trong `runs/2-4/hien-resume-seed1-3m-part2/`.
 

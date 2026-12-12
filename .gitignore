@@ -4,6 +4,7 @@ __pycache__/
 *.egg-info/
 .venv/
 .pytest_cache/
+tmp/pdfs/
 
 # Video và checkpoint trung gian; mỗi run chỉ đưa checkpoint chốt lên Git
 runs/**/videos/
