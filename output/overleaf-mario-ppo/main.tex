@@ -1,0 +1,39 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16mm,top=19mm,bottom=17mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSans}[Path=fonts/,Extension=.ttf,BoldFont=DejaVuSans-Bold,ItalicFont=DejaVuSans,BoldItalicFont=DejaVuSans-Bold]
+\usepackage{graphicx,booktabs,array,xcolor,titlesec,fancyhdr,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\definecolor{teal}{HTML}{136B7B}
+\titleformat{\section}{\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titlespacing*{\subsection}{0pt}{7pt}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\emergencystretch=3em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize MARIO PPO / BÁO CÁO ĐỒ ÁN}
+\fancyfoot[L]{\footnotesize Linh · Hiền · Cúc · Chi}
+\fancyfoot[R]{\footnotesize\thepage}
+\hypersetup{pdftitle={PPO cho Super Mario Bros},pdfauthor={Linh, Hiền, Cúc, Chi}}
+\begin{document}
+\input{sections/01_hien_cai_dat.tex}
+\clearpage
+\input{sections/02_hien_thiet_lap.tex}
+\clearpage
+\input{sections/03_linh_duong_cong.tex}
+\clearpage
+\input{sections/04_linh_thi_nghiem.tex}
+\clearpage
+\input{sections/05_cuc_chuyen_giao.tex}
+\clearpage
+\input{sections/06_chi_that_bai.tex}
+\clearpage
+\input{sections/07_cuc_ket_qua.tex}
+\clearpage
+\input{sections/08_hien_phan_cong.tex}
+\end{document}

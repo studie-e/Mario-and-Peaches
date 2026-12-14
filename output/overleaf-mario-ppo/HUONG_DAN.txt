@@ -1,0 +1,16 @@
+OVERLEAF
+New Project > Upload Project > chọn ZIP. Mở main.tex.
+Menu/Settings > Compiler > XeLaTeX. Main document: main.tex.
+Font DejaVu và toàn bộ hình đã nằm trong ZIP. Không cần tải checkpoint hay cài Python.
+
+CHIA VIỆC SỬA
+Hiền: sections/01_hien_cai_dat.tex, 02_hien_thiet_lap.tex, 08_hien_phan_cong.tex.
+Linh: sections/03_linh_duong_cong.tex, 04_linh_thi_nghiem.tex.
+Cúc: sections/05_cuc_chuyen_giao.tex, 07_cuc_ket_qua.tex.
+Chi: sections/06_chi_that_bai.tex.
+Mỗi người sửa file của mình; Hiền ghép và kiểm tra toàn bài tối đa 8 trang.
+
+Hiền kiểm tra số nhóm, họ tên, lớp theo yêu cầu giảng viên trước khi nộp.
+Cấu hình font, lề, header nằm trong main.tex. Các trang được ngắt bằng clearpage.
+Sau khi thêm nội dung, kiểm tra lại số trang và phần tràn, không chỉ số trang ban đầu.
+Các đường dẫn nguồn trong báo cáo trỏ tới repo Git, không phải file bắt buộc của Overleaf.

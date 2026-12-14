@@ -1,0 +1,8 @@
+OVERLEAF
+1. New Project > Upload Project > chọn ZIP này.
+2. Main document: main.tex. Compiler: XeLaTeX. Font serif TeX Gyre Termes đã nằm trong fonts/.
+3. Điền thong_tin_nhom.tex: số nhóm, lớp, họ tên đầy đủ. Tên trường lấy theo mẫu trình bày bạn cung cấp, cần xác nhận trước khi nộp.
+4. Mỗi người sửa file phần mình trong sections/. Xem PHAN_CONG_SUA.txt.
+5. Kiểu trình bày dùng article 12pt, font serif, giãn dòng 1,5, lề 2,25 cm, bìa có tóm tắt theo mẫu mới.
+6. Bản này hiện có 9 trang tổng cộng: 1 trang bìa và 8 trang nội dung. Nếu giới hạn 8 trang của đề tính cả bìa, nhóm cần rút bớt nội dung trước khi nộp. Kiểm tra lại số trang sau mỗi lần sửa.
+7. Các đường dẫn nguồn trong nội dung là đường dẫn trong repo Git.

@@ -1,0 +1,12 @@
+% Người phụ trách: Linh
+
+\section*{3. Đường cong học màn 1-1}
+
+\begin{center}\includegraphics[width=\linewidth,height=505pt,keepaspectratio]{figures/so-sanh-gamma-1-1.png}\end{center}
+{\footnotesize \textbf{Hình 1.} Bốn lượt train 3M, γ = 0,9 và 0,99, mỗi γ có seed train 1 và 2. Sáu chỉ số train và đánh giá 5 lượt được vẽ theo số bước. Các mốc bước lặp do resume của Cúc đã được gộp, giữ bản ghi cuối.\par}
+
+Ở đầu quá trình, γ = 0,9 tăng x và tỷ lệ chạm cờ sớm hơn. Đến khoảng 2,5–3M, cả bốn lượt gần trần. Entropy giảm từ khoảng 1,94 xuống 0,62–0,76, thể hiện chính sách dần tập trung hành động. KL và clipfrac giảm gần 0 khi lr anneal gần 0; chúng cần được diễn giải cùng kết quả chấm độc lập.
+
+Trung bình 50 cập nhật cuối, lợi tức của Hiền/Linh/Cúc/Chi lần lượt khoảng 101,68; 101,74; 102,22; 102,15. Các tỷ lệ thắng từ cửa sổ train chỉ hỗ trợ chẩn đoán vì môi trường train còn NOOP và chuẩn hóa reward.
+
+{\scriptsize Nguồn dữ liệu: docs/thi-nghiem-gamma.md; runs/1-1/\{hien,linh,cuc,chi\}/; scripts/ve\_do\_thi.py.\par}
