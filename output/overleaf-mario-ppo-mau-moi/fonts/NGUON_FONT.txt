@@ -1,1 +1,0 @@
-TeX Gyre Termes. Copyright GUST. Source: https://ctan.org/pkg/tex-gyre . License: GUST Font License. Font files are redistributed unchanged.
