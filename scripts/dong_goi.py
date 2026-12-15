@@ -6,10 +6,14 @@
 Mã nguồn lấy từ thư mục gốc repo; runs/, checkpoints/, danh-gia/, bao-cao.pdf, trinh-chieu.* lấy từ nop-bai/.
 """
 import argparse
+import sys
 import zipfile
 from pathlib import Path
 
-MA_NGUON = ["mario_ppo", "tests", "configs", "scripts", "pyproject.toml", "README.md"]
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+MA_NGUON = ["mario_ppo", "tests", "configs", "scripts", "notebooks", "pyproject.toml", "README.md"]
 NOP = Path("nop-bai")
 BO_QUA = {"__pycache__", ".pytest_cache", ".ipynb_checkpoints"}
 

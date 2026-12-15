@@ -1,99 +1,204 @@
-# mario-ppo: kho mã khởi đầu của đồ án
+<div align="center">
 
-Đề bài đầy đủ: `de-bai.md`.
+# PPO CHO SUPER MARIO BROS
 
-## Cài đặt
+Tác tử **Proximal Policy Optimization (PPO)** điều khiển Mario trực tiếp từ chuỗi ảnh, kết hợp huấn luyện song song, học chuyển giao giữa các màn và reward shaping trong môi trường train.
 
-Cần Python 3.10–3.12 và trình biên dịch C++ (để cài `nes-py`).
+![Python](https://img.shields.io/badge/Python-3.10--3.12-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-PPO-EE4C2C?logo=pytorch&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-39%2F39-passing-brightgreen)
+
+</div>
+
+---
+
+## Mục lục
+
+1. [Tóm tắt](#1-tóm-tắt)
+2. [Môi trường và dữ liệu vào](#2-môi-trường-và-dữ-liệu-vào)
+3. [Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống)
+4. [Thuật toán và thí nghiệm](#4-thuật-toán-và-thí-nghiệm)
+5. [Kết quả](#5-kết-quả)
+6. [Đánh giá](#6-đánh-giá)
+7. [Cấu trúc thư mục](#7-cấu-trúc-thư-mục)
+8. [Cài đặt và chạy dự án](#8-cài-đặt-và-chạy-dự-án)
+9. [Giới hạn và thành viên](#9-giới-hạn-và-thành-viên)
+
+---
+
+## 1. Tóm tắt
+
+Dự án được thực hiện cho bài tập lớn cuối kì môn **Học tăng cường và lập kế hoạch**. Nhóm tự cài đặt các khối tiền xử lý ảnh, mạng actor–critic, Generalized Advantage Estimation (GAE) và vòng cập nhật PPO.
+
+Mục tiêu chính gồm:
+
+- huấn luyện tác tử vượt màn nền **1-1** từ điểm ảnh;
+- dùng trọng số đã học để chuyển giao sang màn thưởng **1-4**;
+- kiểm tra khả năng chuyển giao tiếp sang màn ngoài danh sách **2-4**;
+- so sánh hệ số chiết khấu, huấn luyện từ đầu, học chuyển giao và reward shaping.
+
+Ba checkpoint chốt đều dùng 16 môi trường song song và đạt ít nhất 98/100 lượt hoàn thành trong đánh giá bổ sung với seed 2026.
+
+## 2. Môi trường và dữ liệu vào
+
+Tác tử chạy trong `mo-supermario-v0` với tập 7 hành động `SIMPLE_MOVEMENT`.
+
+### Tiền xử lý quan sát
+
+- `FrameSkip`: lặp hành động tối đa 4 khung hình và lấy cực đại hai khung cuối.
+- `GrayResize`: chuyển ảnh RGB `240 × 256 × 3` thành ảnh xám `84 × 84`.
+- `FrameStack`: chồng 4 ảnh liên tiếp thành tensor `(4, 84, 84)`.
+- `ScalarizeReward`: tổng hợp vector reward của môi trường thành một giá trị vô hướng.
+
+Reward shaping chỉ hoạt động khi train. `evaluate.py` luôn dùng môi trường chuẩn, tắt shaping và chuẩn hóa reward.
+
+## 3. Kiến trúc hệ thống
+
+Pipeline huấn luyện gồm năm bước:
+
+1. tạo nhiều môi trường Mario chạy song song;
+2. tiền xử lý và chồng các khung hình;
+3. mạng CNN actor–critic sinh phân phối hành động và giá trị trạng thái;
+4. thu rollout, tính GAE và return;
+5. cập nhật PPO theo minibatch rồi lưu log, checkpoint và video.
+
+Mạng dùng ba lớp convolution, một lớp ẩn 512 nút và hai đầu ra độc lập:
+
+- **actor** sinh logits cho 7 hành động;
+- **critic** ước lượng giá trị trạng thái `V(s)`.
+
+## 4. Thuật toán và thí nghiệm
+
+PPO giới hạn mức thay đổi chính sách bằng clipped surrogate objective. Cấu hình chốt dùng `gamma = 0.99`, `gae_lambda = 0.95`, `clip_coef = 0.2`, 16 môi trường, rollout 256 bước và 4 epoch cập nhật.
+
+Các thí nghiệm chính:
+
+- so sánh `gamma = 0.9` và `gamma = 0.99` trên hai seed ở màn 1-1;
+- so sánh học chuyển giao và huấn luyện từ đầu trên màn 1-4;
+- phân tích vị trí kết thúc thất bại để thiết kế shaping cho 1-4;
+- resume từ checkpoint 1M lên 3M bước ở màn 2-4.
+
+Mỗi rollout chứa `16 × 256 = 4.096` bước, vì vậy ngân sách 3M dừng tại checkpoint đầu tiên vượt ngưỡng: **3.002.368 bước**.
+
+## 5. Kết quả
+
+| Màn | Nguồn checkpoint | Bước train | 20 lượt | 100 lượt |
+|---|---|---:|---:|---:|
+| 1-1 | Cúc, seed 1 | 3.002.368 | **20/20** | **100/100** |
+| 1-4 | Chi, chuyển giao + shaping, seed 2 | 3.002.368 | **20/20** | **100/100** |
+| 2-4 | Hiền, chuyển giao + resume, seed 1 | 3.002.368 | **20/20** | **98/100** |
+
+Nhóm chọn checkpoint 1-4 của Chi vì checkpoint này đồng hạng 100/100 với bản của Linh nhưng dùng ít bước train hơn. Kết quả này phục vụ chọn model nộp và không chứng minh một phương pháp có xác suất thành công cao hơn trên mọi seed.
+
+Báo cáo đầy đủ nằm tại [`report.pdf`](report.pdf). Bản trình chiếu 10 phút nằm tại [`nop-bai/trinh-chieu.pdf`](nop-bai/trinh-chieu.pdf).
+
+## 6. Đánh giá
+
+### Chạy giao thức chấm 20 lượt
 
 ```bash
-python -m venv .venv && source .venv/bin/activate      # hoặc: uv venv && source .venv/bin/activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu   # bỏ --index-url nếu dùng GPU
+python -m mario_ppo.evaluate \
+  --ckpt best_models/1-4/selected-20261204/checkpoint.pt \
+  --level 1-4 \
+  --episodes 20 \
+  --seed 2026 \
+  --out ket-qua-1-4.json \
+  --video 1-4.mp4
+```
+
+Checkpoint được coi là giải được màn khi `flag_rate >= 0.8`, tương đương ít nhất 16/20 lượt chạm cờ.
+
+### Chạy kiểm thử mã nguồn
+
+```bash
+pytest -q
+```
+
+Kho mã hiện vượt qua **39/39** bài kiểm tra cho wrapper, mạng actor–critic, GAE, PPO, pipeline và reward shaping.
+
+## 7. Cấu trúc thư mục
+
+```text
+final/
+├── mario_ppo/              # Mã nguồn môi trường, model, PPO, train và evaluate
+├── tests/                  # 39 bài kiểm tra tự động
+├── configs/                # Cấu hình mặc định và các thí nghiệm
+├── scripts/                # Chấm điểm, vẽ đồ thị, chuyển giao và đóng gói
+├── notebooks/              # Notebook huấn luyện trên Kaggle
+├── runs/                   # Log và checkpoint của các lần train
+├── results/                # JSON so sánh và đánh giá độc lập
+├── best_models/            # Ba checkpoint được chốt cùng config và CSV
+├── figures/                # Biểu đồ dùng trong báo cáo
+├── nop-bai/                # Hiện vật đã chọn để đóng gói nộp
+├── pyproject.toml          # Dependency và cấu hình package
+├── report.pdf              # Báo cáo cuối cùng
+└── README.md
+```
+
+## 8. Cài đặt và chạy dự án
+
+### Yêu cầu hệ thống
+
+- Python 3.10–3.12;
+- trình biên dịch C++ để cài `nes-py`;
+- Linux hoặc Kaggle cho huấn luyện song song nhiều môi trường.
+
+### Cài đặt
+
+```bash
+git clone https://github.com/studie-e/Mario-and-Peaches.git
+cd Mario-and-Peaches
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e .
-pytest -q          # ban đầu hầu hết bài kiểm tra báo lỗi NotImplementedError
 ```
 
-Trên Colab: `!pip install -q -e .` trong thư mục dự án.
-
-## Cấu trúc
-
-| Tệp | Vai trò | Cần viết? |
-|---|---|---|
-| `mario_ppo/wrappers.py` | FrameSkip, GrayResize, ScalarizeReward (+ wrapper riêng của nhóm) | **TODO** |
-| `mario_ppo/model.py` | Mạng actor-critic | **TODO** |
-| `mario_ppo/ppo.py` | GAE, mất mát PPO, vòng cập nhật | **TODO** |
-| `mario_ppo/env.py` | Chuỗi wrapper, chỗ thêm mẹo huấn luyện | có sẵn |
-| `mario_ppo/train.py` | Vòng huấn luyện, nhật ký, checkpoint, video | có sẵn |
-| `mario_ppo/evaluate.py` | Script đánh giá dùng để chấm | có sẵn, không sửa |
-| `configs/default.yaml` | Cấu hình mặc định | sửa tùy ý |
-| `tests/` | Bài kiểm tra công khai | |
-
-Gợi ý thứ tự: `test_wrappers` → `test_model` → `test_gae` → `test_ppo` → `test_pipeline`.
+Để vẽ biểu đồ, cài thêm dependency tùy chọn:
 
 ```bash
-pytest -q tests/test_gae.py          # một nhóm bài kiểm tra
-pytest -q -k frameskip               # theo tên
+pip install -e ".[plot]"
 ```
 
-## Huấn luyện
+### Huấn luyện
 
 ```bash
-python -m mario_ppo.train                                        # 1-1, cấu hình mặc định
-python -m mario_ppo.train level=1-4 algo.total_steps=8000000 seed=2
-python -m mario_ppo.train algo.num_envs=8 run_dir=runs/1-1/<ten>/<run> # máy ít lõi
-python -m mario_ppo.train resume=runs/1-1/<ten>/<run>/checkpoints/step_002000000.pt
+# Train màn 1-1 với cấu hình mặc định
+python -m mario_ppo.train
+
+# Train màn 1-4 với tham số ghi đè
+python -m mario_ppo.train level=1-4 algo.total_steps=3000000 seed=2
+
+# Resume từ checkpoint
+python -m mario_ppo.train resume=runs/1-4/<run>/checkpoints/step_001003520.pt
 ```
 
-Mỗi lần chạy ghi vào `runs/<màn>/<thành viên>/<lần train>/`:
+Trên Windows, đặt `algo.num_envs=1` để thử nhanh. Các lượt train chính chạy trên Linux/Kaggle với 16 môi trường.
 
-| Tệp | Nội dung |
-|---|---|
-| `config.yaml` | cấu hình đã dùng |
-| `progress.csv` | mỗi lần cập nhật: sps, lr, policy_loss, value_loss, entropy, approx_kl, clipfrac, ep_return, x_pos, flag_rate (100 lượt gần nhất) |
-| `evals.csv` | mỗi checkpoint: flag_rate của 5 lượt đánh giá |
-| `checkpoints/step_*.pt` | trọng số, optimizer, số bước, cấu hình |
-| `videos/step_*.mp4` | lượt tốt nhất ở mỗi checkpoint |
-
-## Đánh giá (giống hệt cách chấm)
+### Kiểm tra và đóng gói bài nộp
 
 ```bash
-python -m mario_ppo.evaluate --ckpt runs/1-1/<ten>/<run>/checkpoints/step_003000000.pt --level 1-1 --episodes 20 --seed 2026 --out ket-qua-1-1.json --video 1-1.mp4
+python scripts/dong_goi.py 10 --kiem-tra
+python scripts/dong_goi.py 10
 ```
 
-## Thêm mẹo huấn luyện
+## 9. Giới hạn và thành viên
 
-1. Viết wrapper mới ở cuối `mario_ppo/wrappers.py`.
-2. Bật nó trong khối `if not eval_mode:` của `make_env` (`mario_ppo/env.py`), đọc tham số từ `tricks`.
-3. Thêm khóa tương ứng vào mục `env:` của cấu hình, ví dụ `env.max_no_progress_steps=200`.
+### Giới hạn
 
-Mẹo đặt trong khối này không chạy khi đánh giá, nên không ảnh hưởng đến kết quả chấm.
+- Các so sánh `gamma`, chuyển giao và shaping mới dùng ít seed train.
+- Checkpoint 1-4 của các thành viên khác nhau đồng thời về seed, ngân sách và shaping.
+- Kết quả 20 hoặc 100 lượt trên một seed đánh giá chưa mô tả đầy đủ độ bền của chính sách.
+- Reward theo tọa độ có thể khuyến khích đường đi ngoài ý muốn ở một số màn.
 
-## Phần thêm của nhóm
+### Thành viên
 
-| Tệp | Vai trò |
-|---|---|
-| `ke-hoach-mario-ppo.md` | Kế hoạch, phân công, lịch họp |
-| `notebooks/kaggle_train.ipynb` | Notebook huấn luyện trên Kaggle (phiên CPU, resume qua nhiều phiên 12 giờ) |
-| `notebooks/kaggle_train_chi_1-4.ipynb` | Notebook màn thưởng 1-4 của Chi (chuyển giao + shaping, seed 2) |
-| `notebooks/kaggle_train_chi_4-2.ipynb` | Notebook màn ngoài danh sách 4-2 của Chi (chuyển giao từ 1-4 shaping, seed 3) |
-| `docs/chi-tuan-5.md` | Tổng hợp Tuần 5 → Buổi 6 của Chi: chốt 1-4, kết quả shaping, thử 4-2 và bài học reward hacking |
-| `docs/chi-ban-giao-hien-linh.md` | Nội dung Chi gửi Hiền (đoạn báo cáo) và Linh (nội dung slide) |
-| `scripts/chuyen_giao.py` | Tạo checkpoint xuất phát cho học chuyển giao (giữ trọng số, đưa số bước về 0) |
-| `scripts/cham_diem.py` | Chấm checkpoint bằng đúng lệnh Mục 4; `--nop` chép vào `nop-bai/` |
-| `scripts/dong_goi.py` | Kiểm tra và nén `nhom-<số>.zip` |
-| `scripts/ve_do_thi.py` | Vẽ chồng đường cong học từ nhiều lần chạy (`progress.csv`, `evals.csv`) |
-| `docs/bang-theo-doi.csv` | Tiêu đề cột của bảng theo dõi chung (nhập vào Google Sheet) |
-| `nop-bai/` | Các tệp sẽ nộp ngoài mã nguồn |
+| Thành viên | Mã sinh viên |
+|---|---:|
+| Nguyễn Thị Hiền | 24022321 |
+| Vũ Hoàng Diệu Linh | 24022387 |
+| Nguyễn Thị Thu Cúc | 24022273 |
+| Lê Hồng Phương Chi | 24022270 |
 
-Lưu ý: `train.py` dùng `forkserver`, không có trên Windows. Chạy trên Windows thì đặt `algo.num_envs=1`
-(chỉ để thử), còn huấn luyện thật chạy trên Kaggle (Linux).
-
-Để vẽ đồ thị so sánh, cài thêm `pip install -e ".[plot]"`, rồi chạy ví dụ:
-
-```bash
-python scripts/ve_do_thi.py runs/1-1/hien/gamma09-seed1-3m runs/1-1/linh/gamma09-seed2-3m-16env --label "gamma=.9 seed=1" --label "gamma=.9 seed=2" --output figures/so-sanh.png
-```
-
-Đường `flag_rate` trong `progress.csv` là tỷ lệ của 100 lượt huấn luyện gần nhất;
-đường từ `evals.csv` là 5 lượt mỗi checkpoint. Xem `docs/thi-nghiem-gamma.md`
-để biết thiết kế và cách kết luận thí nghiệm của Linh.
+<div align="center">
+  <p>Trường Đại học Công nghệ – Đại học Quốc gia Hà Nội</p>
+</div>
