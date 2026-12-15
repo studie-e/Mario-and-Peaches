@@ -1,8 +1,10 @@
 # Mario học cách nhảy như thế nào? · PPO từ điểm ảnh · Nhóm 10
 
-12 slide, 10 phút kể cả demo. Dòng in nghiêng là lời dẫn hoặc thao tác khi trình bày. [Báo cáo thực nghiệm](../PPO_cho_Super_Mario_Bros_phan_bien.pdf) · [Barem](../de-bai.md)
+13 slide, 10 phút kể cả demo. Dòng in nghiêng là lời dẫn hoặc thao tác khi trình bày. [Báo cáo thực nghiệm](../PPO_cho_Super_Mario_Bros_phan_bien.pdf) · [Barem](../de-bai.md)
 
-## 1. Một cú nhảy đúng lúc được học từ tín hiệu nào? · Hiền · 0:25
+## Mở đầu
+
+### 1. Một cú nhảy đúng lúc được học từ tín hiệu nào? · Hiền · 0:20
 
 Mario chỉ nhìn thấy những khung hình. Đến khi rơi xuống hố, nút nhảy đáng lẽ phải được bấm từ vài bước trước. Làm sao mô hình biết quyết định nào cần thay đổi?
 
@@ -10,7 +12,20 @@ Mario chỉ nhìn thấy những khung hình. Đến khi rơi xuống hố, nút
 
 *Theo một cú nhảy qua vòng học này, rồi xem điều gì xảy ra khi đem chính sách đã học từ đồng bằng 1-1 sang lâu đài 1-4 và 2-4.*
 
-## 2. Biến ảnh màn hình thành quan sát có chuyển động · Hiền · 0:40
+### 2. Mục lục · Hiền · 0:15
+
+| Phần | Nội dung | Slide |
+|---|---|---|
+| I | Cách Mario học từ điểm ảnh | 3–6 |
+| II | Thí nghiệm về hệ số chiết khấu và chuyển giao | 7–8 |
+| III | Phân tích thất bại và huấn luyện tiếp | 9–11 |
+| IV | Đánh giá, demo và kết luận | 12–13 |
+
+*Nhóm bắt đầu từ cách Mario học một cú nhảy, rồi so sánh hai cách huấn luyện. Các lượt thua giúp giải thích vì sao nhóm sửa phần thưởng và chọn checkpoint đem đi đánh giá.*
+
+## Phần I. Cách Mario học từ điểm ảnh
+
+### 3. Biến ảnh màn hình thành quan sát có chuyển động · Hiền · 0:40
 
 - **Một quyết định kéo dài tối đa 4 khung hình.** Wrapper cộng phần thưởng trong khoảng đó và lấy cực đại từng pixel của hai khung cuối để giảm hiện tượng nhân vật nhấp nháy.
 - **Bốn ảnh xám 84 × 84 xếp theo thời gian.** Cùng một độ cao có thể là lúc Mario bay lên hoặc rơi xuống. Vị trí qua các ảnh giúp phân biệt hai tình huống.
@@ -18,7 +33,7 @@ Mario chỉ nhìn thấy những khung hình. Đến khi rơi xuống hố, nút
 
 *Minh họa bằng bốn khung liên tiếp của một cú nhảy. Mỗi 30 pixel tiến ngang đóng góp khoảng 1 đơn vị thưởng trước khi cộng các thành phần khác. Đây là lý do lợi tức khoảng 101 dù tọa độ cuối khoảng 3.161. Đầu vào khi chọn nút vẫn chỉ là ảnh.* [Mã wrapper](../mario_ppo/wrappers.py)
 
-## 3. Cùng nhìn một mép vực, actor và critic trả lời hai câu khác nhau · Linh · 0:40
+### 4. Cùng nhìn một mép vực, actor và critic trả lời hai câu khác nhau · Linh · 0:40
 
 **4 × 84 × 84 → CNN ba lớp (32, 64, 64 kênh) → 512 đặc trưng chung → hai đầu ra**
 
@@ -29,7 +44,7 @@ Mario chỉ nhìn thấy những khung hình. Đến khi rơi xuống hố, nút
 
 *Đầu actor khởi tạo với gain 0,01 nên xác suất ban đầu gần đều. Với 7 hành động, entropy cực đại là ln(7) ≈ 1,95. Giá trị khoảng 1,94 ở đầu lượt học từ đầu vì thế có ý nghĩa cụ thể.* [Mạng actor–critic](../mario_ppo/model.py)
 
-## 4. GAE gán lợi thế cho cú nhảy trước khi Mario rơi · Cúc · 1:05
+### 5. GAE gán lợi thế cho cú nhảy trước khi Mario rơi · Cúc · 1:05
 
 **Sai số một bước:** δₜ = rₜ + γVₖế − V(sₜ). Nếu kết quả tệ hơn dự báo, δₜ âm. GAE cộng dồn các sai số về những bước trước với trọng số giảm theo γλ.
 
@@ -41,7 +56,7 @@ Mario chỉ nhìn thấy những khung hình. Đến khi rơi xuống hố, nút
 
 *Ví dụ minh họa: cho r = 0, V(s) = 2 và γ = 0,99. Nếu Mario chết, δ = −2. Nếu chỉ bị cắt và ảnh cuối còn giá trị 3, δ = +0,97. Gộp hai loại kết thúc sẽ đổi cả dấu tín hiệu học. Ở biên 256 bước, nếu game còn tiếp thì nhóm cũng dùng critic để ước lượng phần tương lai.* [Hàm compute_gae](../mario_ppo/ppo.py)
 
-## 5. PPO tăng xác suất nhảy đến mức nào? · Chi · 1:00
+### 6. PPO tăng xác suất nhảy đến mức nào? · Chi · 1:00
 
 **ρ = xác suất hành động theo chính sách mới / xác suất đã ghi khi chơi.** Actor tối đa hóa giá trị nhỏ hơn giữa **ρA** và **clip(ρ, 0,8, 1,2) × A**, với A là lợi thế.
 
@@ -51,7 +66,9 @@ Mario chỉ nhìn thấy những khung hình. Đến khi rơi xuống hố, nút
 
 *Clip tác động lên mục tiêu tối ưu. Tỉ số thực vẫn có thể vượt 1,2, vì vậy nhóm theo dõi clipfrac (tỉ lệ mẫu ngoài dải) và approx KL (mức thay đổi của phân phối hành động).* [Mã cập nhật PPO](../mario_ppo/ppo.py)
 
-## 6. Thay γ làm tín hiệu từ tương lai mạnh lên bao nhiêu? · Linh · 0:45
+## Phần II. Thí nghiệm về hệ số chiết khấu và chuyển giao
+
+### 7. Thay γ làm tín hiệu từ tương lai mạnh lên bao nhiêu? · Linh · 0:45
 
 Một đơn vị thưởng sau 20 bước đóng góp **0,9²⁰ ≈ 0,12** hoặc **0,99²⁰ ≈ 0,82** vào lợi tức hiện tại. Nhóm kiểm tra giả thuyết γ cao giúp học các quyết định có kết quả đến muộn.
 
@@ -60,7 +77,7 @@ Một đơn vị thưởng sau 20 bước đóng góp **0,9²⁰ ≈ 0,12** ho�
 
 *Chỉ vào hai vùng trên [đường học 1-1](../figures/bao-cao/gamma-rut-gon.png). Điểm cuối giúp chọn bản γ = 0,99 của Cúc làm nguồn. Chênh một lượt trên mỗi seed còn nhỏ.*
 
-## 7. Chuyển giao sang lâu đài mang theo cả thói quen cũ · Cúc · 0:55
+### 8. Chuyển giao sang lâu đài mang theo cả thói quen cũ · Cúc · 0:55
 
 Nhóm chọn 1-4 vì đã có nhiều mức ngân sách và một cặp đối chứng ở mỗi mức 1M, 2M. Sang màn mới, nhóm sao chép trọng số 1-1, tạo optimizer mới và đưa bước về 0. Đối chứng khởi tạo ngẫu nhiên dùng cùng seed, phần thưởng và lịch train trong từng cặp.
 
@@ -72,7 +89,9 @@ Nhóm chọn 1-4 vì đã có nhiều mức ngân sách và một cặp đối c
 
 *Bản chuyển giao đã tập trung vào một số hành động. KL ban đầu cao và entropy sau đó tăng đến khoảng 0,9 cho thấy nó đang điều chỉnh cách chơi. Lợi thế đo được là đi sâu sớm hơn: 49.000 bước ở cặp 2 triệu và 95.000 ở cặp 1 triệu. Kết quả thắng cuối hai cặp đổi thứ tự.* [Đường học chuyển giao](../figures/bao-cao/chuyen-giao-2m.png)
 
-## 8. Từ cụm chết sát rìu đến cách sửa phần thưởng · Chi · 0:55
+## Phần III. Phân tích thất bại và huấn luyện tiếp
+
+### 9. Từ cụm chết sát rìu đến cách sửa phần thưởng · Chi · 0:55
 
 **Chẩn đoán 1-4:** 5 trong 6 lượt thua của bản cơ sở dừng tại x = 2.231–2.233, ngay trước rìu. Một số lượt ở checkpoint sớm kéo dài hơn 1.450 bước.
 
@@ -80,11 +99,11 @@ Nhóm chọn 1-4 vì đã có nhiều mức ngân sách và một cặp đối c
 |---|---|
 | Tiến qua chướng ngại | +0,01/pixel vượt kỷ lục x của chính lượt đó. Đi lùi rồi quay lại cùng vị trí chỉ nhận thưởng lần đầu. |
 | Kết thúc màn | +10 khi game báo lấy cờ/rìu. |
-| Thoát trạng thái kẹt | Phạt 0,05/bước sau 30 bước không tiến. Cắt lượt sau 150 bước, dùng quy tắc GAE ở slide 4. |
+| Thoát trạng thái kẹt | Phạt 0,05/bước sau 30 bước không tiến. Cắt lượt sau 150 bước, dùng quy tắc GAE ở slide 5. |
 
 *Chiếu ba khung hình lượt 18. Ở bước 184 Mario đang trên không, đến bước 192 Mario và Bowser chồng hình ngay trước rìu. Lượt chơi kết thúc ở bước 193. Khi tắt shaping để chấm, bản Chi hoàn thành cả 100 lượt trong 189–190 bước/lượt. Nhóm chọn bản 3 triệu bước vì hòa bản Linh 9,5 triệu bước. So với baseline, cả seed và ngân sách đều thay đổi nên chưa tách được hiệu ứng riêng của shaping.* [Ba khung hình lượt thua 1-4](../figures/bao-cao/that-bai-1-4.png)
 
-## 9. Ở 4-2, đi xa hơn có thể đưa Mario ra khỏi đường về đích · Chi · 0:55
+### 10. Ở 4-2, đi xa hơn có thể đưa Mario ra khỏi đường về đích · Chi · 0:55
 
 **Cờ ở x = 3.161. Warp zone ở x = 3.518–3.569.** Với thưởng theo kỷ lục x, rẽ nhánh phụ vẫn có thể tiếp tục sinh thưởng.
 
@@ -94,7 +113,7 @@ Nhóm chọn 1-4 vì đã có nhiều mức ngân sách và một cặp đối c
 
 *Chiếu [phân bố vị trí kết thúc](../figures/bao-cao/vi-tri-ket-thuc-phan-bien.png). Cụm xa nhất bên phải là các lượt hết giờ. Đây là bằng chứng về sự lệch mục tiêu và là lý do để kiểm tra giả thuyết về shaping.*
 
-## 10. Màn 2-4 đã vượt ngưỡng ở 1M. Vì sao train tiếp? · Hiền · 0:50
+### 11. Màn 2-4 đã vượt ngưỡng ở 1M. Vì sao train tiếp? · Hiền · 0:50
 
 1. **Bản 1M đã đạt 18/20.** Khi kiểm tra 100 lượt, còn 12 lượt thua. Trong phân bố x, 3 lượt dừng trước x = 800 và 3 lượt tới x = 2.147–2.237. Nhóm train tiếp để tăng độ ổn định. [Phân bố đủ 100 lượt](../figures/bao-cao/phan-bo-2-4.png)
 2. **Tiếp tục cùng màn:** giữ trạng thái optimizer, đổi tổng ngân sách thành 3 triệu. Với lịch tuyến tính, tốc độ học bật từ khoảng **1,4 × 10⁻⁷ lên 1,66 × 10⁻⁴**. KL và clipfrac cùng tăng ngay ở điểm nối.
@@ -102,7 +121,9 @@ Nhóm chọn 1-4 vì đã có nhiều mức ngân sách và một cặp đối c
 
 *Chỉ vào vạch 1 triệu trên [đường học 2-4](../figures/bao-cao/2-4-duong-cong.png). Kết quả tăng từ 88 lên 98 lần thắng trên 100 lượt. Thí nghiệm này thay cả số bước lẫn lịch tốc độ học, nên muốn tách hai tác động phải chạy thêm đối chứng.*
 
-## 11. Khi tắt các mẹo huấn luyện, kỹ năng còn giữ được không? · Hiền · 1:05
+## Phần IV. Đánh giá, demo và kết luận
+
+### 12. Khi tắt các mẹo huấn luyện, kỹ năng còn giữ được không? · Hiền · 1:05
 
 | Chuỗi trọng số đã chọn | Seed 2026 · chính thức | Seed 2026 · bổ sung | Seed 7 · mới |
 |---|---:|---:|---:|
@@ -114,7 +135,7 @@ Sau khi chốt checkpoint, chỉ đổi seed đánh giá sang 7. Cả ba vẫn v
 
 *Chiếu 20–25 giây cuối [video 2-4](../nop-bai/danh-gia/2-4.mp4). Dừng ở khung Mario chạm rìu: đây là sự kiện game dùng để chấm. Mỗi checkpoint ở bước 3.002.368, thời gian ước tính khoảng 6 giờ/màn với cấu hình 16 môi trường và 2 luồng Torch.* [Kết quả từng lượt](../nop-bai/danh-gia/)
 
-## 12. Ba quyết định kỹ thuật nhóm có thể bảo vệ · Cúc · 0:45
+### 13. Ba quyết định kỹ thuật nhóm có thể bảo vệ · Cúc · 0:35
 
 - **Cài đặt:** dùng ảnh cuối khi bootstrap lượt bị cắt, giữ mục tiêu critic theo lợi thế thô và chặn lan truyền GAE qua lần reset. Bộ kiểm tra toàn dự án đạt 39/39.
 - **Thực nghiệm:** đo cả tốc độ đạt mốc và tỉ lệ thắng cuối. Trên 1-4, chính sách chuyển giao đi sâu sớm hơn trong cả hai cặp ngân sách.
