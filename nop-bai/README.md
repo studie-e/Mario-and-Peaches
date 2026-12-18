@@ -90,7 +90,7 @@ Mỗi rollout chứa `16 × 256 = 4.096` bước, vì vậy ngân sách 3M dừn
 
 Nhóm chọn checkpoint 1-4 của Chi vì checkpoint này đồng hạng 100/100 với bản của Linh nhưng dùng ít bước train hơn. Kết quả này phục vụ chọn model nộp và không chứng minh một phương pháp có xác suất thành công cao hơn trên mọi seed.
 
-Báo cáo đầy đủ nằm tại [`bao-cao.pdf`](bao-cao.pdf). Bản trình chiếu của nhóm nằm tại [`slide.pdf`](slide.pdf).
+Báo cáo đầy đủ nằm tại [`bao-cao.pdf`](bao-cao.pdf). Bản trình chiếu của nhóm nằm tại [`trinh-chieu.pdf`](trinh-chieu.pdf).
 
 ## 6. Đánh giá
 
@@ -129,7 +129,7 @@ final/
 ├── runs/                   # Config và CSV của ba lần train chốt
 ├── danh-gia/               # JSON và video đánh giá
 ├── bao-cao.pdf             # Báo cáo cuối cùng
-├── slide.pdf               # Slide thuyết trình
+├── trinh-chieu.pdf               # Slide thuyết trình
 ├── pyproject.toml          # Dependency và cấu hình package
 └── README.md
 ```

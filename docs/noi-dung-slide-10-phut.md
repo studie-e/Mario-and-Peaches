@@ -1,6 +1,6 @@
 # Mario học cách nhảy như thế nào? · PPO từ điểm ảnh · Nhóm 10
 
-13 slide, 10 phút kể cả demo. Dòng in nghiêng là lời dẫn hoặc thao tác khi trình bày. [Báo cáo thực nghiệm](../PPO_cho_Super_Mario_Bros_phan_bien.pdf) · [Barem](../de-bai.md)
+13 slide, 10 phút kể cả demo. Dòng in nghiêng là lời dẫn hoặc thao tác khi trình bày. [Báo cáo thực nghiệm](../nop-bai/bao-cao.pdf) · [Barem](https://github.com/studie-e/Mario-and-Peaches/blob/a7658b582e84054d4bb3e871fcb6df9e7892970c/de-bai.md)
 
 ## Mở đầu
 
