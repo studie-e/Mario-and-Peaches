@@ -6,7 +6,7 @@ Tác tử **Proximal Policy Optimization (PPO)** điều khiển Mario trực ti
 
 ![Python](https://img.shields.io/badge/Python-3.10--3.12-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-PPO-EE4C2C?logo=pytorch&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-39%2F39-passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-40%2F40-passing-brightgreen)
 
 </div>
 
@@ -90,7 +90,9 @@ Mỗi rollout chứa `16 × 256 = 4.096` bước, vì vậy ngân sách 3M dừn
 
 Nhóm chọn checkpoint 1-4 của Chi vì checkpoint này đồng hạng 100/100 với bản của Linh nhưng dùng ít bước train hơn. Kết quả này phục vụ chọn model nộp và không chứng minh một phương pháp có xác suất thành công cao hơn trên mọi seed.
 
-Báo cáo đầy đủ nằm tại [`report.pdf`](report.pdf). Bản trình chiếu 10 phút nằm tại [`nop-bai/trinh-chieu.pdf`](nop-bai/trinh-chieu.pdf).
+Báo cáo đầy đủ nằm tại [`nop-bai/bao-cao.pdf`](nop-bai/bao-cao.pdf). Bản trình chiếu 10 phút nằm tại [`nop-bai/trinh-chieu.pdf`](nop-bai/trinh-chieu.pdf).
+
+[Kế hoạch thực nghiệm mới về PPO, seed và phần thưởng trên 4-2](ke-hoach-thuc-nghiem-ppo.md)
 
 ## 6. Đánh giá
 
@@ -114,7 +116,7 @@ Checkpoint được coi là giải được màn khi `flag_rate >= 0.8`, tương
 pytest -q
 ```
 
-Kho mã hiện vượt qua **39/39** bài kiểm tra cho wrapper, mạng actor–critic, GAE, PPO, pipeline và reward shaping.
+Kho mã hiện vượt qua **40/40** bài kiểm tra cho wrapper, mạng actor–critic, GAE, PPO, pipeline và reward shaping.
 
 ## 7. Cấu trúc thư mục
 
@@ -131,7 +133,6 @@ final/
 ├── figures/                # Biểu đồ dùng trong báo cáo
 ├── nop-bai/                # Hiện vật đã chọn để đóng gói nộp
 ├── pyproject.toml          # Dependency và cấu hình package
-├── report.pdf              # Báo cáo cuối cùng
 └── README.md
 ```
 
