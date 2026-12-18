@@ -60,6 +60,25 @@ def test_train_smoke_writes_progress_and_checkpoints(tmp_path):
     assert ck["global_step"] >= 64
 
 
+def test_checkpoint_eval_preserves_training_rng(tmp_path):
+    from mario_ppo.train import train
+
+    cfg = _tiny_cfg(tmp_path)
+    cfg.device = "cpu"
+    cfg.torch_threads = 1
+    cfg.seed = 11
+    states = []
+    for episodes in (0, 1):
+        cfg.eval_episodes = episodes
+        cfg.run_dir = str(tmp_path / f"eval-{episodes}")
+        run = train(cfg)
+        checkpoint = run / "checkpoints" / "step_000000064.pt"
+        states.append(torch.load(checkpoint, map_location="cpu", weights_only=False)["model"])
+
+    # Ở bước 32, checkpoint được lưu trước eval. Bước 64 mới phản ánh tác động của eval.
+    torch.testing.assert_close(states[0], states[1], rtol=0, atol=0)
+
+
 def test_evaluate_checkpoint_reports_flag_rate(tmp_path):
     from mario_ppo.evaluate import evaluate_checkpoint
     from mario_ppo.train import train

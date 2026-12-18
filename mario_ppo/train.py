@@ -74,7 +74,9 @@ def train(cfg):
     (run / "videos").mkdir(parents=True, exist_ok=True)
     OmegaConf.save(cfg, run / "config.yaml", resolve=True)
     cfg_dict = OmegaConf.to_container(cfg, resolve=True)
-    env_cfg = dict(cfg_dict["env"], gamma=a.gamma)
+    # Cho phép cố định gamma của NormalizeReward khi khảo sát gamma của GAE.
+    env_cfg = dict(cfg_dict["env"])
+    env_cfg.setdefault("gamma", a.gamma)
 
     if cfg.torch_threads:
         torch.set_num_threads(cfg.torch_threads)
@@ -109,10 +111,12 @@ def train(cfg):
         torch.save({"model": model.state_dict(), "optimizer": opt.state_dict(),
                     "global_step": global_step, "config": cfg_dict}, path)
         if cfg.eval_episodes:
-            res = run_episodes(model, cfg.level, cfg_dict["env"], episodes=cfg.eval_episodes,
-                               seed=cfg.seed * 1000 + global_step // cfg.checkpoint_every,
-                               max_steps=cfg.eval_max_steps,
-                               video=(run / "videos" / f"{tag}.mp4") if cfg.video else None)
+            # run_episodes đặt lại seed Torch. Khôi phục RNG cho rollout và minibatch tiếp theo.
+            with torch.random.fork_rng():
+                res = run_episodes(model, cfg.level, cfg_dict["env"], episodes=cfg.eval_episodes,
+                                   seed=cfg.seed * 1000 + global_step // cfg.checkpoint_every,
+                                   max_steps=cfg.eval_max_steps,
+                                   video=(run / "videos" / f"{tag}.mp4") if cfg.video else None)
             evals.write({"global_step": global_step, "flag_rate": res["flag_rate"],
                          "x_pos": " ".join(map(str, res["x_pos"]))})
             print(f"[eval] step {global_step}: flag_rate {res['flag_rate']:.2f} x_pos {res['x_pos']}", flush=True)
