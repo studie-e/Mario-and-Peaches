@@ -1,0 +1,22 @@
+{
+  "segments": [
+    {
+      "part": 1,
+      "config": "source_segments/part1_config.yaml",
+      "end_step": 1003520
+    },
+    {
+      "part": 2,
+      "config": "source_segments/part2_config.yaml",
+      "checkpoint_used_by_next_part": 1503232
+    },
+    {
+      "part": 3,
+      "config": "source_segments/part3_config.yaml",
+      "end_step": 3002368
+    }
+  ],
+  "merge_rule": "Keep part 1 through step 1003520, part 2 through checkpoint 1503232, then part 3 through step 3002368; for duplicate steps keep the later segment.",
+  "paths": "Canonical configs use package-relative paths. Files ending in .original.yaml preserve the paths recorded during the original runs.",
+  "code_commit": "c35ad812b40cb036e0148bbed2b9e727301583dd"
+}

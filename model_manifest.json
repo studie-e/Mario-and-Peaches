@@ -1,0 +1,51 @@
+﻿{
+    "code_commit":  "c35ad812b40cb036e0148bbed2b9e727301583dd",
+    "generated_at":  "2026-12-16",
+    "checkpoints":  {
+                        "1-1":  {
+                                    "path":  "checkpoints/1-1.pt",
+                                    "source_at_commit":  "best_models/1-1/checkpoint_3m.pt",
+                                    "sha256":  "090bac5d7b14ebc063f974408d4ee739ab7d65f76be3b9e76813a65385f1e8dd",
+                                    "global_step":  3002368,
+                                    "run":  "runs/1-1/gamma099-seed1-3m"
+                                },
+                        "1-4":  {
+                                    "path":  "checkpoints/1-4.pt",
+                                    "source_at_commit":  "best_models/1-4/selected-20261204/checkpoint.pt",
+                                    "sha256":  "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+                                    "global_step":  3002368,
+                                    "run":  "runs/1-4/chi"
+                                },
+                        "2-4":  {
+                                    "path":  "checkpoints/2-4.pt",
+                                    "source_at_commit":  "best_models/2-4/checkpoint_3m.pt",
+                                    "sha256":  "c9203741edcdea57a68d2d1b07832b8d71ba04e2fe9d49136aa86f775f568dac",
+                                    "global_step":  3002368,
+                                    "run":  "runs/2-4/hien-transfer-resume-3m"
+                                }
+                    },
+    "transfer_sources":  {
+                             "1-1":  {
+                                         "path":  "checkpoints/sources/1-1-transfer-source.pt",
+                                         "source_at_commit":  "best_models/1-1/xuat-phat-1-1.pt",
+                                         "sha256":  "4d6a49f3945cce29745dca7073c2ca9819a01dbbbd4fdd2903f9d23d24601069",
+                                         "global_step":  0
+                                     },
+                             "1-4":  {
+                                         "path":  "checkpoints/sources/1-4-transfer-source.pt",
+                                         "source_at_commit":  "runs/2-4/hien-transfer-seed1-1m/xuat-phat-1-4.pt",
+                                         "sha256":  "55aa1670f55d0145ee28c779f8b450e8b0b4ce62701867800517dc3f71c98fce",
+                                         "global_step":  0
+                                     }
+                         },
+    "local_documents":  {
+                            "report":  {
+                                           "path":  "bao-cao.pdf",
+                                           "sha256":  "23bd1ffda4592b354da7beaf709dc7c404f68d091744a3970b53b1656cecc91a"
+                                       },
+                            "slides":  {
+                                           "path":  "trinh-chieu.pdf",
+                                           "sha256":  "5a74ca9350d0f73d292bb7a69287f9f450f4b4578839e231cbd0d6fae2cb6b38"
+                                       }
+                        }
+}

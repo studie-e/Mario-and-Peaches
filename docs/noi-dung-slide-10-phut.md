@@ -56,26 +56,32 @@ Mario chỉ nhìn thấy những khung hình. Đến khi rơi xuống hố, nút
 
 *Ví dụ minh họa: cho r = 0, V(s) = 2 và γ = 0,99. Nếu Mario chết, δ = −2. Nếu chỉ bị cắt và ảnh cuối còn giá trị 3, δ = +0,97. Gộp hai loại kết thúc sẽ đổi cả dấu tín hiệu học. Ở biên 256 bước, nếu game còn tiếp thì nhóm cũng dùng critic để ước lượng phần tương lai.* [Hàm compute_gae](../mario_ppo/ppo.py)
 
-### 6. PPO tăng xác suất nhảy đến mức nào? · Chi · 1:00
+### 6. Một vòng cập nhật PPO của nhóm · Chi · 1:00
 
-**ρ = xác suất hành động theo chính sách mới / xác suất đã ghi khi chơi.** Actor tối đa hóa giá trị nhỏ hơn giữa **ρA** và **clip(ρ, 0,8, 1,2) × A**, với A là lợi thế.
+**16 môi trường × 256 bước → 4.096 mẫu → 8 minibatch × 4 epoch → chính sách mới**
 
-- Ví dụ A = +1. Xác suất nhảy tăng từ 0,20 lên 0,30 thì ρ = 1,5. Phần mục tiêu của mẫu này dừng ở **1,2**. Tăng xác suất tiếp không đem thêm lợi ích từ mẫu đó.
-- Một đợt thu trên CPU gồm 16 môi trường × 256 bước = 4.096 mẫu. PPO xáo lại dữ liệu, chia 8 minibatch, duyệt tối đa 4 epoch. Xác suất cũ giữ cố định suốt các lượt cập nhật.
-- Critic học mục tiêu **V cũ + A thô**. Actor dùng A chuẩn hóa theo minibatch. Thành phần entropy khuyến khích duy trì nhiều lựa chọn.
+| Giai đoạn | Nhóm thực hiện |
+|---|---|
+| Thu dữ liệu | Lưu hành động đã chọn, log xác suất theo chính sách cũ và giá trị critic dự báo. |
+| Cập nhật actor | Dùng lợi thế từ GAE ở slide 5. Tỉ số xác suất mới/cũ cho biết chính sách đã thay đổi bao nhiêu đối với hành động đã chọn. PPO dùng ngưỡng clip 0,2 trong hàm mục tiêu. |
+| Cập nhật critic | Học dự báo mục tiêu **giá trị cũ + lợi thế GAE chưa chuẩn hóa**. Actor dùng lợi thế đã chuẩn hóa theo minibatch. |
 
-*Clip tác động lên mục tiêu tối ưu. Tỉ số thực vẫn có thể vượt 1,2, vì vậy nhóm theo dõi clipfrac (tỉ lệ mẫu ngoài dải) và approx KL (mức thay đổi của phân phối hành động).* [Mã cập nhật PPO](../mario_ppo/ppo.py)
+*Lời nói: “Nhóm dùng lại cùng 4.096 mẫu qua bốn epoch. Trong lúc mạng thay đổi, xác suất ghi khi thu dữ liệu vẫn cố định để làm mốc so sánh. Nhóm theo dõi hai chỉ số: clipfrac cho biết bao nhiêu phần trăm mẫu có tỉ số ra ngoài dải 0,8–1,2; approx KL cho biết mức dịch chuyển trung bình của chính sách. Ở màn 2-4, cả hai cùng tăng khi lịch tốc độ học đổi sau resume. Nhóm sẽ quay lại điểm này ở slide 11.”* [Mã cập nhật PPO](../mario_ppo/ppo.py)
 
 ## Phần II. Thí nghiệm về hệ số chiết khấu và chuyển giao
 
-### 7. Thay γ làm tín hiệu từ tương lai mạnh lên bao nhiêu? · Linh · 0:45
+### 7. Màn 1-1: γ ảnh hưởng thế nào đến việc học? · Linh · 0:45
 
-Một đơn vị thưởng sau 20 bước đóng góp **0,9²⁰ ≈ 0,12** hoặc **0,99²⁰ ≈ 0,82** vào lợi tức hiện tại. Nhóm kiểm tra giả thuyết γ cao giúp học các quyết định có kết quả đến muộn.
+**γ cho biết Mario coi trọng phần thưởng tương lai đến đâu.** Với γ = 0,99, phần thưởng nhận muộn có trọng lượng lớn hơn so với γ = 0,90.
 
-- Giữ cấu hình và ngân sách 3 triệu bước trên 1-1. Với cả hai seed train, γ = 0,90 thắng 19/20, γ = 0,99 thắng 20/20.
-- Ở ngưỡng 80% thắng trong cửa sổ train, γ = 0,90 cần 0,75–0,96 triệu bước, còn γ = 0,99 cần 1,41–2,07 triệu bước. Về cuối, cả bốn lượt gần trần, entropy giảm còn 0,62–0,76. KL và clipfrac cũng giảm khi tốc độ học giảm về 0.
+| Sau khi đổi γ | γ = 0,90 | γ = 0,99 |
+|---|---:|---:|
+| Số bước để lần đầu đạt 80% thắng khi train | 0,75–0,96 triệu | 1,41–2,07 triệu |
+| Số lượt thắng khi chấm ở mốc 3 triệu bước | 19/20 | 20/20 |
 
-*Chỉ vào hai vùng trên [đường học 1-1](../figures/bao-cao/gamma-rut-gon.png). Điểm cuối giúp chọn bản γ = 0,99 của Cúc làm nguồn. Chênh một lượt trên mỗi seed còn nhỏ.*
+**γ = 0,90 đạt mốc 80% sớm hơn ở cả hai seed train. Khi chấm cuối, γ = 0,99 thắng thêm một lượt trên mỗi seed.**
+
+*Lời nói: “Nhóm giữ cùng ngân sách 3 triệu bước và chạy mỗi cấu hình với hai seed. Đọc hàng đầu từ trái sang phải: cả hai bản 0,90 đều vượt mốc 80% trước một triệu bước. Hàng dưới là bài chấm riêng ở cuối quá trình với seed 2026. Kết quả giúp nhóm chọn bản 0,99 của Cúc làm nguồn chuyển giao, nhưng chênh một lượt thắng còn nhỏ.”* [Đường học 1-1](../figures/bao-cao/gamma-rut-gon.png)
 
 ### 8. Chuyển giao sang lâu đài mang theo cả thói quen cũ · Cúc · 0:55
 

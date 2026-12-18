@@ -1,0 +1,36 @@
+{
+  "status": "ready",
+  "code_commit": "c35ad812b40cb036e0148bbed2b9e727301583dd",
+  "code_matches_commit": {
+    "mario_ppo": true,
+    "tests": true,
+    "scripts": true,
+    "notebooks": true,
+    "pyproject.toml": true
+  },
+  "core_tests": {
+    "command": "pytest -q tests/test_model.py tests/test_gae.py tests/test_ppo.py",
+    "passed": 23,
+    "failed": 0
+  },
+  "checkpoints": {
+    "1-1": {"loadable": true, "level": "1-1", "global_step": 3002368},
+    "1-4": {"loadable": true, "level": "1-4", "global_step": 3002368},
+    "2-4": {"loadable": true, "level": "2-4", "global_step": 3002368}
+  },
+  "evaluation": {
+    "episodes_per_level": 20,
+    "seed": 2026,
+    "flag_rate": {"1-1": 1.0, "1-4": 1.0, "2-4": 1.0},
+    "videos_valid_h264": true
+  },
+  "documents": {
+    "report_pages": 7,
+    "slide_pages": 15
+  },
+  "logs": {
+    "1-1_last_step": 3002368,
+    "1-4_last_step": 3002368,
+    "2-4_last_step": 3002368
+  }
+}

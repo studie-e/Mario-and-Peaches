@@ -1,6 +1,6 @@
 {
  "level": "2-4",
- "checkpoint": "nop-bai/checkpoints/2-4.pt",
+ "checkpoint": "best_models/2-4/checkpoint_3m.pt",
  "global_step": 3002368,
  "seed": 2026,
  "episodes": 20,
