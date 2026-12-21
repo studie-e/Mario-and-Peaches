@@ -1,0 +1,9 @@
+{
+  "mode": "demo",
+  "states": 3,
+  "branches": 105,
+  "target": 105,
+  "complete_sets": 15,
+  "wall_this_run": 792.14,
+  "env_steps": 123741
+}

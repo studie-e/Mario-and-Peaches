@@ -1,0 +1,2 @@
+global_step,steps,raw_std,normalized_std,raw_sum,progress_bonus,flag_bonus,stall_penalty,withheld_bonus
+504064,128,0.20043866129484286,0.4126035273075104,49.59667055308819,11.529999999999985,0.0,0.0,0.0

@@ -1,0 +1,2 @@
+global_step,sps,lr,policy_loss,value_loss,entropy,approx_kl,clipfrac,minibatch_updates,episodes,ep_return,ep_length,x_pos,flag_rate
+504320,12.4,1e-05,-0.00048,4.07009,0.75457,1e-05,0.0,4.0,0,nan,nan,nan,nan

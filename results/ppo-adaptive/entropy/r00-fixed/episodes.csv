@@ -1,0 +1,2 @@
+level,seed,start_step,env_id,episode,global_step,length,raw_return,x_pos,flag_get,noops,terminated,truncated,reason,warp_steps,max_x,base_return,progress_bonus,flag_bonus,stall_penalty,withheld_bonus
+4-2,713,503808,0,1,503897,89,37.87333658337593,954,0,15,1,0,terminal_no_flag,0,954,28.73333658337593,9.139999999999999,0.0,0.0,0.0

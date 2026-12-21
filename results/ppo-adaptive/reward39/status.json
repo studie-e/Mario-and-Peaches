@@ -1,0 +1,9 @@
+{
+  "stage": "paused_local",
+  "local_last_logged_step": 28672,
+  "remote_kernel": "https://www.kaggle.com/code/hiennguyen396/ppo-team10-reward39-20261222",
+  "remote_version": 1,
+  "remote_start_step": 0,
+  "tag": "B",
+  "stop": 40
+}

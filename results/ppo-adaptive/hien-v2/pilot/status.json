@@ -1,0 +1,9 @@
+{
+  "mode": "pilot",
+  "states": 24,
+  "branches": 336,
+  "target": 840,
+  "complete_sets": 48,
+  "wall_this_run": 1873.65,
+  "env_steps": 361037
+}
