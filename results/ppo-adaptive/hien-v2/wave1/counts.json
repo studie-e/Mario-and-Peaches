@@ -1,0 +1,26 @@
+{
+  "train": {
+    "episodes": 60,
+    "marks": 120,
+    "reached": 116,
+    "branches": 4060,
+    "kept": 116,
+    "kept_episodes": 59
+  },
+  "validation": {
+    "episodes": 12,
+    "marks": 24,
+    "reached": 22,
+    "branches": 1540,
+    "kept": 22,
+    "kept_episodes": 11
+  },
+  "test": {
+    "episodes": 28,
+    "marks": 56,
+    "reached": 55,
+    "branches": 3850,
+    "kept": 55,
+    "kept_episodes": 28
+  }
+}

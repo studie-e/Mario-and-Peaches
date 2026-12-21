@@ -36,8 +36,47 @@ def render(root):
     lines = ["# Hiền · Đối chứng 4-2", "", "Cập nhật theo dữ liệu đã ghi lúc "+datetime.now().astimezone().isoformat(timespec="seconds"),
              "", "Từng ô hành động ghi số lượt lấy cờ khi ép nút đúng một quyết định rồi trả quyền cho mạng. "
              "Các cột trong một hàng dùng cùng bộ seed tiếp diễn. Chỉ tính bộ đủ bảy hành động. "
-             "Mỗi trạng thái chỉ có tối đa năm lần thử mỗi nút. Số 0 chưa loại trừ khả năng thắng.", ""]
+             "Ở demo và pilot, mỗi trạng thái có tối đa năm lần thử mỗi nút. Số 0 chưa loại trừ khả năng thắng.", ""]
     files = []
+    wave = root/"hien-v2"/"wave1"
+    if (wave/"split_summary.csv").exists():
+        info = json.loads((wave/"counts.json").read_text())
+        stats = {s["split"]: s for s in table(wave/"split_summary.csv")}
+        lines += ["## Dữ liệu giao Linh và Cúc", "",
+                  "Đã thu 100 lượt gốc theo [giao thức V2](../ppo-validation/PROTOCOL_SUPPLEMENT.md). "
+                  "Nhãn chính là D ≥ 0,5. Pilot và các bản Kaggle chạy lặp test được giữ riêng.", "",
+                  "| Tập | Lượt có dữ liệu / đã chạy | Trạng thái | Nhánh đã ghi | Quan trọng | Còn lại |",
+                  "|---|---:|---:|---:|---:|---:|"]
+        for split, row in info.items():
+            s = stats.get(split, {})
+            lines.append(f"| {split} | {row['kept_episodes']}/{row['episodes']} | {row['kept']} | "
+                         f"{row['branches']} | {s.get('important','giữ kín')} | {s.get('other','giữ kín')} |")
+        lines += ["", "Xem [dữ liệu và hướng dẫn bàn giao](hien-v2/wave1/README.md). "
+                  "Linh chỉ dùng train để khớp bộ chuẩn hóa, dùng validation để chọn mô hình. "
+                  "Cúc giữ nhãn test đến khi đã nhận dự đoán đóng băng.", ""]
+    audit = root/"reward61"/"audit.json"
+    if audit.exists():
+        data = json.loads(audit.read_text())
+        lines += ["## Khi giảm 3,77 điểm, hành động thay đổi từ lúc nào?", "",
+                  "Seed 22, màn 4-2, bốn lượt chạy lại từ cùng checkpoint. Trong 60 đợt đầu, hành động và trọng số "
+                  "khớp theo mã băm. Ở đợt 61, cả bốn bản vẫn nhận cùng ảnh và chọn cùng hành động. "
+                  "Chỉ trong đợt này, nhóm giảm phần thưởng tiến xa hơn x = 3.161. "
+                  "Từ đợt 62, tất cả lại dùng chung luật thưởng.", "",
+                  "| Phiên bản | Điểm giảm | Lệch gradient L2 | Cosine với B | KL đợt 61 | Đợt đầu khác hành động |",
+                  "|---|---:|---:|---:|---:|---:|"]
+        for key, name in (("B","Gốc"), ("B-repeat","Lặp gốc"), ("half","Giảm nửa"), ("cap","Bỏ phần vượt trần")):
+            r = data[key]
+            lines.append(f"| {name} | {r['withheld']:.3f} | {r['gradient_delta_l2']:.6f} | "
+                         f"{r['gradient_cosine']:.6f} | {r['kl']:.6f} | {r['first_change_actions'] or 'Không khác'} |")
+        lines += ["", "Hai đối chứng khớp cả 62 đợt. Hai mức giảm đều làm thay đổi lợi thế GAE và trọng số ở đợt 61, "
+                  "rồi làm chuỗi hành động khác ở đợt 62. Bỏ toàn bộ phần vượt trần làm độ lệch gradient của minibatch "
+                  "đầu gần gấp đôi so với giảm nửa, nhưng KL của cả đợt lại nhỏ hơn. "
+                  "Vì vậy chỉ nhìn KL có thể bỏ sót thay đổi trong cách chọn hành động.", "",
+                  "3,77 điểm chỉ bằng khoảng 0,265% tổng thưởng thô 1.421,74 ở đợt 61. "
+                  "Kết quả cho biết thời điểm phân kỳ trong một seed. Chưa thể kết luận tỷ lệ thắng về cuối tăng hay giảm. "
+                  "Đã tính lại tích vô hướng và chuẩn từ gradient lưu bằng float64 vì cosine gốc vượt 1 do sai số số học. "
+                  "Xem [kết quả kiểm tra](reward61/audit.json) và [bản gốc](reward61/comparison.json).", ""]
+        files.extend(sorted(audit.parent.rglob("*.json")))
     finished = True
     for name,title in (("demo","Ba tình huống đã biết"),("pilot","Mẫu thăm dò trên các lượt mới")):
         d=root/"hien-v2"/name
@@ -86,6 +125,15 @@ def render(root):
             path = folder/progress.get("tag","B")/"progress.csv"
             if path.exists() and not done:
                 lines += [f"Lượt {progress.get('tag')}, đã ghi {len(table(path))} đợt cập nhật.", ""]
+            if progress.get("remote_stage") == "error" and progress.get("remote_version") == 2:
+                lines += [
+                    f"**Seed 11 chưa tái lập được.** [Kaggle v2]({progress['remote_kernel']}) đã dừng ngay đợt đầu. "
+                    "Cả 4.096 hành động khớp với WSL nhưng trọng số sau cập nhật khác nhau. "
+                    "Ở độ chính xác 5 chữ số thập phân, policy loss là −0,01144 trên Kaggle và −0,01143 trên WSL. "
+                    "Chưa thể suy ra tác động ở đợt 39 từ lần chạy này.", "",
+                    f"**Kiểm chứng riêng với seed 22.** [Phiên Kaggle]({progress['independent_replay']}) dùng lịch sử "
+                    "B22 và C22. Hai bản có 60 đợt đầu trùng thống kê thưởng. C22 bị giữ lại 3,77 điểm ở đợt 61. "
+                    "Kết quả seed 22 được báo riêng vì không thay thế phép tái lập seed 11.", ""]
             cmp=folder/"comparison.json"
             if cmp.exists():
                 lines += ["| Bản | Điểm bị chặn | KL đợt 39 | Lệch gradient L2 | Đợt đầu khác hành động |","|---|---:|---:|---:|---:|"]

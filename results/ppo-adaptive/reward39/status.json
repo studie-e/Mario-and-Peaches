@@ -2,7 +2,10 @@
   "stage": "paused_local",
   "local_last_logged_step": 28672,
   "remote_kernel": "https://www.kaggle.com/code/hiennguyen396/ppo-team10-reward39-20261222",
-  "remote_version": 1,
+  "remote_version": 2,
+  "remote_stage": "error",
+  "remote_reason": "rollout 1: same action hash, different model hash, policy_loss -0.011439057387178764 vs -0.01143",
+  "independent_replay": "https://www.kaggle.com/code/hiennguyen396/ppo-team10-reward61-20261222",
   "remote_start_step": 0,
   "tag": "B",
   "stop": 40

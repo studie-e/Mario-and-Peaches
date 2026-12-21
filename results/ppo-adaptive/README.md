@@ -1,12 +1,18 @@
 # Hiền · Bàn giao dữ liệu thí nghiệm 4-2
 
+## Bản V2 ngày 22/12
+
+- [Gói dữ liệu cho Linh và Cúc](hien-v2/wave1/README.md) có 116 trạng thái train, 22 validation và 55 test. Chỉ dùng nhãn train và validation. Gói test riêng do Cúc giữ không đưa lên Git.
+- [Đối chứng 3,77 điểm trên seed 22](REPORT.md) có đủ bốn lượt. Xem [chỉ số tính lại ở độ chính xác kép](reward61/audit.json). Phép chạy seed 11 dừng do chưa khớp trọng số.
+- Từ gốc repo, chạy `python -m scripts.hien_wave1 --zip hien-linh-wave1-v2.zip` để đóng gói bộ dự đoán. Bộ demo và pilot dưới đây chỉ dùng kiểm tra mã.
+
 Đọc [báo cáo tự cập nhật](REPORT.md) để xem số nhánh đã lưu và số bộ bảy hành động đã hoàn tất. Chỉ dùng số bộ đầy đủ khi so sánh. Mở `ban-giao.zip` khi có để gửi bản chụp tại thời điểm đóng gói. Kiểm tra trạng thái trước khi kết luận các việc còn lại đã xong.
 
 ## Giao dữ liệu
 
 [Giao thức của Cúc](cuc/protocol.json) và [bảng chỉ số ba ca minh họa](cuc/metrics.csv) được lưu riêng để tránh ghi đè khi Hiền chạy lại. Ghép bảng này với [trạng thái demo](hien-v2/demo/states.csv) theo `state_id`. Ba ca có đủ 105 nhánh, mỗi ca 5 bộ seed. Giao thức yêu cầu ít nhất 10 bộ để xếp hạng. Các ô `R_split` trống vì chưa có tập seed ước lượng độc lập.
 
-Giữ riêng `hien-v2/pilot/` để thử quy trình. B22 là checkpoint giữ riêng trong pilot. Giao thức của Cúc dành B33 cho lần chấm cuối. Mẫu validation dùng 12 lượt gốc với seed 60000–60011, mốc x rút trước theo `validation_sample` và seed tiếp diễn 4201–4205. Không đổi nhãn pilot thành validation hoặc test.
+Giữ riêng `hien-v2/pilot/` để thử quy trình. B22 là checkpoint giữ riêng trong pilot. Giao thức của Cúc dành B33 cho lần chấm cuối. Validation V2 dùng 12 lượt gốc với seed 60000–60011 và mốc x theo bảng 100 lượt. Lưu 4201–4205 riêng trong `validation/branches_original.csv`, tính nhãn từ đủ 4201–4210. Không đổi nhãn pilot thành validation hoặc test.
 
 - **Cúc** dùng `hien-v2/demo/branches.csv` và `states.csv` để kiểm tra xác suất. Ba ví dụ đã được chọn sau khi xem kết quả. Không dùng làm mẫu chấm predictor.
 - **Linh** ghép `features.npz` và `states.csv` bằng `state_id`. Ma trận `features` có 512 cột, cùng một encoder 1-4 đã đóng băng cho tất cả. Bảy xác suất, entropy và critic thuộc mạng 4-2 đang điều khiển tại thời điểm đó. Không dùng tọa độ cuối làm đầu vào.

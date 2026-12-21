@@ -1,0 +1,8 @@
+state_id,split,reason
+B11-50030-1,train,lượt không tới mốc x
+B11-50030-2,train,lượt không tới mốc x
+C11-50031-2,train,lượt không tới mốc x
+B11-50051-2,train,lượt không tới mốc x
+C33-60002-1,validation,lượt không tới mốc x
+C33-60002-2,validation,lượt không tới mốc x
+C11-70013-2,test,lượt không tới mốc x

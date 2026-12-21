@@ -1,0 +1,28 @@
+{
+  "seconds": 12525.907995223999,
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "gymnasium": "1.4.0",
+    "mo-gymnasium": "1.3.2",
+    "numpy": "1.26.4"
+  },
+  "cpus": 4,
+  "hashes": {
+    "frozen/mario_ppo/env.py": "08254e7cf687fdd374730fbf4d6a6864b6157c9cded54af965a97ce39f00dcf5",
+    "frozen/mario_ppo/evaluate.py": "6b5322cb16b43bed9a72934e3e8fafa26d53cd460208d8c9daa1c0c860576beb",
+    "frozen/mario_ppo/model.py": "d110a80eed596cfad4ce21dcf8e3162b5e4bda34bce627116c8892be2ff204da",
+    "frozen/mario_ppo/ppo.py": "be5ce0a266cf018646a0d3cbff2eaa60faf1bbbbeb0937f6c21f6a6b4d36a432",
+    "frozen/mario_ppo/train.py": "c9fcd4e2c3b1b412a1fa02209d23b785ce179e16e1ac39cdccbfe3306fc69f9e",
+    "frozen/mario_ppo/wrappers.py": "5f2f940b69cdbc5a99e436259cd4457d6bedaa5f4342a8523260a9f35d8ba37c",
+    "frozen/mario_ppo/__init__.py": "f57c174b767a47c1c60271a5a86c5b2255e36fed5d8cdc9864e682f09996ee30",
+    "frozen/scripts/ppo_suite.py": "18587d78e3beb451eb781eb2ed4d6790b27e91f17c387262e8d0efaa3678baf6",
+    "frozen/scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frozen/scripts/reward_fork_42.py": "4df752dc502d8b4c4ad7b210755fb5f9afe4302d5b7c2e79000d5ba67dc721a2",
+    "frozen/scripts/reward_cpu_probe.py": "aa8eeb513d891bd0b85c193d8008da39a87335e9fcbb2084e13af1538e95ef7c",
+    "protocol.json": "b71b45f7324e1808d8d6565cf678f94c7cf3e0b02423408f19419221aef5f233",
+    "4-2-B-s22/config.yaml": "71358a2597da4200afb7d7cf6b011690c4e6dca658be5154f4501d1c489c9ca4",
+    "4-2-B-s22/progress.csv": "61fb12bc4c993e3239d9854812e5bc7e3370e3dc08489458dc2815c5efa758c8",
+    "4-2-B-s22/reward_stats.csv": "3c20ef8c76ec8fb4d509ae164e40b6bb559e31ed100968524865aa06f38d1ce6",
+    "start.pt": "8bbf60511433f7563b8bf5705d2107233ab7c345b5edc942ffef31ac877b65d4"
+  }
+}

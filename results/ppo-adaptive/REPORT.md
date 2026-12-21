@@ -1,8 +1,35 @@
 # Hiền · Đối chứng 4-2
 
-Cập nhật theo dữ liệu đã ghi lúc 2026-12-22T01:21:33+07:00
+Cập nhật theo dữ liệu đã ghi lúc 2026-12-22T05:53:33+07:00
 
-Từng ô hành động ghi số lượt lấy cờ khi ép nút đúng một quyết định rồi trả quyền cho mạng. Các cột trong một hàng dùng cùng bộ seed tiếp diễn. Chỉ tính bộ đủ bảy hành động. Mỗi trạng thái chỉ có tối đa năm lần thử mỗi nút. Số 0 chưa loại trừ khả năng thắng.
+Từng ô hành động ghi số lượt lấy cờ khi ép nút đúng một quyết định rồi trả quyền cho mạng. Các cột trong một hàng dùng cùng bộ seed tiếp diễn. Chỉ tính bộ đủ bảy hành động. Ở demo và pilot, mỗi trạng thái có tối đa năm lần thử mỗi nút. Số 0 chưa loại trừ khả năng thắng.
+
+## Dữ liệu giao Linh và Cúc
+
+Đã thu 100 lượt gốc theo [giao thức V2](../ppo-validation/PROTOCOL_SUPPLEMENT.md). Nhãn chính là D ≥ 0,5. Pilot và các bản Kaggle chạy lặp test được giữ riêng.
+
+| Tập | Lượt có dữ liệu / đã chạy | Trạng thái | Nhánh đã ghi | Quan trọng | Còn lại |
+|---|---:|---:|---:|---:|---:|
+| train | 59/60 | 116 | 4060 | 14 | 102 |
+| validation | 11/12 | 22 | 1540 | 6 | 16 |
+| test | 28/28 | 55 | 3850 | giữ kín | giữ kín |
+
+Xem [dữ liệu và hướng dẫn bàn giao](hien-v2/wave1/README.md). Linh chỉ dùng train để khớp bộ chuẩn hóa, dùng validation để chọn mô hình. Cúc giữ nhãn test đến khi đã nhận dự đoán đóng băng.
+
+## Khi giảm 3,77 điểm, hành động thay đổi từ lúc nào?
+
+Seed 22, màn 4-2, bốn lượt chạy lại từ cùng checkpoint. Trong 60 đợt đầu, hành động và trọng số khớp theo mã băm. Ở đợt 61, cả bốn bản vẫn nhận cùng ảnh và chọn cùng hành động. Chỉ trong đợt này, nhóm giảm phần thưởng tiến xa hơn x = 3.161. Từ đợt 62, tất cả lại dùng chung luật thưởng.
+
+| Phiên bản | Điểm giảm | Lệch gradient L2 | Cosine với B | KL đợt 61 | Đợt đầu khác hành động |
+|---|---:|---:|---:|---:|---:|
+| Gốc | 0.000 | 0.000000 | 1.000000 | 0.016150 | Không khác |
+| Lặp gốc | 0.000 | 0.000000 | 1.000000 | 0.016150 | Không khác |
+| Giảm nửa | 1.885 | 0.006096 | 0.999926 | 0.016430 | 62 |
+| Bỏ phần vượt trần | 3.770 | 0.012199 | 0.999702 | 0.016196 | 62 |
+
+Hai đối chứng khớp cả 62 đợt. Hai mức giảm đều làm thay đổi lợi thế GAE và trọng số ở đợt 61, rồi làm chuỗi hành động khác ở đợt 62. Bỏ toàn bộ phần vượt trần làm độ lệch gradient của minibatch đầu gần gấp đôi so với giảm nửa, nhưng KL của cả đợt lại nhỏ hơn. Vì vậy chỉ nhìn KL có thể bỏ sót thay đổi trong cách chọn hành động.
+
+3,77 điểm chỉ bằng khoảng 0,265% tổng thưởng thô 1.421,74 ở đợt 61. Kết quả cho biết thời điểm phân kỳ trong một seed. Chưa thể kết luận tỷ lệ thắng về cuối tăng hay giảm. Đã tính lại tích vô hướng và chuẩn từ gradient lưu bằng float64 vì cosine gốc vượt 1 do sai số số học. Xem [kết quả kiểm tra](reward61/audit.json) và [bản gốc](reward61/comparison.json).
 
 ## Ba tình huống đã biết
 
@@ -59,7 +86,11 @@ Hai lượt B phải trùng nhau trước khi thử giảm nửa và toàn bộ 
 
 Lượt B, đã ghi 7 đợt cập nhật.
 
-Trạng thái lưu lần cuối `{"stage": "paused_local", "local_last_logged_step": 28672, "remote_kernel": "https://www.kaggle.com/code/hiennguyen396/ppo-team10-reward39-20261222", "remote_version": 1, "remote_start_step": 0, "tag": "B", "stop": 40}`
+**Seed 11 chưa tái lập được.** [Kaggle v2](https://www.kaggle.com/code/hiennguyen396/ppo-team10-reward39-20261222) đã dừng ngay đợt đầu. Cả 4.096 hành động khớp với WSL nhưng trọng số sau cập nhật khác nhau. Ở độ chính xác 5 chữ số thập phân, policy loss là −0,01144 trên Kaggle và −0,01143 trên WSL. Chưa thể suy ra tác động ở đợt 39 từ lần chạy này.
+
+**Kiểm chứng riêng với seed 22.** [Phiên Kaggle](https://www.kaggle.com/code/hiennguyen396/ppo-team10-reward61-20261222) dùng lịch sử B22 và C22. Hai bản có 60 đợt đầu trùng thống kê thưởng. C22 bị giữ lại 3,77 điểm ở đợt 61. Kết quả seed 22 được báo riêng vì không thay thế phép tái lập seed 11.
+
+Trạng thái lưu lần cuối `{"stage": "paused_local", "local_last_logged_step": 28672, "remote_kernel": "https://www.kaggle.com/code/hiennguyen396/ppo-team10-reward39-20261222", "remote_version": 2, "remote_stage": "error", "remote_reason": "rollout 1: same action hash, different model hash, policy_loss -0.011439057387178764 vs -0.01143", "independent_replay": "https://www.kaggle.com/code/hiennguyen396/ppo-team10-reward61-20261222", "remote_start_step": 0, "tag": "B", "stop": 40}`
 
 ## Thử nghiệm bộ điều khiển entropy
 

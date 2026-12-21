@@ -1,0 +1,3 @@
+split,episodes,states,important,other,important_by_D_cv,min_sets,needed_per_class,enough
+train,59,116,14,102,11,5,10,1
+validation,11,22,6,16,6,10,3,1

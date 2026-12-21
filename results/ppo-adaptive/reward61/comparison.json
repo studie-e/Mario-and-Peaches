@@ -1,0 +1,43 @@
+{
+  "B": {
+    "seed": 22,
+    "target": 61,
+    "fraction": 0.0,
+    "withheld": 0.0,
+    "raw": 1421.7434421479702,
+    "kl": 0.016149808212503558
+  },
+  "B-repeat": {
+    "seed": 22,
+    "target": 61,
+    "fraction": 0.0,
+    "withheld": 0.0,
+    "raw": 1421.7434421479702,
+    "kl": 0.016149808212503558,
+    "gradient_delta_l2": 0.0,
+    "gradient_cosine": 1.000274658203125,
+    "first_different_action_rollout": null
+  },
+  "half": {
+    "seed": 22,
+    "target": 61,
+    "fraction": 0.5,
+    "withheld": 1.8849999999999998,
+    "raw": 1419.8584421873093,
+    "kl": 0.01642962498954148,
+    "gradient_delta_l2": 0.00609536562114954,
+    "gradient_cosine": 1.0002005100250244,
+    "first_different_action_rollout": 62
+  },
+  "cap": {
+    "seed": 22,
+    "target": 61,
+    "fraction": 1.0,
+    "withheld": 3.7699999999999996,
+    "raw": 1417.9734422415495,
+    "kl": 0.01619556313380599,
+    "gradient_delta_l2": 0.012197209522128105,
+    "gradient_cosine": 0.9999764561653137,
+    "first_different_action_rollout": 62
+  }
+}

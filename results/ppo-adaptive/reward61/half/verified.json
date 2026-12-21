@@ -1,0 +1,388 @@
+{
+  "seed": 22,
+  "target": 61,
+  "fraction": 0.5,
+  "withheld": 1.8849999999999998,
+  "raw": 1419.8584421873093,
+  "kl": 0.01642962498954148,
+  "records": [
+    {
+      "rollout": 1,
+      "actions": "290c8d4123bb8e431eefd9c90f07003de7c6f6106895145786eb8bc8f01efa49",
+      "kl": 0.023629543513379758,
+      "model": "c4890368d7cca010e7ddedbdb37821c3a809cb37b522ea4dcf9947dadf6e1b13"
+    },
+    {
+      "rollout": 2,
+      "actions": "fbdcab1e675aff3c613af76d39ccf1239a13fdfc33c643f27e56cef1fa2b9ceb",
+      "kl": 0.016049777947046096,
+      "model": "c9cc4d550f0f453653fa90c9bc9403838f9f05f9a7653c3a354ddcc63318b087"
+    },
+    {
+      "rollout": 3,
+      "actions": "b6c255854992e0caa385b196401afde035d56994cff7f360f6129d75868c11d4",
+      "kl": 0.013327361433766782,
+      "model": "f75a0795752847080d0581bae051644d762367be8a67958cdffdac5e10627253"
+    },
+    {
+      "rollout": 4,
+      "actions": "78bf3949c730bbaf50eda444a647e77622fa9533fd4fda4e9d69c2ec459ab941",
+      "kl": 0.013563411030190764,
+      "model": "cc5ce8de62c4be80aacd7ce52532bf6d07234d4dc2f7f11cdcfd4a57300cfb92"
+    },
+    {
+      "rollout": 5,
+      "actions": "40645dd9f9e4790fc465c164bfcda20511314d50674706532e54d8895576af2d",
+      "kl": 0.013327409873454599,
+      "model": "970db4258bb7edcb3683201fc782e093318224a60bb47d08f6ced736291202c5"
+    },
+    {
+      "rollout": 6,
+      "actions": "6d48eb23c9d1528a9fb44dcb18f858115dece9af9096181dc5e2277721086b56",
+      "kl": 0.014736251781869214,
+      "model": "86f5d6cdc64ac0e5994bc5f5dfb8aeec99fbc15ccf84a798297d69fbe5a92833"
+    },
+    {
+      "rollout": 7,
+      "actions": "bd78c88befed0228a56824b275a9e4d3db2608307f671f269a33b6d1cbfd09dc",
+      "kl": 0.015324909316404955,
+      "model": "9b047c8aae2c914a4659be4a2916b64db761082c0829d620d075c4cf019650dc"
+    },
+    {
+      "rollout": 8,
+      "actions": "0977f8791e35cdfe60f1c8cfc32484fe7bcfe9570974060c9cf8a5ec7c4ec9fb",
+      "kl": 0.016489837962581078,
+      "model": "1bff5abde368e0e497fd94f0d5547d1a71f9e3fd0d591dfd1356909aa4809ea5"
+    },
+    {
+      "rollout": 9,
+      "actions": "99570fb90b5510da63152c08a6899d5a933366d3b17170d9ba8cb82ffce2ddbf",
+      "kl": 0.01793200794782024,
+      "model": "53057890e699e773b5c2af0ee5f0d29861ec72b87ba8477242186ebba45650a1"
+    },
+    {
+      "rollout": 10,
+      "actions": "e54fd3511eb9b6cbbdc5b3cd6aeb4240cbfd40633d6f18f791e5dfe0a8a1a3d6",
+      "kl": 0.01827581830730196,
+      "model": "f436e378f1419bd15d35fb48b36df42560e27c5adf6838ee501fb18088295eb8"
+    },
+    {
+      "rollout": 11,
+      "actions": "db59cc62d40ca8d04e85dc6a4a3bf57be001c08f4980bdd5602f8ae23ec49917",
+      "kl": 0.01715545014667441,
+      "model": "8afb92678fd545d95b59f7d4821c035b0bf0d91f899db6d4a9b978716463a9c3"
+    },
+    {
+      "rollout": 12,
+      "actions": "6336013990a8a891e5f7bb1f9003dd58cba97d35cb5a1ed969ce72f3476a5dfe",
+      "kl": 0.01759281091290177,
+      "model": "c19f06a47ec3e0762cb8bc533fae9cd6e9a9350de5636aa810c3da2c6db1fa2a"
+    },
+    {
+      "rollout": 13,
+      "actions": "bedd8f237aee639750e53a8e0d56e0c958bedc1f022db10d72ff70d3e955475b",
+      "kl": 0.017898198653711006,
+      "model": "ed70d6f004b97b42450474aacd317441d618f0d7dcb408bc68401440ed653178"
+    },
+    {
+      "rollout": 14,
+      "actions": "c5f6e8445db5281c68cbbea877f4fd8f2ae32747d13e7d01873e6c134469add4",
+      "kl": 0.014890782404108904,
+      "model": "f7a0345030f420c7d9cf4fcaead7c23d097f61c44b4083d398e29fb71c90f03a"
+    },
+    {
+      "rollout": 15,
+      "actions": "0073a1180dfc415fae10ccb254b8e7ff8ed4b8c6939cefcceb2c7c2e9b5f6ae5",
+      "kl": 0.022528624838741962,
+      "model": "9ec23ce92d9e8a931325849a2c579cedb66b5bedb236c4802079943de5b6d173"
+    },
+    {
+      "rollout": 16,
+      "actions": "de56f6c90bfe16a2a1b2e6841f6e9781b208e7d12610ec33a75e785859d0258b",
+      "kl": 0.015957507894199807,
+      "model": "0ff6530de1fe817686573d186498c181c07cf72754f45e226102d928d9a61385"
+    },
+    {
+      "rollout": 17,
+      "actions": "3ad030e97c2bdf0b2afb4020a4f3b7d9c437051dcac9552e893076bfc35dcca0",
+      "kl": 0.01903499349282356,
+      "model": "e88fd756f97bed5713033ed85cc13b267aead5e6971d8aac50a3a065acdebb3e"
+    },
+    {
+      "rollout": 18,
+      "actions": "06df53d98b5cc42b6b9d7808324ebd56e0130822d8b269ea8858abd81c6e6265",
+      "kl": 0.016910072470636806,
+      "model": "ba3e9608a19a61bbfcfb8511314b652a58dbfdb16805a2f3df3ee2d50ed6344a"
+    },
+    {
+      "rollout": 19,
+      "actions": "bcfaeb0902eb49063809482eec658bf7f2b69c349fe1d74e1fd8254857c182e6",
+      "kl": 0.016653065977152437,
+      "model": "d173aae4b2d6b74ab354be451eaf0b81e66812c846c1ea3a446d1adb5e0a2234"
+    },
+    {
+      "rollout": 20,
+      "actions": "5ccedfe858924617b90db7ab53b222ebb507d0b569e80d58f925ff7cd5051099",
+      "kl": 0.017158250160719035,
+      "model": "0daaa1b31f8253e6332e4577dd52f2e295e7aa35f27e42045a048b3cffd1614a"
+    },
+    {
+      "rollout": 21,
+      "actions": "3b3f2d44aad22a493a28e42e4f1c4e16165994a8f58bac4a9d71e47409748121",
+      "kl": 0.017793492617784068,
+      "model": "ef1fdc1de607ad9064cbc0e683797df153114842a1e3eb05a190ede483299881"
+    },
+    {
+      "rollout": 22,
+      "actions": "923f723ede8c75f9d4c1701cfdcc0d6b8a20bbc74b1cc255ebf3681f932d6838",
+      "kl": 0.016567132664931705,
+      "model": "6583108577212d21a56ca12ff4054d106a69cff3bc182f7f0b394e32f5cbd437"
+    },
+    {
+      "rollout": 23,
+      "actions": "89a679ba620e2d38a23b17efae6b38c1aed4a7c255d0a216727543ae30c4c1e8",
+      "kl": 0.019634819364000577,
+      "model": "57a02433ce26970f8b8f5bf031e5c13ed7a4eb8d83c441cb2c81588dd9bd392b"
+    },
+    {
+      "rollout": 24,
+      "actions": "29af371f637e76e0abf06f6842acadf8f84dc8d50d20991f50161ad263f3c5b0",
+      "kl": 0.018141709471819922,
+      "model": "48e66badb5f3500ac4c7982d144e027bfae83d553815282718ee359bd63cf30b"
+    },
+    {
+      "rollout": 25,
+      "actions": "fd434091d3c9c4da83c58320326f9fdfcf7e9c33ada75903416205a660540934",
+      "kl": 0.01868917275351123,
+      "model": "8c1c0dfe86e6e294d65faae5355e34b5ecc022e51cd075fdefdbd2929b75e6ca"
+    },
+    {
+      "rollout": 26,
+      "actions": "571f6b2febcd43218be232c1848abdf4534e82b49b7dbef87378ecec08b7d231",
+      "kl": 0.01591658504548832,
+      "model": "89419ef5ee4190fd4b83710869244cd46db3d59416f3eccb4d403286f23aec36"
+    },
+    {
+      "rollout": 27,
+      "actions": "cc7331754bd839fa02c80dc762d763cd6434faa49f35cfe9847be07c11b4c2b9",
+      "kl": 0.015250130185449962,
+      "model": "345dca8ed95ce181ab8679eaa20755ee3a8fa70b12bdde2233185b192eb48507"
+    },
+    {
+      "rollout": 28,
+      "actions": "b70dada67ba9bac4b2bad2ec5ad10733ac2c1d4c66d3d5ecc4688e7f4a6fc6f3",
+      "kl": 0.018620825510879513,
+      "model": "1dd06df6866111ac9f8b19bf3bc525671455ff0604f64fda7d1fd73b6299f8b4"
+    },
+    {
+      "rollout": 29,
+      "actions": "31d7b46df3e61cc2a1be599042464707dc64f6faa8f110dc80fbdd6c07d75bdd",
+      "kl": 0.01754074160271557,
+      "model": "a4729cb54fb131a2808d6bbf04a05915d99019905b4483268a532e1a900b42da"
+    },
+    {
+      "rollout": 30,
+      "actions": "83afe5743b9b5af27b827049d47de9c6e62934fc2b109a2aefa0fd5ea9050866",
+      "kl": 0.020900366722344188,
+      "model": "40812c3ffe4f6006ef9598d70ce11f86a679fe1e9c686b1036417f8009d1225f"
+    },
+    {
+      "rollout": 31,
+      "actions": "1e06805bc3f147463d018137224e03dcec90039ba758392414d6dcc3aa2cb806",
+      "kl": 0.022474550918559544,
+      "model": "082ffac872d5976e76c16f06bf2d9153c5f07b05e42a17c10f95f0f1f72b5b4e"
+    },
+    {
+      "rollout": 32,
+      "actions": "9dc5f9216a6bb77c09a94a608161fc67fd9b2df628c1291194bc0b32cddde948",
+      "kl": 0.01902943263121415,
+      "model": "20f7fdb2b9d47604197111209c0152e33b19ffefac343a95bfa7f7671f66ef97"
+    },
+    {
+      "rollout": 33,
+      "actions": "aee3cedd29f0da65b1ec472992725d2590c54072608c10857f07471079213183",
+      "kl": 0.017951838686713018,
+      "model": "b59fa1d394c025200af303b3029b1bca81b5fa0385ad0706fe62640695af58ec"
+    },
+    {
+      "rollout": 34,
+      "actions": "397690cf009284bd46ce89031a9ea99be246663877e885a2bbf08b80a6689434",
+      "kl": 0.01826838479973958,
+      "model": "6bf282614ed36ce049905e6588408dd507e362839d6cc0784825ccc19c5a5d91"
+    },
+    {
+      "rollout": 35,
+      "actions": "05b8c434dbe500a2efb861b743eaffb20b00f2663234c94e99d6c801c6edc31f",
+      "kl": 0.018530592020397307,
+      "model": "a5e8f4c69ff951759ac68e362c3e41bb8f10fd870398188e32f6d8bd8447fd83"
+    },
+    {
+      "rollout": 36,
+      "actions": "04f8f0e86a138d3d9fb48b9591d2d13aa5265149cf8a380f6c2b91884e467bc7",
+      "kl": 0.016968483869277406,
+      "model": "9d306896a95197c16db6bfcaed866e7e8d4ad86fde3026100364df030f3022b4"
+    },
+    {
+      "rollout": 37,
+      "actions": "21e1b8f06fdfe673401ea8c574ebd4c0204191b0e18fa90baa62ec3de6c50e7e",
+      "kl": 0.02024714652725379,
+      "model": "6b6bf047fdc4ada3f2043af1bf9f9e871040e89b55a2038009d00cdfffb31fe4"
+    },
+    {
+      "rollout": 38,
+      "actions": "1966697559533ada99e8a8b5f7205e21de2e2f473e8dcd152ea4604939f225c2",
+      "kl": 0.016427627706434578,
+      "model": "807f4e16d9f4e4c98ff99385951f57a36f0d7399c97463459a625748a57540a3"
+    },
+    {
+      "rollout": 39,
+      "actions": "3ab0da99fb600b46a88e62a7386f0529f21bf1c6499c139f0b28280ca8a23d90",
+      "kl": 0.016630384176096413,
+      "model": "803ff225e3933ef886ac5920a99d7b7f589dbb94a9616cf1dc6ac608fb0a54d4"
+    },
+    {
+      "rollout": 40,
+      "actions": "0cc6b3d12b5216c48858cc46bb244c9618b3b5735d0c4ae20a23d03c32ba52df",
+      "kl": 0.019555885624868097,
+      "model": "6dc2a7f8f0a159ab4e1030230307b3ce80fad94b4ca160604bb461b7a2aebc56"
+    },
+    {
+      "rollout": 41,
+      "actions": "62c47d3608308e2cefb3e040af6efa40fd3d790ca0eef5d5bcf0428c3703ff3a",
+      "kl": 0.01760143077990506,
+      "model": "399afb1d7168f4cd9c948f4d2562a4340524483bc767f0773bd9e52e72dd4f2d"
+    },
+    {
+      "rollout": 42,
+      "actions": "8f8d2051952db3daa80d390afedf2747449ed9037a85e76169c15e9fa573f3e3",
+      "kl": 0.016119309497298673,
+      "model": "33790937345dcb472c903aa60caf520d4345b309d664a0220872fbcfe827be5e"
+    },
+    {
+      "rollout": 43,
+      "actions": "6e8e9fbb87c94d1208906baee30e33fdb43de97d062ee6a2658b6ee5ec1a9e09",
+      "kl": 0.016502202895935625,
+      "model": "c7aa7ed029e1d766651c8d8fa61f5c41f82bad511462366c9b4bcd16350655d6"
+    },
+    {
+      "rollout": 44,
+      "actions": "c935d0c5e4bd8db3fb68ea2684f56bb509c623669381134e9b9e1e2b27a94d5e",
+      "kl": 0.01700362514020526,
+      "model": "fdfac052ce41b35e5ddd2a36611aa5de4275d7744afd32eddd232d7e8f126a05"
+    },
+    {
+      "rollout": 45,
+      "actions": "6b56a7565743e8e86fb1b2b9be149f45843d8c965d6575dd6e5b485302a44c3b",
+      "kl": 0.01921986200250103,
+      "model": "2b876ca88a774d312403a2839480e2ea3d55a014c9ec8185736c2bb68b6fad6d"
+    },
+    {
+      "rollout": 46,
+      "actions": "cd4937f073f4ab69a676823288450a3044ad90ba21316ee38153ee7ebdb40e07",
+      "kl": 0.01811207880382426,
+      "model": "c43eea71e4b3c2120dcb3c2929869329f65fa886b4be694d78b9477f3e9dd5ba"
+    },
+    {
+      "rollout": 47,
+      "actions": "7bfc2fab315650012e390ed088e74c83c8d8d6c05b8ba83010dc6a5132258844",
+      "kl": 0.018496342116122833,
+      "model": "2ef14634e8d3d2611834ad7f55be3984490f44f214d20edf7234e78978662c1f"
+    },
+    {
+      "rollout": 48,
+      "actions": "a60403f7e09cb1895ab80df49ffa21c1534b9a850e666a2b56f6c236c589ecb1",
+      "kl": 0.013050516401563073,
+      "model": "1a819b1fe8ebb77151b8fae03985600a60c17b2e8abb65b628a6bffef7dd24dd"
+    },
+    {
+      "rollout": 49,
+      "actions": "51832ab22cc36c6031f7830aa02d2197e4c23af6d504a25f3a13c825ee2691ae",
+      "kl": 0.015695182515628403,
+      "model": "db11e0a2550527bef987a6fa2264d018519830b8b6798b483239f14dd41e608e"
+    },
+    {
+      "rollout": 50,
+      "actions": "59b8b9eb6387ac03bdbfda19a5fc253147c0034f9879cdb8a0054e15c810b702",
+      "kl": 0.014593955911550438,
+      "model": "e6a82eeb652f6e002bd54ffa580ad82134539bc4d8f7eb210a981c009d4832c5"
+    },
+    {
+      "rollout": 51,
+      "actions": "7a86ddd7f2a9c8404a358ce5481a472067af13864576550545afeabdb6484672",
+      "kl": 0.01495927929499885,
+      "model": "b9fa87c68cbd2fa16ad9c2fe2f6bd1d5f3b02bcd1fb4cea831d9442939146478"
+    },
+    {
+      "rollout": 52,
+      "actions": "760f97540a726143da99db658f9c77f036ae70e459d5bc710d1abc6cf387629f",
+      "kl": 0.014365672304847976,
+      "model": "7542ad6a285ec138f9c03c29e7511e6f31de326c63996539000a6b5ff0564434"
+    },
+    {
+      "rollout": 53,
+      "actions": "f623c378b2f3544ef8aa7e1d06a362a068d2ba9698647f076e8086bf314f5794",
+      "kl": 0.01823520793914213,
+      "model": "5fe5b7d10f8a8164f0345586ad3d57391169af0704aa242fa9c95f61f3c30a8b"
+    },
+    {
+      "rollout": 54,
+      "actions": "f6b2099bec5f0cb4a8ac8f9dd7493fa182d9203a02f6f0d939a848f42b6d0528",
+      "kl": 0.017928683970239945,
+      "model": "4fbc96f881d90bed415dff8032aaab65ac6fc6f630c481682557cfcb3fc0e023"
+    },
+    {
+      "rollout": 55,
+      "actions": "52f9e93efc37f320294cb2cb55c89e6ebb8069a4a5beb334eb66bdec4bd5fca9",
+      "kl": 0.01494229036688921,
+      "model": "fd6f9ca9a82e596f93368549df5f19551aa7ac5ea1a0e0a0c52ac8783d0a4ce3"
+    },
+    {
+      "rollout": 56,
+      "actions": "428d1613e2cfcc58875c52bd136c9bd50d97f833d72912112cf6a91f2c4db507",
+      "kl": 0.013691615913558053,
+      "model": "80193a904de69026d28c7f6d42e26120b8a3044545d877ec16e854312b76dbef"
+    },
+    {
+      "rollout": 57,
+      "actions": "37a2195bb27cd457dd748ae5dca0b2fa9c13b31a00cfb5c09188d54452ed11c9",
+      "kl": 0.018406316947221057,
+      "model": "c4e25e22bafeea7cb0b87ebf4a5e26ececf0916b8aca3d83b6f334ff3a3cd3c8"
+    },
+    {
+      "rollout": 58,
+      "actions": "5fc03a75ea101fa3183c6ca5946ab65ac290e1576c4d5ddfedad04485057d29a",
+      "kl": 0.016485330179421,
+      "model": "73b8fa831b59d02ad63ee21b47372a58c23d9f6464f322034a3c847cd2133e8d"
+    },
+    {
+      "rollout": 59,
+      "actions": "00650393cb865f7d58e3fa3496a7d07e3f2b21150560e35e80d1f14087600a59",
+      "kl": 0.01852710669118096,
+      "model": "192409f8cddadd674e3fcd95d347a79ce51a9ce2709bb03b642732289de44d3e"
+    },
+    {
+      "rollout": 60,
+      "actions": "7ac1fdacca39a41b1a0eee11c349ca593b5335ada7ec7ce359db7a12a6be7de3",
+      "obs": "3bf5da1926a52d15f5bb49cd15442a044face0d111cf6d133d3ae93ea579e0b7",
+      "advantages": "95d9b71b38320ffd0340228ec5d05707ee3e5688cb60d826916b735aba44f843",
+      "kl": 0.015082559115398908,
+      "model": "66e5a44a9d5ed06373c2afcfbcff13623feaeea9f66844371c839623c9b2c4a6"
+    },
+    {
+      "rollout": 61,
+      "actions": "a85d19980a10a79f78f4ddcd5699d1129a0aa5cd66d2c01473138cf3a94c8334",
+      "obs": "9dbe706b695d99e0b1bb53eef8e624bdf850038853517b3f43a46b626997d6e4",
+      "advantages": "dd6cdc971ad83d53c37804557b05c45bad366cb8d1649cad97f05eb3db683530",
+      "kl": 0.01642962498954148,
+      "model": "0c4c3074da845d30459c7d1d97912122675675092b38b6fddcb9ee1e1980e081"
+    },
+    {
+      "rollout": 62,
+      "actions": "c138d36f07b3919bd29c50eeb66cb8454d135952633e4aa92ea9de01c1384a34",
+      "obs": "0be4f7afdab7a02009881d65f99aaff7479a276d11fb0a708d5a29253f7774c7",
+      "advantages": "d230dc81fba1f7661907eafeb50b91dfa598b681b6344a970dca37849d3c7962",
+      "kl": 0.014512357643980067,
+      "model": "e071f9caa2009744a41fac955190ad07e7b182fdf0f9ebf4148c7905681eaf7a"
+    }
+  ]
+}

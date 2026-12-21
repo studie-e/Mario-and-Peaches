@@ -3,9 +3,21 @@ import numpy as np
 import pytest
 import gymnasium as gym
 from scripts.entropy_lab import UCB, ARMS, reproduce
-from scripts.reward_fork_42 import Window
+from scripts.reward_fork_42 import Window, check_update
 from scripts.branch_42 import metrics
 from mario_ppo.wrappers import CastleRewardShaping
+
+
+def test_historical_replay_requires_weights_even_when_rounded_metrics_match():
+    stats = dict(policy_loss=-0.01143, value_loss=1.5814, entropy=1.10582,
+                 approx_kl=0.021019579813582823, clipfrac=0.16626)
+    row = {k: str(round(v,5)) for k,v in stats.items()}
+    ref = dict(actions="a", model="before")
+    assert not check_update(ref, stats, row, ref)
+    assert set(check_update(dict(ref, model="after"), stats, row, ref)) == {"model"}
+    drift = dict(stats, approx_kl=0.021005061731557362)
+    assert set(check_update(dict(ref, model="after"), drift, row, ref)) == {"model","approx_kl"}
+    assert set(check_update(ref, dict(stats, policy_loss=-0.01140), row)) == {"policy_loss"}
 
 
 def test_ucb_uses_each_arm_and_prefers_higher_gain():
@@ -51,9 +63,10 @@ class Dummy(gym.Env):
 
 
 @pytest.mark.parametrize("fraction",[0.,.5,1.])
-def test_window_crosses_cap_and_expires_even_on_reset(fraction):
-    env=Window(CastleRewardShaping(Dummy(),progress_bonus=.01), fraction, 2)
-    env.tick=75
+@pytest.mark.parametrize("target", [39, 61])
+def test_window_crosses_cap_and_expires_even_on_reset(fraction, target):
+    env=Window(CastleRewardShaping(Dummy(),progress_bonus=.01), fraction, 2, target)
+    env.tick=(target-1)*2-1
     for expected in [0.,fraction,fraction,0.]:
         env.reset()
         _,reward,_,_,info=env.step(0)
