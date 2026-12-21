@@ -2,6 +2,8 @@
 
 **Kế hoạch thực nghiệm từ 18/12/2026 · 4 người · 4 buổi đề xuất**
 
+**Cập nhật 20/12 · Cả nhóm** đã có [phân tích, demo và hướng dẫn tái hiện](results/ppo-team-20261220/README.md). [Phát lại 100 lượt](results/hien-4-2-replay-20261220/README.md) đo được 91.523/127.592 bước trong dải warp (71,7%). Số liệu 87,3% bên dưới tính cả đường đến warp. Đã khởi động hàng đợi tuần tự gồm 9 lượt 4-2 và 8 lượt gamma trên 1-1, bắt đầu bằng A seed 11. [Bảng kết quả](results/ppo-team-20261220/RESULTS.md) chỉ ghi các model đã chấm đủ.
+
 Hãy mở phần bảo vệ bằng hai đoạn chơi của cùng checkpoint 4-2. Dừng hình khi một lượt lấy cờ ở x = 3.161 và lượt kia đi xa hơn, tới warp zone rồi hết giờ. Hỏi cả lớp “Nếu chỉ nhìn vị trí x, bạn sẽ chọn lượt nào?” Sau đó cho xem từng thành phần thưởng mà PPO thực sự nhận.
 
 **Câu hỏi chính:** thưởng thêm cho mỗi kỷ lục vị trí có khiến Mario ưu tiên nhánh phụ trên 4-2? **Câu hỏi đi kèm:** liệu chính cách nhóm đo kết quả giữa buổi train có làm thay đổi mô hình? Phần thứ hai đã có phép thử chạy được. Phần thứ nhất cần đối chứng mới.
@@ -93,14 +95,14 @@ Chi thêm tùy chọn env.shaping_progress_cap vào wrapper và truyền từ kh
 
 ### Lệnh khởi động trên Ubuntu
 
-Chạy từ thư mục gốc đã cài dự án. Tạo nguồn một lần rồi dùng cùng tệp cho cả nhóm. Lệnh dưới chạy **A, seed 11**. B đổi bonus thành 0.01 và đổi tên thư mục. C cần hoàn thành code giới hạn bonus ở Bước B trước khi chạy. Kiểm tra log xác nhận cap có tác dụng vì make_env nhận khóa thừa qua `**tricks`.
+Hàng đợi hiện dùng `python -m scripts.ppo_suite`. Để xem tiến độ dùng `python -m scripts.ppo_status --watch`. Lệnh bên dưới minh họa chạy lẻ **A, seed 11** từ thư mục gốc. B đổi bonus thành 0.01 và đổi tên thư mục. C dùng bonus 0.01 và thêm `env.shaping_progress_cap=3161`. Giữ `env.seeded_noops=true` ở cả ba nhánh để tái lập chuỗi NOOP qua các lần reset.
 
 ~~~bash
 python scripts/chuyen_giao.py best_models/1-4/selected-20261204/checkpoint.pt checkpoints/exp42-start.pt
 python -m mario_ppo.train level=4-2 seed=11 device=cpu torch_threads=2 \
   resume=checkpoints/exp42-start.pt run_dir=runs/4-2/exp-A-s11 \
   algo.num_envs=16 algo.num_steps=256 algo.total_steps=1000000 \
-  algo.gamma=0.99 env.gamma=0.99 env.shaping_flag_bonus=10 \
+  algo.gamma=0.99 env.gamma=0.99 env.seeded_noops=true env.shaping_flag_bonus=10 \
   env.shaping_progress_bonus=0 env.shaping_stall_grace_steps=30 \
   env.shaping_stall_penalty=0.05 env.max_no_progress_steps=150 \
   checkpoint_every=500000 eval_episodes=5 video=false

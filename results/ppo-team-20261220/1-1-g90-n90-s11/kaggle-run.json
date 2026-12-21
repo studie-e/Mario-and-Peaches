@@ -1,0 +1,25 @@
+{
+  "name": "1-1-g90-n90-s11",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "gymnasium": "1.4.0",
+    "mo-gymnasium": "1.3.2",
+    "numpy": "1.26.4",
+    "nes-py": "8.2.1",
+    "opencv-python-headless": "4.11.0.86"
+  },
+  "seconds": 12003.69,
+  "cpu_count": 4,
+  "hashes": {
+    "frozen/mario_ppo/env.py": "08254e7cf687fdd374730fbf4d6a6864b6157c9cded54af965a97ce39f00dcf5",
+    "frozen/mario_ppo/evaluate.py": "6b5322cb16b43bed9a72934e3e8fafa26d53cd460208d8c9daa1c0c860576beb",
+    "frozen/mario_ppo/model.py": "d110a80eed596cfad4ce21dcf8e3162b5e4bda34bce627116c8892be2ff204da",
+    "frozen/mario_ppo/ppo.py": "be5ce0a266cf018646a0d3cbff2eaa60faf1bbbbeb0937f6c21f6a6b4d36a432",
+    "frozen/mario_ppo/train.py": "c9fcd4e2c3b1b412a1fa02209d23b785ce179e16e1ac39cdccbfe3306fc69f9e",
+    "frozen/mario_ppo/wrappers.py": "5f2f940b69cdbc5a99e436259cd4457d6bedaa5f4342a8523260a9f35d8ba37c",
+    "frozen/mario_ppo/__init__.py": "f57c174b767a47c1c60271a5a86c5b2255e36fed5d8cdc9864e682f09996ee30",
+    "configs/1-1-g90-n90-s11.yaml": "3ca3ca34fc898ad57e301ee95173ab5e39a6e12f6a83d318507429d4f0ff1e8f",
+    "frozen/scripts/ppo_suite.py": "18587d78e3beb451eb781eb2ed4d6790b27e91f17c387262e8d0efaa3678baf6"
+  },
+  "sha256": "d984ee82d227fcb64ebc2b01540cab3ca58c6050b3eb3c4579b5116522b9a72d"
+}

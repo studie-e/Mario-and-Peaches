@@ -1,0 +1,20 @@
+{
+ "level": "4-2",
+ "checkpoint": "runs/4-2/chi/checkpoint_1m.pt",
+ "global_step": 1003520,
+ "seed": 2026,
+ "episodes": 1,
+ "flag_rate": 0.0,
+ "x_pos": [
+  2055
+ ],
+ "steps": [
+  221
+ ],
+ "noop_steps": [
+  26
+ ],
+ "mean_x_pos": 2055.0,
+ "threshold": 0.8,
+ "solved": false
+}

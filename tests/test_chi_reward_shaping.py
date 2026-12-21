@@ -81,3 +81,50 @@ def test_stall_penalty_and_truncation():
     # bước 5 chạm ngưỡng max_no_progress_steps -> bị cắt (truncated=True, terminated=False)
     assert not outs[3][3]
     assert not outs[4][2] and outs[4][3]
+    assert outs[4][4]["stalled"]
+    assert "stalled" not in outs[3][4]
+
+
+def test_cap_counts_only_new_pixels_and_keeps_stall_clock_and_flag():
+    traj = [(x, False, False) for x in (3159, 3165, 3159, 3165, 3167)] + [(3168, True, True)]
+    env = CastleRewardShaping(_FakeCastleEnv(traj), progress_bonus=.01, progress_cap=3161,
+                              flag_bonus=10, max_no_progress_steps=3)
+    for _ in range(2):
+        env.reset()
+        outs = [env.step(0) for _ in traj]
+        assert [o[1][0] for o in outs] == pytest.approx([1, 1.02, 1, 1, 1, 11])
+        assert not any(o[3] for o in outs)
+        assert outs[-1][4]["episode_shaping"] == pytest.approx([.02, 10, 0, .07])
+
+
+def test_jump_filter_and_exact_stall_boundary():
+    env = CastleRewardShaping(_FakeCastleEnv([(40, False, False), (140, False, False)]),
+                              progress_bonus=.01, progress_cap=100, max_no_progress_steps=150,
+                              stall_penalty=.05)
+    env.reset()
+    env.step(0)
+    assert env.step(0)[4]["shaping"] == pytest.approx([0] * 4)
+    for _ in range(149):
+        assert not env.step(0)[3]
+    _, _, term, trunc, info = env.step(0)
+    assert trunc and not term and info["stalled"]
+    assert info["episode_shaping"] == pytest.approx([0, 0, -6, 0])
+
+
+def test_train_cap_gamma_and_clean_evaluation():
+    from mario_ppo.env import make_env
+    for evaluate in (False, True):
+        env = make_env("4-2", shaping_progress_cap=3161, shaping_progress_bonus=.01,
+                       gamma=.99, eval_mode=evaluate)
+        try:
+            env.reset(seed=11)
+            if evaluate:
+                assert not env.has_wrapper_attr("progress_cap")
+                assert not isinstance(env, gym.wrappers.NormalizeReward)
+                assert "shaping" not in env.step(0)[4]
+            else:
+                assert env.get_wrapper_attr("progress_cap") == 3161
+                assert env.gamma == .99
+                assert "shaping" in env.step(0)[4]
+        finally:
+            env.close()

@@ -191,12 +191,39 @@ class ScalarizeReward(gym.Wrapper):
         obs, reward, terminated, truncated, info = self.env.step(action)
         vec = np.asarray(reward, dtype=np.float32)
         info = dict(info, vector_reward=vec)
-        return obs, float(np.dot(self.weights, vec)), terminated, truncated, info
+        scalar = float(np.dot(self.weights, vec))
+        info["raw_reward"] = scalar
+        return obs, scalar, terminated, truncated, info
 
 
 # ---------------------------------------------------------------------------------------------------------
 # Wrapper bổ sung của nhóm (tùy chọn) - thêm ở đây
 # ---------------------------------------------------------------------------------------------------------
+
+
+class SeededNoopStart(gym.Wrapper):
+    """Luồng NOOP riêng. MO Mario tạo lại np_random cả khi reset(seed=None)."""
+
+    def __init__(self, env, max_noops):
+        super().__init__(env)
+        self.max_noops = max_noops
+        self._noop_rng = None
+
+    def reset(self, *, seed=None, **kwargs):
+        if seed is not None or self._noop_rng is None:
+            self._noop_rng = np.random.default_rng(seed)
+        obs, info = self.env.reset(seed=seed, **kwargs)
+        self._count = int(self._noop_rng.integers(0, self.max_noops + 1))
+        for _ in range(self._count):
+            obs, _, term, trunc, info = self.env.step(0)
+            if term or trunc:
+                self._count = 0
+                return self.env.reset()
+        return obs, info
+
+    def step(self, action):
+        obs, reward, term, trunc, info = self.env.step(action)
+        return obs, reward, term, trunc, dict(info, train_noops=self._count)
 
 
 class CastleRewardShaping(gym.Wrapper):
@@ -211,27 +238,30 @@ class CastleRewardShaping(gym.Wrapper):
     """
 
     def __init__(self, env, flag_bonus=0.0, progress_bonus=0.0, stall_grace_steps=30,
-                 stall_penalty=0.0, max_no_progress_steps=0, max_dx_step=64):
+                 stall_penalty=0.0, max_no_progress_steps=0, max_dx_step=64, progress_cap=None):
         super().__init__(env)
         self.flag_bonus = float(flag_bonus)
         self.progress_bonus = float(progress_bonus)
+        self.progress_cap = None if progress_cap is None else int(progress_cap)
         self.stall_grace_steps = int(stall_grace_steps)
         self.stall_penalty = abs(float(stall_penalty))
         self.max_no_progress_steps = int(max_no_progress_steps)
         self.max_dx_step = int(max_dx_step)
         self._best_x = None
         self._no_progress = 0
+        self._components = np.zeros(4, dtype=np.float64)
 
     def reset(self, **kwargs):
         obs, info = self.env.reset(**kwargs)
         x = info.get("x_pos")
         self._best_x = int(x) if x is not None else None
         self._no_progress = 0
+        self._components.fill(0)
         return obs, info
 
     def step(self, action):
         obs, reward, terminated, truncated, info = self.env.step(action)
-        bonus = 0.0
+        progress = penalty = withheld = 0.0
         x = info.get("x_pos")
         if x is not None:
             x = int(x)
@@ -241,19 +271,30 @@ class CastleRewardShaping(gym.Wrapper):
             elif x > self._best_x:
                 dx = x - self._best_x
                 if self.progress_bonus != 0.0 and dx <= self.max_dx_step:
-                    bonus += self.progress_bonus * dx
+                    # Giới hạn phần thưởng thêm, vẫn dùng x thật để phát hiện kẹt.
+                    pixels = dx if self.progress_cap is None else min(dx, max(0, self.progress_cap - self._best_x))
+                    progress = self.progress_bonus * pixels
+                    withheld = self.progress_bonus * (dx - pixels)
                 self._best_x = x
                 self._no_progress = 0
             else:
                 self._no_progress += 1
                 if self.stall_penalty != 0.0 and not terminated and self._no_progress > self.stall_grace_steps:
-                    bonus -= self.stall_penalty
+                    penalty = -self.stall_penalty
 
-        if info.get("flag_get", False) and self.flag_bonus != 0.0:
-            bonus += self.flag_bonus
+        flag = self.flag_bonus if info.get("flag_get", False) else 0.0
+        bonus = progress + penalty + flag
+        # Đơn vị của thành phần x trước ScalarizeReward. withheld chỉ để đối chiếu.
+        components = (progress, flag, penalty, withheld)
+        self._components += components
+        info = dict(info, shaping=np.asarray(components))
 
-        if self.max_no_progress_steps > 0 and not terminated and self._no_progress >= self.max_no_progress_steps:
+        if (self.max_no_progress_steps > 0 and not terminated and not truncated
+                and self._no_progress >= self.max_no_progress_steps):
             truncated = True
+            info = dict(info, stalled=True)
+        if terminated or truncated:
+            info["episode_shaping"] = self._components.copy()
 
         if bonus != 0.0:
             if np.ndim(reward) == 0:

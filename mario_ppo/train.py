@@ -6,7 +6,8 @@
     python -m mario_ppo.train resume=runs/1-1/<run>/checkpoints/step_002000000.pt
 
 Kết quả trong run_dir (mặc định runs/<level>/<thời điểm>):
-  config.yaml, progress.csv (một dòng mỗi lần cập nhật), evals.csv, checkpoints/step_*.pt, videos/step_*.mp4
+  config.yaml, progress.csv, episodes.csv (từng lượt train), warp_steps.csv (riêng 4-2),
+  evals.csv, checkpoints/step_*.pt, videos/step_*.mp4
 """
 import argparse
 import csv
@@ -59,6 +60,14 @@ def _device(name):
     return torch.device(name)
 
 
+def _end_reason(flag, terminated, stalled):
+    if flag:
+        return "flag"
+    if terminated:
+        return "terminal_no_flag"
+    return "no_progress" if stalled else "truncated"
+
+
 def train(cfg):
     """Huấn luyện theo cấu hình OmegaConf `cfg`; trả đường dẫn run_dir."""
     import torch
@@ -96,8 +105,18 @@ def train(cfg):
         print(f"resumed from {cfg.resume} at step {global_step}")
 
     progress, evals = _CSV(run / "progress.csv"), _CSV(run / "evals.csv")
+    episodes = _CSV(run / "episodes.csv")
+    warp_log = _CSV(run / "warp_steps.csv") if cfg.level == "4-2" else None
+    reward_log = _CSV(run / "reward_stats.csv")
     envs = _make_vec_env(env_cfg, cfg.level, a.num_envs, cfg.seed)
     T, N = a.num_steps, a.num_envs
+    episode_id = np.zeros(N, dtype=int)
+    warp_steps = np.zeros(N, dtype=int)
+    max_x = np.full(N, -2**31, dtype=int)
+    raw = np.empty((T, N), dtype=np.float64)
+    shaped = np.zeros((T, N, 4), dtype=np.float64)
+    x_weight = env_cfg.get("weights", [1.0])[0]
+    parts = ("progress_bonus", "flag_bonus", "stall_penalty", "withheld_bonus")
     obs_shape = envs.single_observation_space.shape
     b_obs = torch.zeros((T, N, *obs_shape), dtype=torch.uint8)
     b_act = torch.zeros((T, N), dtype=torch.long)
@@ -134,6 +153,7 @@ def train(cfg):
             # ---- thu một đoạn T bước trên N môi trường ----
             model.eval()
             b_final.zero_()
+            rollout_warp_steps = 0
             for t in range(T):
                 action, logp, value = model.act(obs)
                 next_obs, reward, term, trunc, info = envs.step(action.numpy())
@@ -142,11 +162,55 @@ def train(cfg):
                 b_term[t] = torch.as_tensor(term, dtype=torch.float32)
                 b_trunc[t] = torch.as_tensor(np.logical_and(trunc, ~term), dtype=torch.float32)
                 done = np.logical_or(term, trunc)
+                # Với SAME_STEP, thông tin của lượt vừa kết thúc nằm trong final_info.
+                if "raw_reward" in info:
+                    raw[t] = info["raw_reward"]
+                else:
+                    raw[t] = reward
+                if "shaping" in info:
+                    shaped[t] = info["shaping"]
+                else:
+                    shaped[t].fill(0)
+                if done.any():
+                    fin = info["final_info"]
+                    if "raw_reward" in fin:
+                        raw[t, done] = fin["raw_reward"][done]
+                    if "shaping" in fin:
+                        shaped[t, done] = fin["shaping"][done]
+                if warp_log:
+                    # SAME_STEP trả ảnh và info của lượt mới khi reset. Tính cả bước cuối lượt cũ.
+                    positions = info["x_pos"].copy() if "x_pos" in info else np.zeros(N, dtype=int)
+                    if done.any():
+                        positions[done] = info["final_info"]["x_pos"][done]
+                    in_warp = (positions >= 3518) & (positions <= 3569)
+                    np.maximum(max_x, positions, out=max_x)
+                    warp_steps += in_warp
+                    rollout_warp_steps += int(in_warp.sum())
                 if done.any():
                     fin = info["final_info"]
                     for i in np.flatnonzero(done):
-                        recent.append((float(fin["episode"]["r"][i]), int(fin["episode"]["l"][i]),
-                                       int(fin["x_pos"][i]), bool(fin["flag_get"][i])))
+                        raw_return = float(fin["episode"]["r"][i])
+                        length = int(fin["episode"]["l"][i])
+                        x = int(fin["x_pos"][i])
+                        flag = bool(fin["flag_get"][i])
+                        recent.append((raw_return, length, x, flag))
+                        episode_id[i] += 1
+                        stalled = "stalled" in fin and fin["stalled"][i]
+                        totals = fin["episode_shaping"][i] if "episode_shaping" in fin else np.zeros(4)
+                        episodes.write({
+                            "level": cfg.level, "seed": cfg.seed, "start_step": step_start,
+                            "env_id": i, "episode": episode_id[i], "global_step": global_step + (t + 1) * N,
+                            "length": length, "raw_return": raw_return, "x_pos": x, "flag_get": int(flag),
+                            "noops": fin["train_noops"][i] if "train_noops" in fin else "",
+                            "terminated": int(term[i]), "truncated": int(trunc[i]),
+                            "reason": _end_reason(flag, term[i], stalled),
+                            "warp_steps": warp_steps[i] if warp_log else "",
+                            "max_x": max_x[i] if warp_log else "",
+                            "base_return": raw_return - x_weight * sum(totals[:3]),
+                            **dict(zip(parts, totals * x_weight)),
+                        })
+                        warp_steps[i] = 0
+                        max_x[i] = -2**31
                     cut = np.flatnonzero(np.logical_and(trunc, ~term))
                     if len(cut):  # giá trị của quan sát cuối của lượt bị cắt (không phải quan sát đầu lượt mới)
                         final_obs = torch.as_tensor(np.stack([info["final_obs"][i] for i in cut]))
@@ -174,6 +238,11 @@ def train(cfg):
                    "ep_length": round(float(ep[:, 1].mean()), 1), "x_pos": round(float(ep[:, 2].mean()), 1),
                    "flag_rate": round(float(ep[:, 3].mean()), 3)}
             progress.write(row)
+            reward_log.write({"global_step": global_step, "steps": T * N,
+                              "raw_std": raw.std(), "normalized_std": b_rew.std(unbiased=False).item(),
+                              "raw_sum": raw.sum(), **dict(zip(parts, shaped.sum(axis=(0, 1)) * x_weight))})
+            if warp_log:
+                warp_log.write({"global_step": global_step, "steps": T * N, "warp_steps": rollout_warp_steps})
             print(f"step {global_step:>9d}  sps {sps:6.1f}  return {row['ep_return']:8.2f}  "
                   f"x {row['x_pos']:7.1f}  flag {row['flag_rate']:.2f}  kl {row.get('approx_kl', 0):.4f}", flush=True)
             if global_step >= next_ckpt:
@@ -185,6 +254,10 @@ def train(cfg):
         envs.close()
         progress.close()
         evals.close()
+        episodes.close()
+        reward_log.close()
+        if warp_log:
+            warp_log.close()
     return run
 
 

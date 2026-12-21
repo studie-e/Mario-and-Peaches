@@ -5,6 +5,18 @@ __pycache__/
 .venv/
 .pytest_cache/
 tmp/pdfs/
+results/ppo-team-*/frozen/
+results/ppo-team-*/*.pt
+results/ppo-team-*/**/checkpoints/
+results/ppo-team-*/partial-*/
+results/ppo-team-*/queue.lock
+results/ppo-team-*/watch.lock
+results/ppo-team-*/watch.json
+results/ppo-team-*/watch.tmp
+results/ppo-team-*/**/*.log
+results/ppo-team-*/status.json
+results/ppo-team-*/kaggle.json
+results/ppo-team-*/**/browser-job.json
 
 # Video và checkpoint trung gian; mỗi run chỉ đưa checkpoint chốt lên Git
 runs/**/videos/
@@ -14,6 +26,8 @@ runs/1-1/linh/gamma09-seed2-3m-*/checkpoints/step_002*.pt
 
 
 *.mp4
+!results/ppo-team-*/episode-2.mp4
+!results/ppo-team-*/episode-21.mp4
 
 # Kết quả chấm tạm của scripts/cham_diem.py
 danh-gia-tam/

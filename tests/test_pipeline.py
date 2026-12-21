@@ -2,6 +2,7 @@
 
 Chạy chậm hơn các bài kiểm tra khác (vài chục giây); cần các phần tự cài đặt đã xong.
 """
+import csv
 import json
 
 import numpy as np
@@ -58,6 +59,48 @@ def test_train_smoke_writes_progress_and_checkpoints(tmp_path):
     ck = torch.load(ckpts[-1], weights_only=False)
     assert {"model", "config", "global_step"} <= set(ck)
     assert ck["global_step"] >= 64
+
+
+def test_episode_log_uses_final_info_and_counts_unfinished_warp_steps(tmp_path, monkeypatch):
+    import gymnasium as gym
+    from mario_ppo import train
+
+    class TrialEnv(gym.Env):
+        observation_space = gym.spaces.Box(0, 255, (4, 84, 84), dtype=np.uint8)
+        action_space = gym.spaces.Discrete(7)
+
+        def reset(self, **kwargs):
+            self.step_id = 0
+            self.obs = np.zeros(self.observation_space.shape, dtype=np.uint8)
+            return self.obs, {"x_pos": 40}
+
+        def step(self, action):
+            self.step_id += 1
+            # Hai bước trong dải warp, kể cả bước cuối. Lượt kéo qua biên rollout.
+            info = {"x_pos": 3567 if self.step_id >= 2 else 80, "flag_get": False}
+            if self.step_id == 3:
+                info.update(stalled=True, episode={"r": 7.25, "l": 3})
+            return self.obs, 0.5, False, self.step_id == 3, info
+
+    env = gym.vector.SyncVectorEnv([TrialEnv], autoreset_mode=gym.vector.AutoresetMode.SAME_STEP)
+    monkeypatch.setattr(train, "_make_vec_env", lambda *args: env)
+    cfg = _tiny_cfg(tmp_path)
+    cfg.level = "4-2"
+    cfg.algo.num_envs = 1
+    cfg.algo.num_steps = 4
+    cfg.algo.total_steps = 8
+    cfg.eval_episodes = 0
+    run = train.train(cfg)
+    with (run / "episodes.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert [row["global_step"] for row in rows] == ["3", "6"]
+    assert [row["episode"] for row in rows] == ["1", "2"]
+    for row in rows:
+        assert row["reason"] == "no_progress" and row["truncated"] == "1"
+        assert row["raw_return"] == "7.25" and row["x_pos"] == "3567"
+        assert row["warp_steps"] == "2"
+    with (run / "warp_steps.csv").open() as stream:
+        assert [int(row["warp_steps"]) for row in csv.DictReader(stream)] == [2, 3]
 
 
 def test_checkpoint_eval_preserves_training_rng(tmp_path):

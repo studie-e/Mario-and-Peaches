@@ -1,0 +1,20 @@
+{
+ "level": "4-2",
+ "checkpoint": "tmp/pdfs/hien-4-2-A-8192/checkpoints/step_000008192.pt",
+ "global_step": 8192,
+ "seed": 11002,
+ "episodes": 1,
+ "flag_rate": 0.0,
+ "x_pos": [
+  262
+ ],
+ "steps": [
+  36
+ ],
+ "noop_steps": [
+  23
+ ],
+ "mean_x_pos": 262.0,
+ "threshold": 0.8,
+ "solved": false
+}

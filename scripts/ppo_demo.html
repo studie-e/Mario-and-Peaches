@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hai đường đi trên 4-2 · Nhóm 10</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;margin:auto;padding:3vh 4vw;background:#f5f3eb;color:#182f38;max-width:1250px}
+h1{margin:0;font-size:clamp(24px,4vw,40px);letter-spacing:-.04em}p{margin:6px 0 18px}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select{font:inherit;border:1px solid #bfcac9;color:inherit;background:white;border-radius:8px;padding:7px 12px;cursor:pointer}
+button:first-child{background:#163b45;color:white;min-width:95px}input{width:100%;accent-color:#146d83}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:12px 0}article{background:white;padding:14px 20px;border-radius:14px;border-top:5px solid #ae4318}
+article+article{border-color:#146d83}h2{font-size:18px;margin:0 0 8px}video{display:block;background:#101419;width:100%;height:clamp(180px,36vh,410px);image-rendering:pixelated}
+section{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;font-variant-numeric:tabular-nums}b{font-size:1.4em;display:block}small{color:#4f646b}
+@media(max-width:680px){main{gap:6px}article{padding:7px}section{font-size:12px}video{height:170px}h2{font-size:15px}}
+</style>
+<header>NHÓM 10 &nbsp; / &nbsp; PPO &nbsp; / &nbsp; 4-2</header>
+<h1>Đi xa hơn có giúp Mario thắng?</h1>
+<p>Hai lượt của cùng checkpoint 1M. Chọn luật thưởng để tính lại trên hành động đã ghi.</p>
+<nav><button id="go">Phát</button><button id="fork">Mốc 2.700</button><button id="pipe">Mốc 2.866</button><button id="end">Kết thúc</button>
+<select aria-label="Cách tính thưởng" id="arm"><option value="A">A · Bỏ bonus x</option><option selected value="B">B · Bonus x</option><option value="C">C · Giới hạn ở 3.161</option></select></nav>
+<input id="seek" aria-label="Bước từ mốc 2.700" type="range" min="-266" max="243" value="0">
+<main><article><h2>Lượt 2 · Đường warp</h2><video muted playsinline preload="auto" src="episode-2.mp4"></video><section></section><small></small></article>
+<article><h2>Lượt 21 · Đường lấy cờ</h2><video muted playsinline preload="auto" src="episode-21.mp4"></video><section></section><small></small></article></main>
+<p>Mốc chung là bước đầu đạt x ≥ 2.700. Hai video chạy ở ½ tốc độ và giữ hình khi kết thúc. Lượt 2 dừng ở bước 510 theo luật cắt kẹt khi train. Lượt đánh giá đầy đủ dài 2.000 bước.</p>
+<p>G là tổng thưởng từ mốc chung với γ = 0,99. Các số liệu được tính trước chuẩn hóa và chưa cộng dự báo của critic khi cắt.</p>
+<script>
+const data=__DATA__;
+const videos=[...document.querySelectorAll('video')], anchors=[267,279];
+const slider=document.querySelector('#seek'), select=document.querySelector('#arm'), play=document.querySelector('#go');
+let offsets=[0,0], running=false;
+function render(jump=false){
+ videos.forEach((v,i)=>{
+  const rows=data[select.value][i], t=Math.min(rows.length,Math.max(1,anchors[i]+Number(slider.value)+offsets[i]));
+  const [x,f,r,g,p,b,s]=rows[t-1];
+  if(jump && v.readyState) v.currentTime=Math.min(v.duration-.015,(t*4-1)/60);
+  v.nextElementSibling.innerHTML=[['Bước',t],['x',x],['Cờ',f],['Tổng',r.toFixed(2)],['G',t<anchors[i]?'—':g.toFixed(2)]].map(([k,val])=>'<div>'+k+'<b>'+val+'</b></div>').join('');
+  v.parentElement.querySelector('small').textContent='Bước hiện tại · Tiến độ +'+p.toFixed(2)+' · Cờ +'+b+' · Phạt '+s.toFixed(2);
+ });
+}
+function stop(){running=false;videos.forEach(v=>v.pause());play.textContent='Phát'}
+function set(t,shift=0){stop();offsets=[0,shift];slider.value=t;render(true)}
+function tick(){
+ if(!running)return;
+ slider.value=Math.floor(videos[0].currentTime*15+.3)-anchors[0];
+ render();
+ if(videos[0].ended){set(243);return}
+ requestAnimationFrame(tick)
+}
+play.onclick=async()=>{
+ if(running){stop();return}
+ if(+slider.value===243)set(-266);
+ running=true;play.textContent='Dừng';
+ try{await Promise.all(videos.map((v,i)=>{v.playbackRate=.5;if(anchors[i]+Number(slider.value)+offsets[i]<data[select.value][i].length)return v.play()}));tick()}
+ catch(e){stop();play.textContent='Thử lại'}
+};
+slider.oninput=()=>set(slider.value);select.onchange=()=>render();
+document.querySelector('#fork').onclick=()=>set(0);
+document.querySelector('#pipe').onclick=()=>set(15,-1);
+document.querySelector('#end').onclick=()=>set(243);
+videos.forEach(v=>v.onloadedmetadata=()=>render(true));render(true);
+</script></html>
