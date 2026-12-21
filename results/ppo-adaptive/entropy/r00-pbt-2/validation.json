@@ -1,0 +1,20 @@
+{
+ "level": "4-2",
+ "checkpoint": "results/ppo-adaptive/entropy/r00-pbt-2/checkpoints/step_000503936.pt",
+ "global_step": 503936,
+ "seed": 8101,
+ "episodes": 1,
+ "flag_rate": 1.0,
+ "x_pos": [
+  3161
+ ],
+ "steps": [
+  390
+ ],
+ "noop_steps": [
+  16
+ ],
+ "mean_x_pos": 3161.0,
+ "threshold": 0.8,
+ "solved": true
+}

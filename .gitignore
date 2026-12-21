@@ -5,6 +5,12 @@ __pycache__/
 .venv/
 .pytest_cache/
 tmp/pdfs/
+results/ppo-adaptive/**/*.pt
+results/ppo-adaptive/**/parts/
+results/ppo-adaptive/**/queue.lock
+results/ppo-adaptive/**/*.tmp
+results/ppo-adaptive/hien/
+results/ppo-adaptive/**/*.zip
 results/ppo-team-*/frozen/
 results/ppo-team-*/*.pt
 results/ppo-team-*/**/checkpoints/

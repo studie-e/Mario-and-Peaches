@@ -1,0 +1,19 @@
+{
+  "source": "results/ppo-team-20261220/4-2-C-s11/checkpoints/step_000503808.pt",
+  "sha256": "d309de4e96abd1571d1db516cff1a1b58c1a04476bf9abc8d343078a70ca4ab1",
+  "initial": 503808,
+  "seed": 713,
+  "val_seed": 8101,
+  "episodes": 1,
+  "rounds": 4,
+  "arms": [
+    0.003,
+    0.01,
+    0.03
+  ],
+  "steps": 128,
+  "limit": 512,
+  "reset_env_each_segment": true,
+  "schedule": "lr=1e-5 constant",
+  "kind": "controller pilot"
+}

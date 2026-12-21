@@ -1,0 +1,303 @@
+{
+ "owner": "Cúc",
+ "base_commit": "2a6fb06",
+ "level": "4-2",
+ "actions": [
+  "thả nút",
+  "phải",
+  "phải+A",
+  "phải+B",
+  "phải+A+B",
+  "A",
+  "trái"
+ ],
+ "max_agent_steps": 3000,
+ "splits": {
+  "illustration": {
+   "cases": [
+    "B11-01",
+    "Chi-02",
+    "Chi-21"
+   ],
+   "use": "Ba ca đã chọn sau khi thử nhiều phương án. Không đưa vào tập xác nhận."
+  },
+  "discovery": {
+   "prefix_seeds": [
+    50000,
+    50999
+   ],
+   "checkpoints": [
+    "B11",
+    "C11",
+    "C33"
+   ],
+   "use": "Tìm giả thuyết, train mô hình dự đoán."
+  },
+  "validation": {
+   "prefix_seeds": [
+    60000,
+    60999
+   ],
+   "checkpoints": [
+    "B11",
+    "C11",
+    "C33"
+   ],
+   "use": "Chọn phương pháp và ngưỡng."
+  },
+  "final": {
+   "prefix_seeds": [
+    70000,
+    70999
+   ],
+   "checkpoints": [
+    "B11",
+    "C11",
+    "C33",
+    "B33"
+   ],
+   "holdout_checkpoint": "B33",
+   "use": "Chỉ mở một lần sau khi khóa mô hình dự đoán. B33 thắng 40/60 nên q còn biến thiên, và chưa dùng để phân tích phân nhánh hay chọn mô hình."
+  },
+  "unit": "Cả lượt gốc (checkpoint, prefix_seed) nằm trong đúng một tập."
+ },
+ "chi21": {
+  "state_id": "Chi-21",
+  "checkpoint": "Chi",
+  "episode": 21,
+  "step": 242,
+  "noops": 5,
+  "reference": "runs/4-2/chi/evaluation_100.json",
+  "expected_control": {
+   "flag": 1,
+   "steps": 422,
+   "end_x": 3161,
+   "proposed": 4
+  },
+  "seeds_select": [
+   4101,
+   4102,
+   4103,
+   4104,
+   4105,
+   4106,
+   4107,
+   4108,
+   4109,
+   4110
+  ],
+  "seeds_estimate": [
+   4111,
+   4112,
+   4113,
+   4114,
+   4115,
+   4116,
+   4117,
+   4118,
+   4119,
+   4120,
+   4121,
+   4122,
+   4123,
+   4124,
+   4125,
+   4126,
+   4127,
+   4128,
+   4129,
+   4130
+  ],
+  "morning_seeds": [
+   4101,
+   4102,
+   4103,
+   4104,
+   4105
+  ],
+  "contrast": {
+   "original": 4,
+   "replacement": 3,
+   "test": "McNemar chính xác hai phía trên cặp cùng seed"
+  },
+  "omnibus": "Cochran Q, p bằng hoán vị nhãn hành động trong từng seed, 20.000 lần, seed 0"
+ },
+ "validation_sample": {
+  "prefix_seeds": [
+   60000,
+   60001,
+   60002,
+   60003,
+   60004,
+   60005,
+   60006,
+   60007,
+   60008,
+   60009,
+   60010,
+   60011
+  ],
+  "checkpoint_order": [
+   "B11",
+   "C11",
+   "C33"
+  ],
+  "states_per_episode": 2,
+  "state_rule": "Với mỗi prefix_seed, rút x* ~ U(400,1700) và x* ~ U(1700,2900) bằng default_rng([prefix_seed, 1]). Lấy bước đầu tiên có x >= x*. Rút trước khi chạy lượt, không nhìn kết quả lượt. Không tới x* thì ghi not_reached, không rút lại.",
+  "x_ranges": [
+   [
+    400,
+    1700
+   ],
+   [
+    1700,
+    2900
+   ]
+  ],
+  "continuation_seeds": [
+   4201,
+   4202,
+   4203,
+   4204,
+   4205
+  ],
+  "limits": "24 trạng thái từ 12 lượt. Đủ kiểm đường chạy và ước lượng độ lớn, chưa đủ kết luận về dự đoán."
+ },
+ "metrics": {
+  "H": "-sum pi ln pi, 0 ln 0 = 0",
+  "D": "max q - min q (ước lượng cắm thẳng, thiên cao khi ít lần lặp)",
+  "R": "max q - sum pi q (ước lượng cắm thẳng, thiên cao khi ít lần lặp)",
+  "R_split": "Chọn hành động tốt nhất trên seeds_select, đo chênh lệch trên seeds_estimate. Có thể âm.",
+  "R_cv": "Bỏ từng seed ra để đo, chọn hành động trên các seed còn lại, lấy trung bình. Có thể âm.",
+  "ties": "Hòa thì lấy trung bình đều các hành động đồng hạng.",
+  "q_interval": "Wilson 95%",
+  "state_interval": "Bootstrap ghép cặp theo seed tiếp diễn, 10.000 lần, seed 0",
+  "population_interval": "Bootstrap theo lượt gốc, 10.000 lần, seed 0",
+  "important_state": "D >= 0.5",
+  "min_sets_to_rank": 10
+ },
+ "validity": {
+  "key": [
+   "state_id",
+   "continuation_seed",
+   "action"
+  ],
+  "rules": [
+   "Đủ bảy hành động trên cùng seed",
+   "Cùng obs_hash với states.csv",
+   "stop_reason khác interrupted",
+   "Bản trùng y hệt giữ một dòng. Bản trùng mâu thuẫn loại cả bộ."
+  ],
+  "stop": [
+   "Lượt đối chứng không khớp bản ghi thì dừng ca đó, không đổi seed.",
+   "Chỉ so bộ đủ bảy hành động. Báo số bộ thiếu và lý do."
+  ]
+ },
+ "search": {
+  "base_config": "results/ppo-team-20261220/configs/4-2-B-s11.yaml",
+  "source_checkpoint": "best_models/1-4/selected-20261204/checkpoint.pt",
+  "space": {
+   "algo.lr": [
+    5e-05,
+    0.0005
+   ],
+   "algo.ent_coef": [
+    0.003,
+    0.03
+   ],
+   "scale": "log"
+  },
+  "baseline": {
+   "algo.lr": 0.00025,
+   "algo.ent_coef": 0.01
+  },
+  "trial_steps": 602112,
+  "budget_reason": "Trong 9 bản cũ, tỷ lệ cờ train gần 0 tới khoảng 500.000 bước. Ngắn hơn thì mục tiêu phẳng.",
+  "n_init": 5,
+  "n_adaptive": 5,
+  "arms": "Hai nhánh dùng chung 5 điểm khởi đầu. Mỗi nhánh thêm 5 lượt, tổng 10 lượt mỗi nhánh.",
+  "train_seeds": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1008,
+   1009
+  ],
+  "train_seed_rule": "Lượt thứ j của hai nhánh dùng cùng seed train 1000+j.",
+  "validation": {
+   "seeds": [
+    8101,
+    8102
+   ],
+   "episodes": 20
+  },
+  "objective": "Tổng cờ / 40 trên hai seed validation, bộ chấm gốc, không shaping.",
+  "surrogate": "Gaussian Process Matern 5/2 trên (ln lr, ln beta), nhiễu ước lượng bằng hợp lý biên, sàn 0.05",
+  "acquisition": "Expected Improvement trên lưới 41 x 41, mốc là trung bình hậu nghiệm lớn nhất tại điểm đã thử",
+  "recommend": "Điểm đã thử có trung bình hậu nghiệm lớn nhất, cùng quy tắc cho cả hai nhánh",
+  "random_seed": 20261222,
+  "flag_bonus_check": {
+   "values": [
+    5,
+    30
+   ],
+   "train_seed": 1000,
+   "note": "Tùy chọn, tách riêng, so với lượt khởi đầu số 0 (thưởng cờ 10)."
+  }
+ },
+ "final_eval": {
+  "arms": [
+   "baseline",
+   "bayes",
+   "random"
+  ],
+  "train_seeds": [
+   201,
+   202,
+   203
+  ],
+  "train_steps": 1003520,
+  "eval_seeds": [
+   9001,
+   9002,
+   9003
+  ],
+  "episodes": 20,
+  "checkpoint_rule": "Chỉ chấm checkpoint cuối. Giữ mọi bản thất bại trong bảng.",
+  "comparison": "Chênh lệch ghép cặp theo seed train. Với 3 cặp, p hai phía nhỏ nhất của phép đảo dấu là 0,25, nên báo từng cặp, không tuyên bố có ý nghĩa thống kê."
+ },
+ "cost": "Bảng chính cộng bước train, phát lại tiền tố, phân nhánh và validation. Chấm cuối ghi riêng.",
+ "locked_at": "2026-12-22T00:04:38+07:00",
+ "head": "2a6fb0675cccae930b63f2d4b83f4d4105eae758",
+ "packages": {
+  "torch": "2.15.0+cpu",
+  "gymnasium": "1.4.0",
+  "mo-gymnasium": "1.3.2",
+  "numpy": "1.26.4",
+  "nes-py": "8.2.1",
+  "opencv-python-headless": "4.11.0.86"
+ },
+ "checkpoint_sha256": {
+  "Chi": "3334aaa72a02b73a6fc025c45ca473056efbc73a95ec5ebab4a3cdb12213a977",
+  "B11": "ef337127b35b6cb5b2701f0f8a082d1136f6fe149e6ee65c1c64fd915b2dfe1b",
+  "C11": "187e1617f036036ede82db1f8c0e25962c1bfc2d711c4f240fa2b68bbc0f7530",
+  "C33": "3ab86f0ded7e7ba108fd0a6bfd2353d196a6abf0897d4cf12eca7f62ffafa325",
+  "B33": "b12cf4f5ff4336a631f3047c63fbf8c16e569d515b2391cfff0cd5879c8b9850"
+ },
+ "source_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+ "code_sha256_lf": {
+  "mario_ppo/__init__.py": "026264a1f9d12c94eafc2702758bbccb2c096141eab27e9bac07eb5249f5b5db",
+  "mario_ppo/env.py": "4da74be4046303053709b7e93e8633fc0d5b6b2015e36472a1ad97e86d24277f",
+  "mario_ppo/evaluate.py": "e2a118eb1b4b0e41fc6b0cf6793f8de9cd669a9790ef7783dfe9779aa2d3ea10",
+  "mario_ppo/model.py": "c6ad95dd68066ffeb9e1584ccfd31c2ac719bf82713b9684c0a83129e606027f",
+  "mario_ppo/ppo.py": "559c34d83c4662f2607c397177034c6cb049b83cf3f037952a4e57d0f17996ab",
+  "mario_ppo/train.py": "6f758ad1a82f6e9606ceddded5523342782cae64f0e9b25b2248da7b2b0a7377",
+  "mario_ppo/wrappers.py": "17c1e642474579c4be2417ff8038819280763cb6fa9f27c0cf633d51be4cc935",
+  "results/ppo-team-20261220/configs/4-2-B-s11.yaml": "80e34b6d7e7024fe314222e87ff280c5391f318519aabdc051f3a2123b35efe4"
+ }
+}

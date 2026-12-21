@@ -1,0 +1,15 @@
+{
+  "stage": "complete",
+  "total_train": 3584,
+  "total_validation": 11774,
+  "ucb_counts": [
+    2,
+    1,
+    1
+  ],
+  "ucb_gains": [
+    0.0,
+    0.0,
+    0.0
+  ]
+}

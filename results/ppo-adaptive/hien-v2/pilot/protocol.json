@@ -1,0 +1,47 @@
+{
+  "protocol": {
+    "keys": [
+      "B11-6201",
+      "C11-6201",
+      "C33-6201",
+      "B22-6201",
+      "B11-6202",
+      "C11-6202",
+      "C33-6202",
+      "B22-6202",
+      "B11-6203",
+      "C11-6203",
+      "C33-6203",
+      "B22-6203"
+    ],
+    "seeds": [
+      4101,
+      4102,
+      4103,
+      4104,
+      4105
+    ],
+    "encoder": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "mode": "pilot",
+    "torch": "2.15.0+cpu",
+    "checkpoints": {
+      "B11": "ef337127b35b6cb5b2701f0f8a082d1136f6fe149e6ee65c1c64fd915b2dfe1b",
+      "C11": "187e1617f036036ede82db1f8c0e25962c1bfc2d711c4f240fa2b68bbc0f7530",
+      "C33": "3ab86f0ded7e7ba108fd0a6bfd2353d196a6abf0897d4cf12eca7f62ffafa325",
+      "B22": "acc6baa170ffc4e5c69dbcd218bc271f66e84eb9c7cd424fa65c79bae35e3e62"
+    },
+    "script": "db1c07a268285570b19e3197ba759d85f2fdd04ebf1eb163004aa80d4c85b47d",
+    "selection": "first x >= 1900 and 2400; retain incomplete episodes"
+  },
+  "command": [
+    "/mnt/d/hien/Dai hoc/Nam 3/RL/Mario-and-Peaches/scripts/branch_42.py",
+    "--root",
+    "results/ppo-adaptive/hien-v2",
+    "--mode",
+    "both",
+    "--workers",
+    "7"
+  ],
+  "workers": 7,
+  "commit": "2a6fb0675cccae930b63f2d4b83f4d4105eae758"
+}

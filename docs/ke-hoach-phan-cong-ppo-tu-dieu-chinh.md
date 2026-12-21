@@ -142,16 +142,34 @@ Bộ điều khiển chỉ đọc dữ liệu đã có như tỷ lệ cờ, entr
 |---|---|---|
 | 0 | Sáng 22/12 | Demo chạy được, có số liệu gốc và nêu rõ số bộ bảy hành động đã hoàn tất |
 | 1 | 1–2 buổi tiếp | Có thể tái hiện nhánh gốc và ước lượng chi phí. Thử trước 12 lượt mới × 2 trạng thái × 7 nút × 5 lần = 840 nhánh. Mẫu này chủ yếu dùng kiểm đường chạy |
-| 2 | 1–3 buổi tùy tốc độ | Mở rộng theo cụm lượt. Mục tiêu ban đầu 100 lượt × 3 trạng thái × 7 nút × 5 lần = 10.500 nhánh, tăng lần lặp ở tập xác nhận. Có bảng dự đoán trên lượt giữ riêng |
+| 2 | 1–3 buổi tùy tốc độ | Chốt 100 lượt gốc, mỗi lượt tối đa 2 trạng thái. Giới hạn 9.800 nhánh theo mục 6.1. Báo riêng kết quả trên B33 |
 | 3 | Sau khi có dữ liệu vòng 2 | Chạy thử 8.192 bước từng cấu hình, đối chiếu PPO gốc. Sau đó so β học được, β cố định và các đối chứng. Làm phân tích neuron, ghép mạng song song |
 | 4 | Khi đã đo được chi phí vòng 3 | So loss phụ, bandit, tìm kiếm Bayes và PBT. Thử meta-gradient và RL controller khi đủ lượt học độc lập. Mỗi phương pháp báo riêng chi phí tìm và chi phí chấm |
 | 5 | Sau khi khóa phương pháp | Lặp trên ít nhất ba seed train mới nếu ngân sách cho phép, đánh giá trên seed giữ riêng, công bố kết quả thuận và nghịch |
 
 **Ước tính để quyết định có đủ máy.** Giả sử mỗi máy xử lý 100–140 bước train/giây như mức tham khảo cũ, một bản 1.003.520 bước tốn 1,99–2,79 giờ máy. Năm cấu hình × ba seed train cần khoảng **30–42 giờ máy** chỉ riêng phần học. Chia đều trên ba máy tương đương khoảng 10–14 giờ thực trong điều kiện lý tưởng. Chưa gồm phân nhánh, chấm, tìm tham số và tải tệp. Tốc độ phân nhánh cần đo riêng.
 
-- Nếu mỗi nhánh mất trung bình 10 giây kể cả phát lại, 840 nhánh tốn khoảng 2 giờ 20 phút máy, 10.500 nhánh khoảng 29 giờ 10 phút máy. Đây là ví dụ tính ngân sách, chưa phải tốc độ đo.
+- Pilot ghi 315 nhánh sau 1.766 giây với 7 tiến trình trên máy Hiền. Nếu giữ được tốc độ này, 9.800 nhánh mới cần khoảng 15 giờ 16 phút trên một máy. Thời gian phụ thuộc mốc can thiệp, độ dài lượt và tải CPU. Ước tính chưa tính thời gian chờ khóa mô hình.
 - So hai cách theo dõi chi phí. Bảng chính cố định tổng bước môi trường gồm train, phân nhánh, phát lại và validation dùng để lựa chọn. Bảng phụ cố định số bước cập nhật PPO để tách lợi ích của dữ liệu thêm. Ghi riêng chi phí chấm cuối, thời gian và số CPU.
 - Nếu dự đoán không hơn entropy hay ngẫu nhiên trên tập giữ riêng, ghi nhận kết quả âm. Vẫn có thể thử cơ chế β(s) ở quy mô nhỏ để kiểm đường chạy. Chưa có lý do ưu tiên huấn luyện hàng triệu bước cho nó.
+
+### 6.1. Chốt mẫu cho mô hình dự đoán ngày 22/12/2026
+
+[Danh sách 100 lượt và các mốc x đã rút](../results/ppo-adaptive/cuc/predictor-splits-v1.csv) bổ sung số lượt cho [giao thức của Cúc](../results/ppo-adaptive/cuc/protocol.json). Đây là các lượt thu dữ liệu để Linh dự đoán trạng thái quan trọng. Ngân sách train và chấm PPO trong `final_eval` giữ nguyên.
+
+| Tập | Lượt gốc | Seed gốc | Phân bổ checkpoint | Seed tiếp diễn mỗi nút | Tối đa trạng thái | Tối đa nhánh |
+|---|---:|---|---|---|---:|---:|
+| Train (discovery) | 60 | 50000–50059 | B11, C11, C33 mỗi bản 20 lượt | 4301–4305 | 120 | 4.200 |
+| Validation | 12 | 60000–60011 | B11, C11, C33 mỗi bản 4 lượt | 4201–4205, bổ sung 4206–4210 | 24 | 1.680 |
+| Test (final) | 28 | 70000–70027 | B11, C11, C33, B33 mỗi bản 7 lượt | 4401–4410 | 56 | 3.920 |
+| **Tổng** | **100** | | | | **200** | **9.800** |
+
+**Lý do chia mẫu.** Giữ 12 lượt validation đã khóa. Dành 60 lượt cho train để mỗi checkpoint có 20 lượt. 28 lượt còn lại chia đều cho bốn checkpoint test. Tăng số lần lặp ở validation và test để đạt ngưỡng xếp hạng trong giao thức. Với 7 lượt B33, kết quả chuyển giao vẫn mang tính thăm dò.
+
+1. **Hiền** chạy nốt pilot 840 nhánh. Linh thử mã trên 18 trạng thái B11, C11, C33 và giữ riêng 6 trạng thái B22. Tách toàn bộ pilot và 105 nhánh minh họa khỏi 100 lượt mới.
+2. **Hiền** lấy lượt theo từng hàng CSV. Mỗi seed gắn với một checkpoint, luân phiên theo thứ tự bảng. Dùng hai mốc thực do `default_rng([prefix_seed, 1])` rút lần lượt trong [400, 1700) và [1700, 2900). Chọn lần đầu x ≥ mốc, ghi `not_reached` nếu không tới và không rút lại. Nếu cùng một bước vượt cả hai mốc thì chỉ tính một trạng thái. Giữ cả lượt trong cùng tập. Nếu trùng ảnh giữa các tập, giữ ảnh ở tập thu trước theo thứ tự train, validation, test và ghi rõ số mẫu bị loại ở tập sau.
+3. **Cúc** kiểm tra mỗi bộ có đủ 7 hành động cùng seed. Với validation, lưu riêng kết quả gốc 4201–4205 rồi chạy thêm 4206–4210 cho tất cả trạng thái đủ điều kiện, bất kể điểm. Chỉ xếp hạng khi đủ 10 bộ hợp lệ. Train dùng 5 bộ tạo nhãn thăm dò. Giữ ngưỡng D ≥ 0,5, tương ứng chênh ít nhất 3/5 khi train và 5/10 khi chấm. Báo thêm sai số dự đoán D liên tục vì độ phân giải hai tập khác nhau.
+4. **Linh** chỉ chuẩn hóa trên train, chọn mô hình bằng validation rồi khóa trọng số, bộ chuẩn hóa và quy tắc dự đoán. **Chi** kiểm tra kết quả khi tải mô hình. **Cúc** chỉ mở test một lần sau khi khóa, báo riêng 21 lượt từ ba checkpoint đã gặp và 7 lượt B33. Tính khoảng bất định theo lượt gốc. Nếu thiếu lớp hoặc ít mẫu, báo giới hạn và không chọn lại mô hình bằng kết quả test.
 
 ## 7. Cách làm việc chung
 

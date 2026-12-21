@@ -1,0 +1,36 @@
+{
+  "protocol": {
+    "keys": [
+      "B11-01",
+      "Chi-02",
+      "Chi-21"
+    ],
+    "seeds": [
+      4101,
+      4102,
+      4103,
+      4104,
+      4105
+    ],
+    "encoder": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "mode": "demo",
+    "torch": "2.15.0+cpu",
+    "checkpoints": {
+      "B11": "ef337127b35b6cb5b2701f0f8a082d1136f6fe149e6ee65c1c64fd915b2dfe1b",
+      "Chi": "3334aaa72a02b73a6fc025c45ca473056efbc73a95ec5ebab4a3cdb12213a977"
+    },
+    "script": "db1c07a268285570b19e3197ba759d85f2fdd04ebf1eb163004aa80d4c85b47d",
+    "selection": "fixed examples"
+  },
+  "command": [
+    "/mnt/d/hien/Dai hoc/Nam 3/RL/Mario-and-Peaches/scripts/branch_42.py",
+    "--root",
+    "results/ppo-adaptive/hien-v2",
+    "--mode",
+    "both",
+    "--workers",
+    "7"
+  ],
+  "workers": 7,
+  "commit": "2a6fb0675cccae930b63f2d4b83f4d4105eae758"
+}
