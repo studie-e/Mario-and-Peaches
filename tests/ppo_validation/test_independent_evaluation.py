@@ -15,27 +15,39 @@ def test_top_share_with_ties():
     assert top_share([1, 0, 0, 0, 0], [0] * 5) == pytest.approx(.2)
 
 
-def data(n=12):
-    metrics = [dict(state_id=f"s{i}", episode=f"e{i}", split="validation", D_cv=str(float(i % 3 == 0)), H=str(i / n)) for i in range(n)]
-    good = [dict(state_id=m["state_id"], split="validation", model="tốt", score=m["D_cv"]) for m in metrics]
+def data(n=12, split="validation"):
+    metrics = [dict(state_id=f"s{i}", episode=f"e{i}", split=split, D=str(float(i % 3 == 0)), D_cv="0", H=str(i / n),
+                    checkpoint="B33" if split == "test" and i % 4 == 3 else "B11") for i in range(n)]
+    good = [dict(state_id=m["state_id"], split=split, model="tốt", score=m["D"], predicted_D=m["D"]) for m in metrics]
     return metrics, good
 
 
 def test_model_is_compared_with_baselines_on_same_states():
     metrics, good = data()
-    rows = {r["model"]: r for r in evaluate(good, metrics, "validation", .5)}
-    assert rows["tốt"]["pr_auc"] == 1 and rows["hằng hoặc ngẫu nhiên"]["pr_auc"] == pytest.approx(1 / 3)
+    train = [dict(metrics[0], state_id="t", split="train", D="0.5")]
+    rows = {r["model"]: r for r in evaluate(good, metrics + train, "validation", .5, 50)}
+    constant = rows["hằng hoặc ngẫu nhiên"]
+    assert rows["tốt"]["pr_auc"] == 1 and constant["pr_auc"] == pytest.approx(1 / 3)
+    assert rows["tốt"]["mae_D"] == 0 and constant["mae_D"] == .5
     assert rows["tốt"]["conclusive"] == 1 and {"entropy cao", "entropy thấp"} <= set(rows)
 
 
-def test_missing_or_unknown_states_are_errors_and_small_data_is_flagged():
+def test_test_split_reports_unseen_checkpoint_separately():
+    metrics, good = data(28, "test")
+    rows = {r["group"]: r for r in evaluate(good, metrics, "test", .5, 50) if r["model"] == "tốt"}
+    assert {k: (r["episodes"], r["conclusive"]) for k, r in rows.items()} == {
+        "tất cả": (28, 1), "checkpoint đã gặp": (21, 1), "checkpoint chưa gặp": (7, 0)}
+
+
+def test_missing_states_are_errors_excluded_states_are_counted_and_small_data_is_flagged():
     metrics, good = data()
     with pytest.raises(ValueError, match="thiếu"):
-        evaluate(good[1:], metrics, "validation", .5)
-    with pytest.raises(ValueError, match="không có nhãn"):
-        evaluate(good, metrics[1:], "validation", .5)
+        evaluate(good[1:], metrics, "validation", .5, 50)
+    with pytest.raises(ValueError, match="thiếu"):
+        evaluate([dict(good[0], predicted_D="")] + good[1:], metrics, "validation", .5, 50)
+    assert evaluate(good, metrics[1:], "validation", .5, 50)[0]["unlabelled_predictions"] == 1
     few, scores = data(4)
-    assert evaluate(scores, few, "validation", .5)[0]["conclusive"] == 0
+    assert evaluate(scores, few, "validation", .5, 50)[0]["conclusive"] == 0
 
 
 def test_checkpoint_table_keeps_failures_and_pairs_by_train_seed():

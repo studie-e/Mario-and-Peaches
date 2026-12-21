@@ -1,28 +1,32 @@
-# Bổ sung giao thức cho tập train và test
+# Bổ sung giao thức cho mô hình dự đoán, bản 2
 
-Dành cho Hiền, Linh, Chi. Bản máy đọc là `protocol_supplement.json`, khóa ngày 22/12/2026. `protocol.json` giữ nguyên.
+Dành cho Hiền, Linh, Chi. Bản này làm theo [mục 6.1 của kế hoạch](../../docs/ke-hoach-phan-cong-ppo-tu-dieu-chinh.md) và thay bản 1 (commit `f46a8a7`). Bản máy đọc là
+`protocol_supplement.json`. `protocol.json` giữ nguyên.
 
-## 1. Bốn tập dữ liệu
+## 1. Dữ liệu
 
-| Tập | Lượt gốc | Checkpoint | Trạng thái | Seed tiếp diễn | Nhánh |
-|---|---|---|---:|---|---:|
-| **Train**, pilot của Hiền | 6201–6203 | B11, C11, C33 | tối đa 18 | 4101–4105 | tối đa 630 |
-| **Train**, đợt 0 | 50000–50023 | B11, C11, C33 | tối đa 48 | 4301–4305 | tối đa 1.680 |
-| **Validation** | 60000–60011 | B11, C11, C33 | tối đa 24 | 4201–4205 | tối đa 840 |
-| **Test** | 70000–70023 | B11, C11, C33, **B33** | tối đa 48 | 4401–4410 | tối đa 3.360 |
-| Kiểm tra ngoài | 6201–6203 | B22 | tối đa 6 | 4101–4105 | tối đa 210 |
+Checkpoint, seed và mốc x lấy thẳng từ [bảng 100 lượt](../ppo-adaptive/cuc/predictor-splits-v1.csv).
 
-- Chia theo **lượt gốc**. Hai trạng thái của một lượt luôn nằm cùng tập.
-- Lượt mới lấy hai vị trí x rút trước, trong 400–1.700 và 1.700–2.900. Không tới thì ghi `not_reached`, không rút lại. Pilot giữ quy tắc x = 1.900 và 2.400.
-- B22 báo riêng. Không gộp vào test, không dùng để chọn mô hình hay ngưỡng.
-- **Thêm train** khi lớp ít hơn có dưới 10 trạng thái, mỗi đợt 24 lượt, tối đa 4 đợt. Test không thêm lượt.
+| Tập | Lượt gốc | Seed gốc | Checkpoint | Seed tiếp diễn | Tối đa trạng thái | Tối đa nhánh |
+|---|---:|---|---|---|---:|---:|
+| Train | 60 | 50000–50059 | B11, C11, C33 | 4301–4305 | 120 | 4.200 |
+| Validation | 12 | 60000–60011 | B11, C11, C33 | 4201–4205, rồi 4206–4210 | 24 | 1.680 |
+| Test | 28 | 70000–70027 | B11, C11, C33, B33 | 4401–4410 | 56 | 3.920 |
 
-## 2. Nhãn "quan trọng"
+- **Trạng thái** là bước đầu tiên có x ≥ mốc. Không tới thì ghi `not_reached`. Một bước vượt cả hai mốc chỉ tính một trạng thái, trạng thái thứ hai ghi `same_step`.
+- **Validation** chạy đủ 4201–4205, lưu riêng `branches_original.csv`, rồi chạy 4206–4210 cho mọi trạng thái, bất kể điểm.
+- **Số bộ cần có** là 5 ở train, 10 ở validation và test. Trạng thái thiếu bộ không được chấm.
+- **Ảnh trùng giữa các tập** giữ ở tập thu trước: train, validation, test. Trạng thái bị loại nằm trong `excluded.csv`.
+- **Pilot và ba ca minh họa** tách khỏi 100 lượt. Linh dùng pilot để thử mã, B22 báo riêng.
 
-Nhãn chính là **D_cv ≥ 0,5**. Nhãn D ≥ 0,5 theo cách tính cũ vẫn được báo kèm.
+## 2. Nhãn
 
-D lấy mức cao nhất trừ mức thấp nhất trong bảy ước lượng nhiễu nên luôn thiên cao. D_cv chọn hành động tốt nhất và kém nhất trên các seed còn lại, rồi đo trên seed
-bị bỏ ra. Mô phỏng bảy hành động độc lập, đều thắng 50%, nên D thật bằng 0:
+Nhãn chính là **D ≥ 0,5**, tức chênh ít nhất 3/5 ở train và 5/10 ở validation, test. Hai mục được báo thêm:
+
+- **Sai số dự đoán D**, nếu `predictions.csv` có cột `predicted_D`.
+- **D_cv**, cách tính ít thiên cao hơn: chọn hành động tốt nhất và kém nhất trên các seed còn lại, rồi đo trên seed bị bỏ ra.
+
+D thiên cao khi ít lần lặp. Mô phỏng bảy hành động độc lập, đều thắng 50%, nên D thật bằng 0:
 
 | Số seed | Bị gán nhầm theo D | Bị gán nhầm theo D_cv |
 |---:|---:|---:|
@@ -33,15 +37,17 @@ bị bỏ ra. Mô phỏng bảy hành động độc lập, đều thắng 50%, 
 
 ## 3. Thứ tự làm việc
 
-1. **Hiền** giao dần `states.csv`, `features.npz`, `branches.csv` của pilot và train.
-2. **Cúc** chạy `check_splits`, giao Linh `metrics.csv` kèm số nhãn từng tập.
-3. **Hiền** chạy nhánh test, chỉ giao Linh `states.csv` và `features.npz`. `branches.csv` của test giao riêng cho Cúc.
-4. **Linh** train trên train, chọn mô hình trên validation, đóng băng, giao SHA-256 và `predictions.csv` cho cả validation và test.
-5. **Cúc** mở nhãn test một lần rồi chấm. Báo riêng B11/C11/C33 và B33.
+1. Thu train và validation. **Cúc** chạy `check_splits`, giao Linh `metrics.csv` kèm số nhãn từng tập.
+2. Thu test. Chỉ giao Linh `states.csv` và `features.npz`. Cúc giữ `branches.csv`, không đưa lên repo công khai.
+3. **Linh** chuẩn hóa trên train, chọn mô hình bằng validation, khóa trọng số, bộ chuẩn hóa và quy tắc dự đoán, rồi giao SHA-256 và `predictions.csv`.
+4. **Chi** kiểm tra kết quả khi tải mô hình.
+5. **Cúc** mở nhãn test một lần rồi chấm. Báo riêng 21 lượt từ B11, C11, C33 và 7 lượt B33. Khoảng bất định tính theo lượt gốc.
 
-Đặc trưng lấy từ bộ mã hóa chung (checkpoint 1-4). Mã của Cúc và pilot của Hiền cho cùng đặc trưng ở Chi-21, lệch dưới 10⁻⁶. Chuẩn hóa chỉ dùng thống kê train.
+`predictions.csv` cần cột `state_id, split, model, score`. Cột `predicted_D` là tùy chọn.
 
-## 4. Khi nào phải ghi "thiếu dữ liệu"
+## 4. Khi nào ghi "thiếu dữ liệu"
+
+Mục 6.1 không đặt con số. Cúc dùng mức dưới đây khi viết báo cáo, không dùng để thêm lượt.
 
 | Tập | Tối thiểu mỗi lớp | Điều kiện khác |
 |---|---:|---|
@@ -49,21 +55,35 @@ bị bỏ ra. Mô phỏng bảy hành động độc lập, đều thắng 50%, 
 | Validation | 3 trạng thái | |
 | Test | 5 trạng thái | ít nhất 10 lượt gốc |
 
-Cùng ảnh xuất hiện ở hai tập thì giữ ở test, rồi validation, rồi train. Tập còn lại bỏ trạng thái đó và ghi lý do.
+B33 chỉ có 7 lượt nên kết quả riêng của B33 luôn mang tính thăm dò.
 
-## 5. Những gì đã xem trước khi khóa
+## 5. Đã xem gì trước khi khóa
 
-Ba ca minh họa, 12 seed của Chi-21 và bốn bộ một seed trong báo cáo pilot của Hiền. Chưa xem kết quả nào của các lượt 50000, 60000, 70000.
+Ba ca minh họa, 12 seed của Chi-21 và toàn bộ 840 nhánh pilot. Chưa xem kết quả nào của các lượt 50000, 60000, 70000.
 
-## 6. Lệnh
+## 6. Khác bản 1
+
+| | Bản 1 | Bản 2 |
+|---|---|---|
+| Pilot | B11, C11, C33 vào train | Chỉ để thử mã |
+| Train | 24 lượt mỗi đợt, tối đa 4 đợt | 60 lượt, cố định |
+| Validation | 5 seed | 10 seed |
+| Test | 24 lượt | 28 lượt |
+| Nhãn chính | D_cv ≥ 0,5 | D ≥ 0,5 |
+| Ảnh trùng | Giữ ở test trước | Giữ ở train trước |
+| Mốc x | Rút lại trong mã, **khác bảng của nhóm** | Đọc từ bảng |
+
+Output của notebook train, validation, test sinh trước bản 2 lấy sai mốc x nên không dùng được. Mã mới từ chối ghép các output đó.
+
+## 7. Lệnh
 
 ```bash
-python -m scripts.ppo_validation.seven_action_branches train --batch 0
+python -m scripts.ppo_validation.seven_action_branches train --part 1/3
 python -m scripts.ppo_validation.seven_action_branches validation
-python -m scripts.ppo_validation.seven_action_branches test
-python -m scripts.ppo_validation.check_splits --data <pilot> <train> <validation> --out <thư mục>
-python -m scripts.ppo_validation.check_splits --data <pilot> <train> <validation> <test> --out <thư mục> --open-test
+python -m scripts.ppo_validation.seven_action_branches test --part 1/2
+python -m scripts.ppo_validation.check_splits --data <các thư mục train và validation> --out <thư mục>
+python -m scripts.ppo_validation.check_splits --data <các thư mục train, validation, test> --out <thư mục> --open-test
 python -m scripts.ppo_validation.evaluate_predictions --predictions predictions.csv --metrics <thư mục>/metrics.csv --split test
 ```
 
-Ba lệnh đầu có notebook Kaggle sẵn: `wave1_branches_train`, `wave1_branches_validation`, `wave1_branches_test`. Không train, không cần Add Input.
+Notebook Kaggle tương ứng: `wave1_branches_train_part1` đến `part3`, `wave1_branches_validation`, `wave1_branches_test_part1` và `part2`. Không train, không cần Add Input.

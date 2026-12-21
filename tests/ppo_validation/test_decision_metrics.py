@@ -111,3 +111,8 @@ def test_cv_gap_is_not_inflated_by_noise():
     real = np.zeros((5, 7))
     real[:, 2] = 1
     assert m.cv_gap(real) == 1
+
+
+def test_label_threshold_survives_floating_point():
+    from scripts.ppo_validation.decision_metrics import is_important
+    assert .7 - .2 < .5 and is_important(.7 - .2, .5) and not is_important(.4, .5)

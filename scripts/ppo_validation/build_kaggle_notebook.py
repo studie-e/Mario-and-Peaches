@@ -11,7 +11,7 @@ OUT = Path("notebooks/ppo_validation")
 COMMIT = "2a6fb0675cccae930b63f2d4b83f4d4105eae758"
 PROTOCOL = ["scripts/ppo_validation/experiment_protocol.py", f"{DATA}/protocol.json"]
 SEARCH_FILES = [*PROTOCOL, "scripts/ppo_validation/bayesian_search.py"]
-BRANCH_FILES = [*PROTOCOL, f"{DATA}/protocol_supplement.json", "scripts/ppo_validation/train_test_sampling.py",
+BRANCH_FILES = [*PROTOCOL, f"{DATA}/protocol_supplement.json", "results/ppo-adaptive/cuc/predictor-splits-v1.csv", "scripts/ppo_validation/train_test_sampling.py",
                 "scripts/ppo_validation/seven_action_branches.py", "scripts/ppo_validation/decision_metrics.py"]
 SEARCH_PATHS = ["/best_models/1-4/selected-20261204/", "/results/ppo-team-20261220/configs/"]
 BRANCH_PATHS = ["/runs/4-2/chi/", *[f"/results/ppo-team-20261220/4-2-{a}/checkpoints/" for a in ("B-s11", "C-s11", "C-s33", "B-s33")],
@@ -55,8 +55,7 @@ git("sparse-checkout", "set", "--no-cone", "/mario_ppo/", "/scripts/", "/configs
 git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", COMMIT)
 git("checkout", "-q", "FETCH_HEAD")
 os.chdir(REPO_DIR)
-os.makedirs("scripts/ppo_validation", exist_ok=True)
-os.makedirs("@DATA@", exist_ok=True)
+@FOLDERS@
 print("Đã lấy mã tại", COMMIT[:7])
 '''
 
@@ -136,17 +135,19 @@ Lượt chưa xong khi hết giờ thì mở phiên mới của chính notebook 
     return dict(intro=intro, files=SEARCH_FILES, paths=SEARCH_PATHS, code=code)
 
 
-def branches(title, group, hours, note):
+def branches(title, group, hours, note, part=1, parts=1):
+    folder = group if parts == 1 else f"{group}_part{part}"
+    args = [group] if parts == 1 else [group, "--part", f"{part}/{parts}"]
     code = [f'''from pathlib import Path
 OUT = "/kaggle/working/branches"
 # Chạy tiếp nếu Add Input output của phiên trước.
-for old in Path("/kaggle/input").rglob("branches/{group}/branches.csv"):
-    shutil.copytree(old.parent, f"{{OUT}}/{group}", dirs_exist_ok=True)
+for old in Path("/kaggle/input").rglob("branches/{folder}/branches.csv"):
+    shutil.copytree(old.parent, f"{{OUT}}/{folder}", dirs_exist_ok=True)
 os.makedirs(OUT, exist_ok=True)
 for name in ("protocol.json", "protocol_supplement.json"):
     shutil.copy("{DATA}/" + name, OUT)
-run("scripts.ppo_validation.seven_action_branches", "{group}", "--root", OUT, "--workers", os.cpu_count())
-''', f'run("scripts.ppo_validation.decision_metrics", "--data", f"{{OUT}}/{group}", "--root", OUT)\n']
+run("scripts.ppo_validation.seven_action_branches", *{args!r}, "--root", OUT, "--workers", os.cpu_count())
+''', f'run("scripts.ppo_validation.decision_metrics", "--data", f"{{OUT}}/{folder}", "--root", OUT)\n']
     if group == "test":
         code = code[:1]  # nhãn test chỉ mở sau khi Linh đóng băng mô hình
     return dict(intro=f"# {title}\n\n**Không train** · Kaggle CPU · {hours}\n\n{note}\n\n{SETUP}",
@@ -160,16 +161,18 @@ NOTEBOOKS = {
         "Lượt 21 của Chi · bảy hành động × 30 seed", "chi21", "khoảng 1 giờ",
         "Phát lại tới bước 242, ép từng nút rồi để mạng chơi tiếp. 10 seed dùng để chọn hành động, 20 seed khác để đo."),
     "wave1_branches_validation": branches(
-        "Mẫu validation · 24 trạng thái × 7 hành động × 5 seed", "validation", "khoảng 3–4 giờ",
-        "Trạng thái chọn theo quy tắc khóa trước trên 12 lượt mới của B11, C11, C33. "
-        "Linh dùng tập này để chọn mô hình, không dùng để train."),
-    "wave1_branches_train": branches(
-        "Tập train · 48 trạng thái × 7 hành động × 5 seed", "train", "ước tính 3–6 giờ",
-        "Đợt đầu của bản bổ sung giao thức: 24 lượt mới của B11, C11, C33. Giao Linh cả `branches/train/`."),
-    "wave1_branches_test": branches(
-        "Tập test · 48 trạng thái × 7 hành động × 10 seed", "test", "ước tính 5–10 giờ",
-        "24 lượt mới của B11, C11, C33 và B33. Log không in số cờ. **Chỉ giao Linh `states.csv` và `features.npz`.** "
-        "Cúc giữ `branches.csv` tới khi nhận dự đoán đóng băng."),
+        "Validation · 12 lượt, tối đa 24 trạng thái × 7 hành động × 10 seed", "validation", "ước tính 6–8 giờ",
+        "Lượt và mốc x lấy từ bảng 100 lượt của nhóm. Chạy đủ seed 4201–4205, lưu riêng `branches_original.csv`, rồi chạy "
+        "4206–4210 cho mọi trạng thái. Linh dùng tập này để chọn mô hình, không dùng để train."),
+    **{f"wave1_branches_train_part{k}": branches(
+        f"Train, phần {k}/3 · 20 lượt, tối đa 40 trạng thái × 7 hành động × 5 seed", "train", "ước tính 2,5–5 giờ",
+        "Ba phần gộp lại là 60 lượt train của B11, C11, C33 trong bảng 100 lượt của nhóm. Chạy song song được. "
+        f"Giao Linh cả `branches/train_part{k}/`.", k, 3) for k in (1, 2, 3)},
+    **{f"wave1_branches_test_part{k}": branches(
+        f"Test, phần {k}/2 · 14 lượt, tối đa 28 trạng thái × 7 hành động × 10 seed", "test", "ước tính 3–6 giờ",
+        "Hai phần gộp lại là 28 lượt test của B11, C11, C33 và B33 trong bảng 100 lượt của nhóm. Log không in số cờ. "
+        "**Chỉ giao Linh `states.csv` và `features.npz`.** Cúc giữ `branches.csv` tới khi nhận dự đoán đóng băng.", k, 2)
+       for k in (1, 2)},
     "wave1_initial_points_0_1_2": search("Điểm khởi đầu 0, 1, 2", "Đợt 1", ["--stage", "init", "--only", 0, 1, 2],
                                          hours="khoảng 7 giờ", note=CHECK + " Điểm 0 là mốc B11."),
     "wave1_initial_points_3_4": search("Điểm khởi đầu 3, 4", "Đợt 1", ["--stage", "init", "--only", 3, 4],
@@ -203,7 +206,9 @@ def cell(kind, text):
 
 
 def build(spec):
-    fill = lambda t: t.replace("@COMMIT@", COMMIT).replace("@PATHS@", repr(spec["paths"])).replace("@DATA@", DATA)
+    folders = dict.fromkeys(Path(p).parent.as_posix() for p in spec["files"])
+    makedirs = "\n".join(f'os.makedirs("{f}", exist_ok=True)' for f in folders)
+    fill = lambda t: t.replace("@FOLDERS@", makedirs).replace("@COMMIT@", COMMIT).replace("@PATHS@", repr(spec["paths"])).replace("@DATA@", DATA)
     cells = [cell("markdown", spec["intro"]), cell("code", fill(CLONE))]
     cells += [cell("code", f"%%writefile {p}\n" + Path(p).read_text(encoding="utf-8")) for p in spec["files"]]
     cells += [cell("code", fill(c)) for c in [ENVIRONMENT, *spec["code"]]]

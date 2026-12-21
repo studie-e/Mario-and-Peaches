@@ -5,8 +5,8 @@ Thiết kế đối chứng, thống kê, tìm siêu tham số và chấm độc
 | Tệp | Chức năng |
 |---|---|
 | `experiment_protocol.py` | Seed, chia tập, ngưỡng, ngân sách. Ghi `protocol.json` một lần, không ghi đè |
-| `train_test_sampling.py` | Bản bổ sung: lượt, seed và nhãn cho train, test. Ghi `protocol_supplement.json` |
-| `check_splits.py` | Ghép dữ liệu nhiều người, bỏ ảnh trùng giữa các tập, đếm nhãn từng tập |
+| `train_test_sampling.py` | Đọc bảng 100 lượt của nhóm, khóa cách dùng theo mục 6.1 của kế hoạch. Ghi `protocol_supplement.json` |
+| `check_splits.py` | Ghép dữ liệu nhiều người, đối chiếu bảng 100 lượt, bỏ ảnh trùng giữa các tập, đếm nhãn từng tập |
 | `seven_action_branches.py` | Phát lại tới trạng thái cần xét, ép đủ bảy hành động, để mạng chơi tới hết |
 | `decision_metrics.py` | Loại dữ liệu hỏng, tính q, H, D, D_cv, R và khoảng bất định |
 | `plot_action_results.py` | Hình xác suất chọn nút cạnh tỷ lệ lấy cờ |
@@ -22,7 +22,9 @@ Các notebook cùng đợt chạy song song được. Đợt sau cần Add Input
 | Đợt | Notebook | Ước tính |
 |---|---|---:|
 | 1 | `wave1_branches_chi21` (không train) | 1 giờ |
-| 1 | `wave1_branches_train`, `wave1_branches_validation`, `wave1_branches_test` (không train) | 3–6, 3–4, 5–10 giờ |
+| 1 | `wave1_branches_train_part1`, `part2`, `part3` (không train) | 2,5–5 giờ mỗi cái |
+| 1 | `wave1_branches_validation` (không train) | 6–8 giờ |
+| 1 | `wave1_branches_test_part1`, `part2` (không train) | 3–6 giờ mỗi cái |
 | 1 | `wave1_initial_points_0_1_2`, `wave1_random_search_0_1_2` | 7 giờ mỗi cái |
 | 1 | `wave1_initial_points_3_4`, `wave1_random_search_3_4` | 5 giờ mỗi cái |
 | 2 | `wave2_bayesian_optimization` | 11 giờ |
@@ -32,7 +34,7 @@ Các notebook cùng đợt chạy song song được. Đợt sau cần Add Input
 
 Giờ train tính theo 77–93 bước/giây đo ở 14 bản cũ trên Kaggle. Giờ phân nhánh suy từ tốc độ trên laptop.
 Hết giờ thì chạy lại chính notebook đó với output cũ làm input, lượt đã xong được bỏ qua. Tải `bayesian-search/` và `branches/` về
-`results/ppo-validation/`.
+`results/ppo-validation/`. Giữ `branches.csv` của test ngoài repo tới khi Linh khóa mô hình.
 
 ## Xử lý kết quả
 
@@ -40,6 +42,7 @@ Hết giờ thì chạy lại chính notebook đó với output cũ làm input, 
 export PYTHONPATH=. OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python -m scripts.ppo_validation.decision_metrics --data <thư mục có states.csv và branches.csv>
 python -m scripts.ppo_validation.plot_action_results --data <thư mục đó> --state Chi-21
+python -m scripts.ppo_validation.check_splits --data <các thư mục train và validation> --out <thư mục>
 python -m scripts.ppo_validation.evaluate_predictions --predictions predictions.csv --metrics metrics.csv --split validation
 python -m scripts.ppo_validation.evaluate_checkpoints --runs runs.csv --out <thư mục> --baseline ppo-goc
 python -m pytest -q tests/ppo_validation

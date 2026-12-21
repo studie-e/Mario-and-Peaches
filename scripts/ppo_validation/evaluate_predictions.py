@@ -2,8 +2,9 @@
 
     python -m scripts.ppo_validation.evaluate_predictions --predictions predictions.csv --metrics metrics.csv
 
-`predictions.csv` của Linh cần cột state_id, split, model, score. Điểm cao nghĩa là quan trọng hơn.
-Nhãn thật là D_cv >= 0,5 trong `metrics.csv`, không lấy từ tệp dự đoán. Chỉ mở split `test` một lần.
+`predictions.csv` của Linh cần cột state_id, split, model, score. Điểm cao nghĩa là quan trọng hơn. Thêm cột predicted_D
+(0 đến 1) nếu muốn chấm sai số dự đoán D. Nhãn thật là D >= 0,5 trong `metrics.csv`, không lấy từ tệp dự đoán.
+Tương quan với D_cv được báo kèm. Chỉ mở split `test` một lần.
 """
 import argparse
 import json
@@ -11,10 +12,11 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.ppo_validation.decision_metrics import cluster_interval, read, spearman, write
-from scripts.ppo_validation.experiment_protocol import ROOT, load
+from scripts.ppo_validation.decision_metrics import cluster_interval, is_important, read, spearman, write
+from scripts.ppo_validation.experiment_protocol import PROTOCOL, ROOT, load
 
 MIN_EPISODES = 10
+UNSEEN = {PROTOCOL["splits"]["final"]["holdout_checkpoint"]}
 
 
 def average_precision(label, score):
@@ -40,43 +42,67 @@ def top_share(label, score, share=.2):
     return float((label[above].sum() + (k - above.sum()) * label[tied].mean()) / k)
 
 
-def evaluate(predictions, metrics, split, threshold):
-    truth = {m["state_id"]: m for m in metrics if m["split"] == split}
-    if not truth:
+def groups(truth):
+    """Ở test, báo riêng checkpoint đã gặp và B33 chưa gặp khi train."""
+    out = {"tất cả": truth}
+    unseen = {k: m for k, m in truth.items() if m["checkpoint"] in UNSEEN}
+    if unseen and len(unseen) < len(truth):
+        out["checkpoint đã gặp"] = {k: m for k, m in truth.items() if k not in unseen}
+        out["checkpoint chưa gặp"] = unseen
+    return out
+
+
+def evaluate(predictions, metrics, split, threshold, n_boot=2000):
+    everything = {m["state_id"]: m for m in metrics if m["split"] == split}
+    if not everything:
         raise ValueError(f"metrics.csv không có trạng thái thuộc split {split}")
-    models = {}
+    models, gaps, unlabelled = {}, {}, set()
     for row in predictions:
         if row["split"] != split:
             continue
-        if row["state_id"] not in truth:
-            raise ValueError(f"Dự đoán cho trạng thái không có nhãn: {row['state_id']}")
-        scores = models.setdefault(row["model"], {})
-        if row["state_id"] in scores:
-            raise ValueError(f"Trùng dự đoán {row['model']} {row['state_id']}")
-        scores[row["state_id"]] = float(row["score"])
-    # Các mốc phải vượt. Chọn ngẫu nhiên và dự đoán hằng có cùng kỳ vọng.
-    models = {"hằng hoặc ngẫu nhiên": dict.fromkeys(truth, 0.0),
-              "entropy cao": {k: float(m["H"]) for k, m in truth.items()},
-              "entropy thấp": {k: -float(m["H"]) for k, m in truth.items()}, **models}
-    important = [float(m["D_cv"]) >= threshold for m in truth.values()]
-    episodes = {m["episode"] for m in truth.values()}
-    enough = 0 < sum(important) < len(important) and len(episodes) >= MIN_EPISODES
-    rows = []
+        key, name = row["state_id"], row["model"]
+        if key not in everything:
+            unlabelled.add(key)  # đã bị loại vì trùng ảnh hoặc thiếu bộ, xem excluded.csv
+            continue
+        scores = models.setdefault(name, {})
+        if key in scores:
+            raise ValueError(f"Trùng dự đoán {name} {key}")
+        scores[key] = float(row["score"])
+        if row.get("predicted_D") not in (None, ""):
+            gaps.setdefault(name, {})[key] = float(row["predicted_D"])
     for name, scores in models.items():
-        if set(scores) != set(truth):
-            raise ValueError(f"{name} thiếu {len(set(truth) - set(scores))} trạng thái")
-        joined = [dict(episode=m["episode"], D=float(m["D_cv"]), label=float(m["D_cv"]) >= threshold, score=scores[k])
-                  for k, m in truth.items()]
-        row = dict(model=name, split=split, states=len(joined), episodes=len(episodes), important=sum(important),
-                   conclusive=int(enough))
-        for key, function in {
-            "pr_auc": lambda s: average_precision([r["label"] for r in s], [r["score"] for r in s]),
-            "top20": lambda s: top_share([r["label"] for r in s], [r["score"] for r in s]),
-            "spearman_D_cv": lambda s: spearman([r["score"] for r in s], [r["D"] for r in s]),
-        }.items():
-            row[key] = function(joined)
-            row[key + "_low"], row[key + "_high"] = cluster_interval(joined, function, 2000)
-        rows.append(row)
+        if set(scores) != set(everything) or len(gaps.get(name, scores)) != len(scores):
+            raise ValueError(f"{name} thiếu điểm hoặc predicted_D ở một số trạng thái, có {len(scores)}/{len(everything)}")
+    # Các mốc phải vượt. Chọn ngẫu nhiên và dự đoán hằng có cùng kỳ vọng.
+    constant = "hằng hoặc ngẫu nhiên"
+    models = {constant: dict.fromkeys(everything, 0.0),
+              "entropy cao": {k: float(m["H"]) for k, m in everything.items()},
+              "entropy thấp": {k: -float(m["H"]) for k, m in everything.items()}, **models}
+    train = [float(m["D"]) for m in metrics if m["split"] == "train"]
+    if train:
+        gaps[constant] = dict.fromkeys(everything, float(np.mean(train)))
+    rows = []
+    for group, truth in groups(everything).items():
+        important = [is_important(m["D"], threshold) for m in truth.values()]
+        episodes = {m["episode"] for m in truth.values()}
+        enough = 0 < sum(important) < len(important) and len(episodes) >= MIN_EPISODES
+        for name, scores in models.items():
+            joined = [dict(episode=m["episode"], D=float(m["D"]), D_cv=float(m["D_cv"]), score=scores[k],
+                           label=is_important(m["D"], threshold), guess=gaps.get(name, {}).get(k)) for k, m in truth.items()]
+            row = dict(model=name, split=split, group=group, states=len(joined), episodes=len(episodes),
+                       important=sum(important), conclusive=int(enough), unlabelled_predictions=len(unlabelled))
+            functions = {
+                "pr_auc": lambda s: average_precision([r["label"] for r in s], [r["score"] for r in s]),
+                "top20": lambda s: top_share([r["label"] for r in s], [r["score"] for r in s]),
+                "spearman_D": lambda s: spearman([r["score"] for r in s], [r["D"] for r in s]),
+                "spearman_D_cv": lambda s: spearman([r["score"] for r in s], [r["D_cv"] for r in s]),
+            }
+            if name in gaps:
+                functions["mae_D"] = lambda s: float(np.mean([abs(r["guess"] - r["D"]) for r in s]))
+            for key, function in functions.items():
+                row[key] = function(joined)
+                row[key + "_low"], row[key + "_high"] = cluster_interval(joined, function, n_boot)
+            rows.append(row)
     return rows
 
 
@@ -94,8 +120,8 @@ def main():
         raise FileExistsError(f"{out}: tập test chỉ mở một lần")
     write(out, rows)
     print(json.dumps(rows, indent=1, ensure_ascii=False))
-    if not rows[0]["conclusive"]:
-        print(f"THIẾU DỮ LIỆU: chỉ có một lớp hoặc ít hơn {MIN_EPISODES} lượt độc lập. Không kết luận mô hình nào hơn.")
+    for group in sorted({r["group"] for r in rows if not r["conclusive"]}):
+        print(f"THIẾU DỮ LIỆU ở nhóm {group}: chỉ có một lớp hoặc ít hơn {MIN_EPISODES} lượt độc lập. Không kết luận mô hình nào hơn.")
 
 
 if __name__ == "__main__":

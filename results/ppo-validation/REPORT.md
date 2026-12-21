@@ -51,12 +51,18 @@ ngược lại, McNemar p = 0,125. Lượt chạy dừng giữa chừng nên ch�
 | Việc | Đang chờ |
 |---|---|
 | Chi-21 đủ 30 seed, R tách nhóm seed | Notebook đợt 1 |
-| Đánh giá trên lượt mới | Pilot của Hiền, mới 28/840 nhánh và chưa bàn giao CSV |
+| Đánh giá trên lượt mới | Notebook train và validation theo bảng 100 lượt |
 | Bayesian Optimization và random search | Notebook đợt 1, 2 |
 | Chấm cuối trên seed train 201–203 | Notebook đợt 3 |
 | Chấm mô hình dự đoán, β(s) | Đầu ra của Linh và Chi |
 
-## 6. Cách dùng pilot của Hiền
+## 6. Pilot của Hiền
 
-Pilot giữ riêng B22, giao thức gốc giữ riêng B33. Bản bổ sung `PROTOCOL_SUPPLEMENT.md` đề xuất: B11, C11, C33 của pilot vào train, B22 báo riêng, B33 chỉ mở khi chấm test.
-Nhãn chính đổi sang D_cv ≥ 0,5. Theo cách này ba ca minh họa có D_cv lần lượt −0,11, 0,00 và 0,00. Cần Hiền, Linh và Chi xác nhận.
+Đủ 840/840 nhánh, 24 trạng thái, 5 seed. Không có nhánh hỏng hay trùng.
+
+| Nhóm | Trạng thái | D ≥ 0,5 | D_cv ≥ 0,5 |
+|---|---:|---:|---:|
+| B11, C11, C33 | 18 | 2 | 1 |
+| B22 | 6 | 2 | 2 |
+
+Pilot chỉ dùng để thử mã, không vào train, validation hay test. Cách chia 100 lượt mới và nhãn D ≥ 0,5 theo mục 6.1 của kế hoạch, xem `PROTOCOL_SUPPLEMENT.md`.

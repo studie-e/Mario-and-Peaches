@@ -72,6 +72,11 @@ def cv_gap(y):
     return float(np.mean(gaps))
 
 
+def is_important(gap, threshold):
+    """gap >= threshold, có bù sai số làm tròn. Ví dụ 0.7 - 0.2 < 0.5 trong số thực máy tính."""
+    return float(gap) >= threshold - 1e-9
+
+
 def bootstrap(y, function, n=N_BOOT, seed=0):
     """Lấy mẫu lại cả hàng seed để giữ tính ghép cặp giữa bảy hành động."""
     rng = np.random.default_rng(seed)
@@ -199,7 +204,8 @@ def cluster_interval(rows, function, n=N_BOOT, seed=0):
 
 def population(rows, threshold, n_boot=N_BOOT):
     summary = dict(states=len(rows), episodes=len({r["episode"] for r in rows}),
-                   important=sum(r["D_cv"] >= threshold for r in rows))
+                   important=sum(is_important(r["D"], threshold) for r in rows),
+                   important_by_D_cv=sum(is_important(r["D_cv"], threshold) for r in rows))
     questions = {
         "mean_D": lambda s: float(np.mean([r["D"] for r in s])),
         "mean_D_cv": lambda s: float(np.mean([r["D_cv"] for r in s])),
@@ -215,8 +221,8 @@ def population(rows, threshold, n_boot=N_BOOT):
     k = max(1, round(0.2 * len(rows)))
     order = sorted(rows, key=lambda r: r["H"])
     summary["top20"] = dict(k=k, base_rate=summary["important"] / len(rows),
-                            entropy_low=sum(r["D_cv"] >= threshold for r in order[:k]) / k,
-                            entropy_high=sum(r["D_cv"] >= threshold for r in order[-k:]) / k)
+                            entropy_low=sum(is_important(r["D"], threshold) for r in order[:k]) / k,
+                            entropy_high=sum(is_important(r["D"], threshold) for r in order[-k:]) / k)
     return summary
 
 
@@ -243,6 +249,7 @@ def analyse(data, plan):
     rows = []
     summary = dict(branches=len(branches), rejected=dict(Counter(r["reason"] for r in rejected)),
                    not_reached=[s["state_id"] for s in states if s.get("status") == "not_reached"],
+                   same_step=[s["state_id"] for s in states if s.get("status") == "same_step"],
                    stop_reasons=dict(Counter(b["stop_reason"] for b in branches)),
                    branch_steps=sum(int(b["steps_left_used"] or 0) for b in branches),
                    # Chi phí nếu phát lại tiền tố cho từng nhánh, và số bước tiền tố thực chạy (một lần mỗi bộ).
