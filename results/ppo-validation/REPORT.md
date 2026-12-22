@@ -80,17 +80,77 @@ và số cờ của cả 10 lượt khớp `protocol.json` và các tệp chấm
 - Hai lượt cao nhất đều có lr gần 4 × 10⁻⁴. Mỗi lượt chỉ có một seed train. init-3 có β gần bằng random-0, lr thấp hơn khoảng 30%, mà được 0/40.
   Vì vậy chưa tách được tác động của cấu hình khỏi seed train. Điểm cao nhất được chọn nên thiên cao. Kết luận nằm ở chấm cuối trên seed train 201–203.
 - 10 lượt tốn 20,2 giờ Kaggle CPU, 76–92 bước/giây.
+- Nhánh random chọn random-0 theo quy tắc đã khóa (trung bình hậu nghiệm lớn nhất trong các điểm đã thử). Baseline và random được chấm cuối
+  trong lúc Bayesian Optimization còn tìm, vì cấu hình hai nhánh này không phụ thuộc lượt bayes. Số bước, seed và bộ chấm không đổi.
 
-## 6. Chưa có kết quả
+## 6. Dự đoán trạng thái quan trọng trên 100 lượt mới
+
+Hiền chạy các notebook phân nhánh của Cúc (commit `fb5e7dd`). Cúc kiểm lại độc lập: cả ba tập khớp bảng 100 lượt, `metrics.csv` tính lại trùng
+bản của Hiền ở mọi ô, ảnh test trùng mã băm 55/55 với bản Linh dùng để dự đoán.
+
+| Tập | Lượt gốc | Trạng thái | Nhánh | Seed mỗi trạng thái | D ≥ 0,5 | Mốc không tới |
+|---|---:|---:|---:|---:|---:|---:|
+| Train | 59 | 116 | 4.060 | 5 | 14 | 4 |
+| Validation | 11 | 22 | 1.540 | 10 | 6 | 2 |
+| Test | 28 | 55 | 3.850 | 10 | 6 | 1 |
+
+Linh chọn MLP vì có PR-AUC validation cao nhất (0,574; entropy thấp 0,417), rồi khóa mô hình lúc 09:53 ngày 22/12. Tệp nhãn test được tạo lúc
+15:00. Trước khi mở, Cúc kiểm mã băm mô hình và dự đoán khớp `manifest.json`, dự đoán đủ 55 trạng thái. Test được mở và chấm một lần.
+
+| Nhóm test | Trạng thái (lượt) | D ≥ 0,5 | Chỉ số | Hằng | Entropy cao | Entropy thấp | **MLP** |
+|---|---:|---:|---|---:|---:|---:|---:|
+| Tất cả | 55 (28) | 6 | PR-AUC | 0,11 | 0,08 | 0,38 (0,08–0,74) | **0,29** (0,11–0,70) |
+| | | | Tỷ lệ quan trọng trong 20% điểm cao nhất | 0,11 | 0 | 0,18 (2/11) | **0,27** (3/11) |
+| | | | Spearman với D | – | −0,05 | 0,05 | **0,29** (−0,01–0,56) |
+| B11, C11, C33 đã gặp | 41 (21) | 3 | PR-AUC | 0,07 | 0,08 | 0,41 (0,04–1,00) | **0,34** (0,12–0,92) |
+| B33 chưa gặp | 14 (7) | 3 | PR-AUC | 0,21 | 0,17 | 0,70 (0,33–1,00) | **0,37** (0,07–1,00) |
+
+Ngoặc là khoảng bootstrap 95% lấy mẫu lại theo lượt gốc.
+
+- MLP xếp trạng thái quan trọng lên trên tốt hơn đoán hằng, nhưng cận dưới PR-AUC (0,11) chạm đúng mức đoán hằng.
+- MLP **không hơn rõ** quy tắc entropy thấp: kém hơn ở PR-AUC, nhỉnh hơn ở tỷ lệ trong 20% đầu và tương quan với D. Mọi khoảng chồng nhau.
+- PR-AUC của MLP giảm từ 0,57 ở validation xuống 0,29 ở test. Validation đã dùng để chọn mô hình nên điểm đó thiên cao.
+- B33 chỉ có 7 lượt, dưới ngưỡng 10 lượt độc lập của giao thức, nên **không kết luận** về chuyển giao sang checkpoint chưa gặp.
+- Kết luận: với 6 trạng thái quan trọng trong test, **chưa có bằng chứng predictor hữu ích hơn entropy**. Muốn kết luận cần thêm lượt test.
+
+Nhãn test và bảng chấm đầy đủ giữ ngoài Git, ở `test-PRIVATE/` (máy của Cúc). Công cụ ghi dấu đã mở test và từ chối chấm lại.
+
+## 7. Trả lời trước hai câu phản biện
+
+**"Có chọn ca đẹp không?"**
+
+- Ba ca minh họa B11-01, Chi-02, Chi-21 do người chọn sau khi xem phát lại. Vì vậy chúng chỉ để minh họa, không nằm trong train, validation hay test.
+- 100 lượt và mốc x được rút bằng seed cố định trong `predictor-splits-v1.csv`. Bảng này được khóa bằng SHA-256 trong `protocol_supplement.json`
+  trước khi chạy nhánh nào. Mốc không tới được thì ghi vào `excluded.csv`, không rút mốc thay thế.
+- Test chỉ mở một lần, sau khi mô hình được khóa. Cúc giữ nhãn, Linh chỉ thấy ảnh và đặc trưng.
+- Kết quả bất lợi được giữ nguyên trong báo cáo: Chi-21 có D = 0,30, dưới ngưỡng; MLP không hơn entropy thấp; 4/5 điểm khởi đầu được 0–1/40 cờ.
+- Seed validation 8101, 8102 dùng để chọn cấu hình. Seed chấm cuối 9001–9003 và seed train 201–203 chưa dùng ở bước chọn.
+
+**"Cải thiện có phải vì dùng thêm bước mô phỏng không?"**
+
+| Khoản | Baseline | Random search | Bayesian Optimization |
+|---|---:|---:|---:|
+| Train khi tìm cấu hình | 0 | 10 × 602.112 = 6.021.120 | 10 × 602.112 = 6.021.120 |
+| Bước chấm validation khi tìm | 0 | 328.616 | chờ đợt 2 |
+| Train chấm cuối, mỗi seed train | 1.003.520 | 1.003.520 | 1.003.520 |
+| Chấm cuối | 60 lượt × 3 seed train | như baseline | như baseline |
+
+- Ở vòng chấm cuối, ba nhánh có cùng số bước train, cùng seed train và cùng bộ chấm. So sánh này không lợi về bước mô phỏng.
+- Hai nhánh tìm kiếm tốn thêm khoảng 6 triệu bước để chọn cấu hình. Nếu chúng thắng baseline, phải báo kèm chi phí này. Hai nhánh tìm kiếm
+  dùng chung 5 điểm khởi đầu và có cùng ngân sách, nên so random với Bayesian Optimization là công bằng.
+- Với predictor, nhãn test tốn 3.850 nhánh, tức 3,58 triệu bước mô phỏng cho 55 trạng thái. Predictor chỉ đáng dùng nếu thay được phần chi phí
+  này, mà kết quả ở mục 6 chưa cho thấy điều đó.
+
+## 8. Chưa có kết quả
 
 | Việc | Đang chờ |
 |---|---|
-| Đánh giá trên lượt mới | Notebook train và validation theo bảng 100 lượt |
 | 5 lượt Bayesian Optimization | Notebook đợt 2 |
-| Chấm cuối trên seed train 201–203 | Notebook đợt 3 |
-| Chấm mô hình dự đoán, β(s) | Đầu ra của Linh và Chi |
+| Chấm cuối baseline và random, seed train 201–203 | Notebook đợt 3a, chạy song song với đợt 2 |
+| Chấm cuối Bayesian Optimization | Notebook đợt 3b, sau đợt 2 |
+| Chấm checkpoint β(s) của Chi | Checkpoint của Chi |
 
-## 7. Pilot của Hiền
+## 9. Pilot của Hiền
 
 Đủ 840/840 nhánh, 24 trạng thái, 5 seed. Không có nhánh hỏng hay trùng.
 

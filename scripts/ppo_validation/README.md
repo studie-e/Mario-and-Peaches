@@ -27,12 +27,15 @@ Các notebook cùng đợt chạy song song được. Đợt sau cần Add Input
 | 1 | `wave1_branches_test_part1`, `part2` (không train) | 3–6 giờ mỗi cái |
 | 1 | `wave1_initial_points_0_1_2`, `wave1_random_search_0_1_2` | 7 giờ mỗi cái |
 | 1 | `wave1_initial_points_3_4`, `wave1_random_search_3_4` | 5 giờ mỗi cái |
-| 2 | `wave2_bayesian_optimization` | 11 giờ |
-| 3 | `wave3_final_evaluation_seed201`, `202`, `203` | 10–12 giờ mỗi cái |
+| 2 | `wave2_bayesian_optimization`, cần 2 notebook `initial_points` | 11 giờ |
+| 3a, cùng lúc với đợt 2 | `wave3_baseline_random_seed201`, `202`, `203`, cần 4 notebook train đợt 1 | 7–8 giờ mỗi cái |
+| 3b, sau đợt 2 | `wave3_final_evaluation_seed201`, `202`, `203`, cần 4 notebook đợt 1, đợt 2 và 3a cùng seed | 4 giờ mỗi cái |
 | 4 | `wave4_report` | vài phút |
 | tùy chọn | `optional_flag_bonus` | 5 giờ |
 
 Giờ train tính theo 77–93 bước/giây đo ở 14 bản cũ trên Kaggle. Giờ phân nhánh suy từ tốc độ trên laptop.
+Bayesian Optimization phải chạy lần lượt nên đợt 2 không rút ngắn được. Baseline có cấu hình cố định, random chỉ
+cần init và random, nên đợt 3a chấm hai nhánh này trong lúc đợt 2 chạy. Đợt 3b chỉ còn nhánh bayes.
 Hết giờ thì chạy lại chính notebook đó với output cũ làm input, lượt đã xong được bỏ qua. Tải về theo đúng chỗ mã đọc:
 `bayesian-search/` của Kaggle vào `results/ppo-validation/bayes/`, `branches/<tập>/` vào `results/ppo-validation/<tập>/`.
 Giữ `branches.csv` của test ngoài repo tới khi Linh khóa mô hình.

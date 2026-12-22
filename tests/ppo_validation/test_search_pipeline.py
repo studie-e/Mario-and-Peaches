@@ -75,6 +75,31 @@ def test_parallel_shards_then_bayes_final_and_report(tmp_path, fake):
     assert len((tmp_path / "trials.csv").read_text(encoding="utf-8").splitlines()) == 1 + 15 + 9
 
 
+def test_final_baseline_and_random_run_while_bayes_searches(tmp_path, fake):
+    for stage in ("init", "random"):
+        assert search(tmp_path, stage)
+    seed = PROTOCOL["final_eval"]["train_seeds"][0]
+    with pytest.raises(ValueError, match="bayes 0/5"):
+        bo.final_stage(tmp_path, PROTOCOL, HOURS, seed, 1003520, 20)
+    assert bo.final_stage(tmp_path, PROTOCOL, HOURS, seed, 1003520, 20, ["baseline", "random"])
+    early = {p.name for p in (tmp_path / "trials").glob("final-*")}
+    assert early == {f"final-baseline-s{seed}", f"final-random-s{seed}"}
+    trained = sum(a[1] == "mario_ppo.train" for a in fake)
+
+    # Bayes cho cùng dữ liệu với random nên chọn đúng cấu hình random: phải dùng lại, không train thêm.
+    for j, c in enumerate(bo.random_configs(PROTOCOL["search"])):
+        src = tmp_path / "trials" / f"random-{j}" / "trial.json"
+        t = json.loads(src.read_text())
+        (tmp_path / "trials" / f"bayes-{j}").mkdir()
+        (tmp_path / "trials" / f"bayes-{j}" / "trial.json").write_text(json.dumps(dict(t, name=f"bayes-{j}", stage="bayes")))
+    assert bo.final_stage(tmp_path, PROTOCOL, HOURS, seed, 1003520, 20)
+    assert sum(a[1] == "mario_ppo.train" for a in fake) == trained
+    bayes = json.loads((tmp_path / "trials" / f"final-bayes-s{seed}" / "trial.json").read_text())
+    assert bayes["reused_from"] == f"final-random-s{seed}"
+    for arm in ("baseline", "random"):
+        assert "reused_from" not in json.loads((tmp_path / "trials" / f"final-{arm}-s{seed}" / "trial.json").read_text())
+
+
 def test_bayes_needs_all_initial_points_and_cannot_be_split(tmp_path, fake):
     search(tmp_path, "init", [0, 1])
     with pytest.raises(ValueError, match="cần đủ 5"):

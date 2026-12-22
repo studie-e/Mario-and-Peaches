@@ -18,6 +18,7 @@ results/ppo-validation/**/*.tmp
 results/ppo-validation/**/partial/
 # Nhãn test giữ kín tới khi Linh khóa mô hình
 results/ppo-validation/**/test_part*/
+*PRIVATE*
 results/ppo-team-*/frozen/
 results/ppo-team-*/*.pt
 results/ppo-team-*/**/checkpoints/

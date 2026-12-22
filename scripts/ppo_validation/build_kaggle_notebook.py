@@ -185,14 +185,24 @@ NOTEBOOKS = {
         "Bayesian Optimization, năm lượt lần lượt", "Đợt 2", ["--stage", "bayes"], INIT, "khoảng 11 giờ",
         "**Add Input:** output của hai notebook `wave1_initial_points_*`.\n\n" + CHECK
         + " Mỗi lượt cần kết quả lượt trước nên không chia nhỏ được."),
-    **{f"wave3_final_evaluation_seed{s}": search(
-        f"Chấm cuối, seed train {s}", "Đợt 3", ["--stage", "final", "--final-seed", s], INIT + RANDOM + BAYES,
-        "khoảng 10–12 giờ, có thể cần phiên thứ hai",
-        "**Add Input:** output của mọi notebook train đợt 1 và đợt 2.\n\nTrain lại mốc B11, cấu hình do Bayesian "
-        "Optimization chọn và cấu hình do random search chọn, mỗi bản 1.003.520 bước. Chấm 60 lượt trên seed chưa dùng.")
+    **{f"wave3_baseline_random_seed{s}": search(
+        f"Chấm cuối trước hai nhánh baseline và random, seed train {s}", "Đợt 3a, chạy cùng lúc với đợt 2",
+        ["--stage", "final", "--final-seed", s, "--arms", "baseline", "random"], INIT + RANDOM, "khoảng 7–8 giờ",
+        "**Add Input:** output của bốn notebook `wave1_initial_points_*` và `wave1_random_search_*`.\n\n"
+        "Cấu hình baseline cố định, cấu hình random chỉ phụ thuộc init và random, nên không phải chờ Bayesian "
+        "Optimization. Train mốc B11 và cấu hình random search chọn, mỗi bản 1.003.520 bước. Chấm 60 lượt trên seed chưa dùng.")
        for s in (201, 202, 203)},
-    "wave4_report": search("Gộp kết quả", "Đợt 4", ["--stage", "report"], INIT + RANDOM + BAYES, "vài phút",
-                           "**Add Input:** output của mọi notebook train."),
+    **{f"wave3_final_evaluation_seed{s}": search(
+        f"Chấm cuối nhánh Bayesian Optimization, seed train {s}", "Đợt 3b",
+        ["--stage", "final", "--final-seed", s], INIT + RANDOM + BAYES + [f"final-baseline-s{s}", f"final-random-s{s}"],
+        "khoảng 4 giờ",
+        f"**Add Input:** output của bốn notebook đợt 1, `wave2_bayesian_optimization` và `wave3_baseline_random_seed{s}`."
+        "\n\nBaseline và random đã chấm ở đợt 3a nên được bỏ qua. Train cấu hình do Bayesian Optimization chọn, "
+        "1.003.520 bước, chấm 60 lượt. Nếu nó trùng cấu hình nhánh khác thì dùng lại, không train.")
+       for s in (201, 202, 203)},
+    "wave4_report": search("Gộp kết quả", "Đợt 4", ["--stage", "report"],
+                           INIT + RANDOM + BAYES + [f"final-{a}-s{s}" for s in (201, 202, 203) for a in ("baseline", "bayes", "random")],
+                           "vài phút", "**Add Input:** output của mọi notebook train, gồm cả đợt 3a và 3b."),
     "optional_flag_bonus": search(
         "Kiểm riêng thưởng cờ 5 và 30", "Tùy chọn", ["--stage", "flag"], ["init-0"], "khoảng 5 giờ",
         "**Add Input:** output của `wave1_initial_points_0_1_2`.\n\nSo với lượt init-0 dùng thưởng cờ 10, cùng seed train. "
