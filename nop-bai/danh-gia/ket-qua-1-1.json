@@ -1,6 +1,6 @@
 {
  "level": "1-1",
- "checkpoint": "nop-bai/checkpoints/1-1.pt",
+ "checkpoint": "checkpoints/1-1.pt",
  "global_step": 3002368,
  "seed": 2026,
  "episodes": 20,

@@ -1,17 +1,23 @@
 {
   "1-1": {
-    "source": "best_models/1-1/checkpoint_3m.pt",
     "sha256": "090bac5d7b14ebc063f974408d4ee739ab7d65f76be3b9e76813a65385f1e8dd",
-    "run": "runs/1-1/cuc/gamma099-seed1-3m"
+    "source_in_repo": "best_models/1-1/checkpoint_3m.pt",
+    "run_in_repo": "runs/1-1/cuc/gamma099-seed1-3m",
+    "path": "checkpoints/1-1.pt",
+    "run": "runs/1-1"
   },
   "1-4": {
-    "source": "best_models/1-4/selected-20261204/checkpoint.pt",
     "sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
-    "run": "runs/1-4/chi"
+    "source_in_repo": "best_models/1-4/selected-20261204/checkpoint.pt",
+    "run_in_repo": "runs/1-4/chi",
+    "path": "checkpoints/1-4.pt",
+    "run": "runs/1-4"
   },
   "2-4": {
-    "source": "best_models/2-4/checkpoint_3m.pt",
     "sha256": "c9203741edcdea57a68d2d1b07832b8d71ba04e2fe9d49136aa86f775f568dac",
-    "run": "runs/2-4/hien-resume-seed1-3m-part2"
+    "source_in_repo": "best_models/2-4/checkpoint_3m.pt",
+    "run_in_repo": "runs/2-4/hien-resume-seed1-3m-part2",
+    "path": "checkpoints/2-4.pt",
+    "run": "runs/2-4"
   }
 }
