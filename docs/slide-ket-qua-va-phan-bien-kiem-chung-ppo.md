@@ -54,7 +54,7 @@ luôn thiên cao. Vì vậy cả ba cấu hình được train lại từ đầu
 | Hai mã viết riêng trùng 35/35 nhánh, chạy lại trên máy khác trùng 84/84 | Có cách nào đoán trạng thái quan trọng tốt hơn entropy |
 | Dữ liệu 100 lượt khớp bảng khóa trước, nhãn tính lại trùng 100% | MLP có chuyển sang checkpoint chưa gặp được không: B33 mới có 7 lượt |
 | Test mở một lần, sau khi mô hình đã khóa | Cấu hình tìm được có hơn mốc trên seed mới không: **[chờ]** |
-| Cách chấm vòng 3 của Chi khóa trước khi có kết quả | β(s) có hơn β cố định và β xáo không: **[chờ]** |
+| Cách chấm vòng 3 của Chi khóa trước khi có kết quả | β(s) có hơn β cố định và β xáo không: **không** — cả năm nhánh 0/180 ở validation 8201–8203 và 0/180 ở holdout 9001–9003 |
 
 *Mọi tỷ lệ thắng đều kèm mẫu số. Những kết quả bất lợi, như D = 0,30 ở Chi-21 hay MLP thua entropy, được giữ nguyên trong báo cáo.*
 
@@ -88,4 +88,4 @@ tìm với nhau là công bằng. Với predictor, nhãn test tốn 3,58 triệu
 | Vì sao entropy thấp lại đoán tốt? | Đây là quan sát, chưa phải giải thích. Một khả năng là chỗ mạng rất chắc chắn thường là chỗ một nút sai sẽ phải trả giá. Cần thử trên tập mới. |
 | Ba seed train ở vòng cuối có đủ không? | Đủ để thấy chiều chênh lệch, chưa đủ để nói có ý nghĩa thống kê. Với ba cặp, p hai phía nhỏ nhất là 0,25. Nhóm báo từng cặp. |
 | Seed 9001–9003 dùng cho cả hai thí nghiệm có sao không? | Không. Cả hai đều chỉ dùng chúng để chấm, không dùng để chọn cấu hình hay checkpoint. |
-| β(s) có tốt hơn β cố định không? | **[chờ]** Chi khóa giao thức trước, Cúc khóa cách chấm độc lập trước khi có kết quả. Phải hơn cả β xáo mới nói được là nhờ gắn β đúng trạng thái. |
+| β(s) có tốt hơn β cố định không? | **Không thấy hơn.** β(s), β cố định 0,01 và β xáo đều 0/180 trên cả hai bộ seed (8201–8203 và holdout 9001–9003). Chưa có bằng chứng β(s) tốt hơn, nên cũng chưa nói được là nhờ gắn β đúng trạng thái. |

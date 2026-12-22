@@ -20,4 +20,4 @@ Chi phí là 122.880 bước train và 48.830 bước validation. Kernel ghi nh�
 
 [Bảng kết quả và mã băm 15 checkpoint](official-results.json) · [45 log đánh giá](evaluation) · [Giao thức đã chạy](official-protocol.json) · [Kernel nguồn](https://www.kaggle.com/code/hiennguyen396/chi-official-r3-20261222).
 
-Để Cúc chấm độc lập, dùng nguyên 15 checkpoint cuối và kaggle-run.json tương ứng theo [giao thức holdout](../../ppo-validation/round3_holdout.json). Các seed 9001–9003 thuộc phép chấm do Cúc phụ trách.
+Cúc đã chấm độc lập 15 checkpoint cuối và kaggle-run.json tương ứng theo [giao thức holdout](../../ppo-validation/round3_holdout.json) trên seed 9001–9003: cả năm nhánh đều **0/180**, mọi chênh lệch `learned_beta` trừ đối chứng bằng 0 ở 3/3 seed train. Xem [RESULTS.md](../../ppo-validation/round3-holdout/RESULTS.md). Hai bộ seed 8201–8203 và 9001–9003 cùng cho 0 cờ.
