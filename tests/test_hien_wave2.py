@@ -94,6 +94,12 @@ def test_updates_match_official_and_keep_minibatch_alignment():
         torch.manual_seed(100)
         if mode == "base":
             ppo.ppo_update(model, opt, batch, cfg())
+        elif mode == "chi":
+            from mario_ppo.ppo_adaptive import adaptive_ppo_update
+
+            adaptive_ppo_update(
+                model, opt, batch, cfg(), u_predictor=lambda obs: obs[:, 0]
+            )
         else:
             b = expected if mode == "adaptive" else torch.full((16,), 0.01)
 
@@ -110,7 +116,9 @@ def test_updates_match_official_and_keep_minibatch_alignment():
 
     ref = run("base")
     assert torch.equal(ref, run("constant"))
-    assert not torch.equal(ref, run("adaptive"))
+    adaptive = run("adaptive")
+    assert not torch.equal(ref, adaptive)
+    assert torch.equal(adaptive, run("chi"))
 
 
 def test_checkpoint_plans_are_disjoint():

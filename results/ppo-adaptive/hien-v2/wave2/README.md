@@ -97,11 +97,19 @@ Trong 13 trạng thái quan trọng mới, 7 trạng thái có R dưới 0,0017.
 ## Việc nhóm có thể làm tiếp
 
 - **Cúc** chấm một lần dự đoán mù Wave 1 đã khóa. Với PPO, chốt trước các seed và cách tổng hợp kết quả trên tập giữ riêng.
-- **Chi** đối chiếu phần tích hợp chính với [pilot biệt lập](../../../../scripts/hien_beta_pilot.py) và [kiểm thử](../../../../tests/test_hien_wave2.py). Kiểm tra PPO khi tắt điều chỉnh, gradient của entropy và thứ tự β theo minibatch.
+- **Chi** chốt cách xáo và điểm xuất phát chung cho lần chạy chính thức. Kiểm tra lại đầu vào của predictor trong khi train với ảnh thật.
 - **Linh** giữ nguyên MLP đã khóa. Dùng A11, A33 để phân tích lỗi. Nếu dùng để chọn mô hình mới, cần tập độc lập khác để xác nhận.
 - **Hiền** cùng Chi đối chiếu nhiều seed validation đã chốt trước, cân bằng ngân sách và thêm β hằng gần 0,0069 nếu muốn tách tác động của mức entropy trung bình. Chưa tăng lên hàng triệu bước theo kết quả thăm dò này.
 
 ## Thử nghiệm PPO ghép cặp
+
+### Đối chiếu với bản tích hợp của Chi
+
+Sau khi ghép commit `20aa70d`, [kiểm thử trên một batch tổng hợp](../../../../tests/test_hien_wave2.py) xác nhận [pilot](../../../../scripts/hien_beta_pilot.py) và [bản của Chi](../../../../mario_ppo/ppo_adaptive.py) cho trọng số trùng khớp khi dùng cùng u(s), cùng thứ tự minibatch và cùng trạng thái Adam ban đầu. Phép thử này kiểm tra công thức và cập nhật, chưa xác nhận hai lượt train thực tế sẽ giống nhau.
+
+[Kế hoạch 5 cấu hình của Chi](../../chi-verify-20261222/adaptive-trial.json) bắt đầu từ mô hình chuyển giao 1-4 với Adam mới và xáo β trong từng minibatch. Pilot trên Kaggle tiếp tục C11 và xáo một lần trên toàn bộ đợt thu mẫu. Hai thí nghiệm cần báo riêng. Trong 9 lượt đã chạy, chưa có hai đối chứng β cao cố định và β cố định bằng trung bình trên tập train.
+
+### Thiết lập của pilot
 
 Mục tiêu là kiểm tra lợi ích gắn hệ số entropy với đúng trạng thái. Mỗi phiên dùng một seed train 711, 712 hoặc 713, chạy ba nhánh từ cùng trọng số C11 và trạng thái Adam tại bước 503.808. Bộ chuẩn hóa thưởng và giả lập khởi động lại giống nhau. Mỗi nhánh có 8.192 bước mới, 4 môi trường × 256 bước × 8 đợt, 4 epoch, 8 minibatch, 256 cập nhật, lr cố định 0,00001.
 
@@ -109,7 +117,7 @@ Mục tiêu là kiểm tra lợi ích gắn hệ số entropy với đúng trạ
 2. PPO thích ứng dùng β(s) = 0,003 + 0,027 × u(s), với CNN 1-4 và MLP đóng băng. Thành phần entropy bằng −mean[β(s)H(s)].
 3. Đối chứng xáo β giữa các trạng thái trong cùng đợt bằng bộ sinh riêng. Giữ β đi cùng mẫu khi chia minibatch. Kiểm tra cùng ảnh, hành động đầu vào và cùng phân bố β ở đợt đầu. Những đợt sau có thể khác vì chính sách thay đổi.
 
-Mỗi nhánh chấm 20 lượt seed 8102, tối đa 3.000 bước mỗi lượt với bộ chấm gốc. Báo riêng chi phí validation thực tế vì độ dài lượt khác nhau. Mỗi lần train là một đơn vị so sánh. Không gộp các lượt chấm thành nhiều seed train. So chênh lệch ghép cặp với cả hai đối chứng. Nếu validation lại bão hòa thì ghi nhận giới hạn. Chưa dùng seed chấm cuối 9001–9003, chưa đổi checkpoint nộp.
+Mỗi nhánh chấm 20 lượt seed 8102, tối đa 3.000 bước mỗi lượt với bộ chấm gốc. Báo riêng chi phí validation thực tế vì độ dài lượt khác nhau. Mỗi lần train là một đơn vị so sánh. Không gộp các lượt chấm thành nhiều seed train. So chênh lệch ghép cặp với cả hai đối chứng. Chưa dùng seed chấm cuối 9001–9003, chưa đổi checkpoint nộp.
 
 Nếu β(s) hơn β cố định nhưng không hơn β xáo, chưa đủ bằng chứng về lợi ích gắn β với **đúng trạng thái**. Trung bình β trên 116 trạng thái predictor train khoảng 0,00636, khác 0,01. Chỉ so với β cố định sẽ trộn hai tác động. Đây là phép thử ngắn trên cùng mô hình khởi đầu. Quyết định train dài cần kết quả test mù của Cúc và xác nhận tích hợp của Chi.
 
