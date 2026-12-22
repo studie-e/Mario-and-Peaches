@@ -6,28 +6,28 @@
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth,height=180pt,keepaspectratio]{figures/gamma-rut-gon.png}
-\caption{Bốn lượt train 3M, γ = 0,9 và 0,99, mỗi γ có seed train 1 và 2. Hai ô cho thấy tốc độ đạt cờ và mức tập trung của chính sách. Hình đầy đủ tám ô có trong gói nguồn. Các mốc bước lặp do resume của Cúc đã được gộp, giữ bản ghi cuối.}\label{fig:gamma}
+\includegraphics[width=\textwidth,height=232pt,keepaspectratio]{figures/gamma-six-metrics.png}
+\caption{Sáu chỉ số train 1-1: lợi tức, vị trí $x$, tỷ lệ chạm cờ, entropy, KL xấp xỉ và tỷ lệ cắt PPO. Mỗi $\gamma$ có hai seed train, ngân sách 3M bước. Lượt Cúc ($\gamma=0{,}99$, seed 1) được resume tại 1M; bản ghi trùng bước được gộp theo giá trị cuối.}\label{fig:gamma}
 \end{figure*}
 
-Hình~\ref{fig:gamma} cho thấy $\gamma=0{,}9$ tăng vị trí $x$ và tỷ lệ chạm cờ sớm hơn ở đầu quá trình học, còn cả bốn lượt đều gần trần ở khoảng 2,5--3M bước. Entropy giảm từ khoảng 1,94 xuống 0,62--0,76, thể hiện chính sách dần tập trung vào ít hành động hơn; KL xấp xỉ và tỷ lệ cắt PPO giảm gần 0 khi learning rate giảm tuyến tính về 0.
+Hình~\ref{fig:gamma} cho thấy hai lượt $\gamma=0{,}9$ tăng vị trí $x$ và tỷ lệ chạm cờ trong cửa sổ train sớm hơn, còn cả bốn lượt đều gần trần ở khoảng 2,5--3M bước. Entropy giảm từ khoảng 1,94 xuống 0,62--0,76; KL xấp xỉ và tỷ lệ cắt PPO giảm về cuối lịch learning rate. Đây là đường học mô tả, chưa phải bằng chứng về độ ổn định khi chấm trên seed mới.
 
-Lợi tức train trong các hình là tổng reward đã scalar hóa của một episode, tính trước bước chuẩn hóa reward; với các lượt có định hình phần thưởng, tổng này gồm cả thành phần shaping. Môi trường nhân độ dịch chuyển ngang với $5/150=1/30$, nên đi thêm khoảng 3.000 pixel đóng góp khoảng 100 đơn vị trước khi cộng các thành phần thời gian, chết, xu và hạ địch. Vị trí $x$ là tọa độ tuyệt đối; lượt chạm cờ ở 1-1 kết thúc tại $x=3.161$.
+Lợi tức train là tổng thưởng trước chuẩn hóa; ở lượt có shaping, nó gồm cả thưởng thêm. Vị trí $x$ là tọa độ tuyệt đối, cột cờ 1-1 ở $x=3.161$.
 
-Lượt của Cúc ($\gamma=0{,}99$, seed 1) được tiếp tục từ checkpoint 1.003.520 bước. Điểm rơi ngay sau mốc 1M phù hợp với việc cửa sổ thống kê episode bị khởi tạo lại: bản ghi đầu sau resume mới có 3 lượt, với lợi tức 39,23 và \code{flag_rate}=0; bản ghi kế tiếp đạt lợi tức 70,01 sau 23 lượt. Tuy nhiên, dữ liệu hiện có chưa loại trừ hoàn toàn ảnh hưởng của trạng thái optimizer và lịch learning rate sau khi tiếp tục huấn luyện.
+Lượt Cúc ($\gamma=0{,}99$, seed 1) resume tại 1.003.520 bước. Cửa sổ thống kê episode được đặt lại, còn ảnh hưởng của optimizer và lịch learning rate chưa được loại trừ; vì vậy không dùng đường cong này làm đối chứng nhân quả sạch.
 
 \par\noindent
-Trung bình trên 50 cập nhật cuối, lợi tức train của bốn lượt ($\gamma=0{,}9$ seed 1 và 2; $\gamma=0{,}99$ seed 1 và 2) lần lượt khoảng 101,68; 101,74; 102,22; 102,15, tức chênh nhau dưới 1\%. Tỷ lệ thắng tính từ cửa sổ train chỉ dùng để chẩn đoán vì môi trường train còn NOOP ngẫu nhiên và chuẩn hóa reward; so sánh cuối dùng phép chấm ở Mục~\ref{subsec:gamma}.
+Lợi tức trung bình của bốn lượt ở 50 cập nhật cuối chênh dưới 1\%. Tỷ lệ thắng trong cửa sổ train chỉ để chẩn đoán; kết quả chấm cuối ở Mục~\ref{subsec:gamma}.
 
 \par
 \subsection{Đường cong học của model 1-4 nộp}
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth,height=185pt,keepaspectratio]{figures/duong-cong-1-4-chi.png}
+\includegraphics[width=\textwidth,height=228pt,keepaspectratio]{figures/duong-cong-1-4-chi.png}
 \caption{Sáu chỉ số của model 1-4 được chọn: lợi tức train, vị trí $x$, tỷ lệ chạm cờ, entropy, KL xấp xỉ và tỷ lệ cắt PPO. Model được chuyển giao từ checkpoint 1-1, dùng seed train 2 và định hình phần thưởng trong 3.002.368 bước.}\label{fig:duong-cong-1-4}
 \end{figure*}
 
 Model 1-4 nộp hội tụ về chính sách chạm cờ ổn định trong cửa sổ train (Hình~\ref{fig:duong-cong-1-4}). Model đạt \code{flag_rate}=1,0 trong cửa sổ 100 episode cuối; tại bước 3.002.368, lợi tức trung bình là 104,58, vị trí $x$ trung bình là 2.251,8 và entropy là 0,538. KL xấp xỉ cùng tỷ lệ cắt PPO giảm gần 0 khi learning rate giảm về cuối lịch.
 
-Quanh 2M, entropy dao động (0,784 ở 1.998.848 bước và 0,818 ở 2.031.616) rồi giảm xuống 0,650 ở 2.228.224 bước. Trong khoảng này, tỷ lệ chạm cờ của cửa sổ train tăng từ 0,95 lên 1,00, còn learning rate giảm liên tục. Diễn biến phù hợp với việc chính sách tập trung dần vào ít hành động hơn; log chưa xác định hành động hay sự kiện riêng lẻ gây ra nhịp giảm. Lần chạy chưa ghi riêng tỷ lệ episode bị cắt bởi luật 150 bước không tiến, nên báo cáo không thể định lượng chỉ số này từ log hiện có.
+Quanh 2M bước, entropy dao động rồi giảm xuống 0,650 ở bước 2.228.224, trong khi tỷ lệ chạm cờ train tăng từ 0,95 lên 1,00. Log không chỉ ra hành động gây biến động này và không lưu riêng tỷ lệ lượt bị cắt sau 150 bước không tiến.

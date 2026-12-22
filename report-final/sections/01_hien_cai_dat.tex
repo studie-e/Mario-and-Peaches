@@ -8,7 +8,13 @@ Nhóm tự cài các khối cốt lõi của PPO để điều khiển Mario tr�
 
 Mạng \code{ActorCritic} chuẩn hóa ảnh đầu vào về $[0,1]$, đi qua thân CNN gồm ba lớp tích chập: 32 kênh ($8\times8$, stride 4), 64 kênh ($4\times4$, stride 2), 64 kênh ($3\times3$, stride 1), tiếp theo là lớp tuyến tính 512 nút (tất cả đều dùng ReLU và khởi tạo trực giao). Hai đầu ra tách biệt sinh logits cho 7 hành động (\code{gain=0,01} để chính sách ban đầu gần đều) và giá trị trạng thái $V(s)$ (\code{gain=1,0}); hành động được lấy mẫu từ phân phối \code{Categorical}.
 
-Ở bước ước lượng lợi thế, GAE (\code{compute_gae}) phân biệt rõ hai loại ranh giới lượt: khi \code{terminated=1} (chết hoặc chạm cờ), giá trị tương lai đặt bằng $0$; khi \code{truncated=1} (cắt lượt do hết bước hoặc không tiến), giá trị kế tiếp được bootstrap từ \code{final_values} của \code{info["final_obs"]}. Truy hồi lợi thế bị cắt ở cả hai ranh giới để tránh trộn lẫn dữ liệu giữa hai lượt. PPO tối thiểu hóa mất mát chính sách có cắt tỷ số $r_t(\theta)$ quanh $[1-\varepsilon, 1+\varepsilon]$, cộng $0{,}25 \times L^{\mathrm{VF}}$ và trừ $0{,}01 \times \mathcal{H}$ (entropy). Lợi thế được chuẩn hóa theo từng minibatch (chỉ đưa vào nhánh actor) và chuẩn gradient được cắt tại $0{,}5$.
+Nhóm dùng GAE~\cite{gae} với sai số TD $\delta_t=r_t+\gamma(1-\mathrm{term}_t)V(s_{t+1})-V(s_t)$ và truy hồi $\hat A_t=\delta_t+\gamma\lambda(1-\mathrm{done}_t)\hat A_{t+1}$. Ở lượt chết/chạm cờ, giá trị tương lai bằng 0; ở lượt bị cắt, $V(s_{t+1})$ lấy từ \code{final_obs}, nhưng truy hồi vẫn dừng tại biên lượt. Với $\rho_t=\pi_\theta(a_t\mid s_t)/\pi_{\rm old}(a_t\mid s_t)$, PPO~\cite{ppo} tối thiểu hóa
+\begin{equation}\label{eq:ppo-loss}
+L_\pi=-\mathbb E_t\!\left[\min\!\left(\rho_t\hat A_t,\,\mathrm{clip}(\rho_t,1-\varepsilon,1+\varepsilon)\hat A_t\right)\right].
+\end{equation}
+Loss tổng là $L_\pi+0{,}25L_V-0{,}01\mathcal H$; $\varepsilon=0{,}2$, lợi thế được chuẩn hóa từng minibatch và chuẩn gradient bị cắt ở 0,5.
+
+Mỗi cập nhật thu $N T=16\times256=4.096$ chuyển trạng thái rồi dùng 4 epoch, 8 minibatch mỗi epoch (32 bước tối ưu). Nếu $d=4\times84\times84$ là số giá trị ảnh và $P$ là số tham số, bộ nhớ rollout tăng theo $O(NTd+P)$; GAE tốn $O(NT)$, còn tính mạng và cập nhật tốn xấp xỉ $O((1+4)NT C_{\rm net})$ phép tính, với $C_{\rm net}$ là chi phí một lượt qua mạng. PPO là on-policy, tái dùng cùng rollout qua vài epoch; khác DQN~\cite{dqn} dùng replay để cập nhật off-policy và TRPO~\cite{trpo} dùng ràng buộc trust region. Nhóm chọn PPO vì clipped loss cho phép tối ưu bậc một; báo cáo không có đối chứng thực nghiệm trực tiếp với DQN hoặc TRPO.
 
 \subsection{Kết quả kiểm tra mã nguồn (bảy tệp kiểm tra cơ sở)}
 

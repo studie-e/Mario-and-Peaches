@@ -31,7 +31,7 @@ $\gamma=0{,}99$, seed 2 & 930k & 1.409k & 2.220k \\
 \end{tabularx}
 \par}\par\medskip
 
-Theo các mốc của cửa sổ train (Bảng~\ref{tab:gamma-moc}), $\gamma=0{,}9$ đạt cả ba ngưỡng sớm hơn trên cả hai seed, nên giả thuyết $\gamma=0{,}99$ cải thiện hiệu quả mẫu không được dữ liệu hỗ trợ. Ở phép chấm 20 lượt theo seed công khai 2026 (Bảng~\ref{tab:gamma-20}), hai lượt $\gamma=0{,}99$ đạt 20/20, còn hai lượt $\gamma=0{,}9$ đạt 19/20. Chênh lệch cuối nhỏ và chỉ dựa trên một seed đánh giá nên không đủ để kết luận $\gamma=0{,}99$ tổng quát tốt hơn. Nhóm chọn checkpoint Cúc làm nguồn vì đạt 20/20 và 100/100 theo giao thức đã dùng, không phải vì thí nghiệm đã chứng minh ưu thế nhân quả của $\gamma=0{,}99$.
+Theo cửa sổ train (Bảng~\ref{tab:gamma-moc}), hai lượt $\gamma=0{,}9$ đạt các ngưỡng sớm hơn, nhưng lượt $\gamma=0{,}99$ seed 1 đã resume nên cặp này không sạch để ước lượng tác động nhân quả của $\gamma$. Giả thuyết đặt ra là \emph{ổn định hơn ở cuối màn}, không phải hiệu quả mẫu. Trên 20 lượt chấm cùng seed 2026 (Bảng~\ref{tab:gamma-20}), hai lượt $\gamma=0{,}99$ đạt 20/20, hai lượt $\gamma=0{,}9$ đạt 19/20. Chênh lệch một lượt và chỉ một seed chấm chưa đủ để xác nhận hay bác bỏ giả thuyết ổn định; cần nhiều seed chấm và lượt train không bị resume. Nhóm chọn checkpoint Cúc làm nguồn vì đạt 20/20 và 100/100 theo giao thức đã dùng, không quy kết lựa chọn đó cho riêng $\gamma$.
 
 \subsection{Chuyển giao và từ đầu trên 1-4}\label{subsec:chuyen-giao-tu-dau}
 

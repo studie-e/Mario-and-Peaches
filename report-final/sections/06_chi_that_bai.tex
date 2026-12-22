@@ -4,9 +4,9 @@
 
 \subsection{Màn thưởng 1-4: cụm kết thúc thất bại và checkpoint được chọn}
 
-Phân bố vị trí cuối lượt của các checkpoint 1-4 (Hình~\ref{fig:vi-tri-ket-thuc}) cho thấy ba cụm thất bại: (1) kết thúc quanh $x\approx1.297\text{--}1.299$ và $x\approx1.591$; (2) kết thúc sát rìu ở $x=2.231\text{--}2.233$; và (3) các lượt rất dài dừng ở $x=2.266\text{--}2.270$. Việc gán cụm thứ nhất cho bẫy dung nham/thanh lửa và cụm thứ ba cho hành vi lưỡng lự dựa trên vị trí trong bản đồ và video thăm dò; riêng tọa độ $x$ không đủ để chứng minh nguyên nhân hành vi. Ở lần đánh giá 100 lượt của baseline 1M, 5/6 lượt thua thuộc cụm sát rìu sau 193--195 bước; Hình~\ref{fig:that-bai-1-4} minh họa một lượt như vậy.
+Trên 100 lượt đánh giá của baseline 1-4 ở bước 1M, 5/6 lượt thua kết thúc sát rìu tại $x=2.231\text{--}2.233$ sau 193--195 bước; Hình~\ref{fig:that-bai-1-4} cho thấy một lượt Mario va vào Bowser ngay trước rìu. Hình~\ref{fig:vi-tri-ket-thuc} chỉ tổng hợp vị trí cuối và không tách được các lượt kẹt rất dài ở $x=2.266\text{--}2.270$; nhóm không dùng hình này để suy ra nguyên nhân hành vi.
 
-Từ các quan sát trên, Chi bổ sung wrapper \code{CastleRewardShaping} chỉ trong môi trường train: thưởng $+10{,}0$ khi chạm rìu/cờ, thưởng $+0{,}01$ cho mỗi pixel tiến xa hơn, phạt đứng yên $-0{,}05$/bước sau 30 bước ân hạn và cắt lượt sau 150 bước không tiến. Hai luật phạt đứng yên và cắt lượt trực tiếp nhắm vào các lượt kẹt dài; thưởng chạm cờ làm tín hiệu hoàn thành bớt thưa, còn thưởng theo $x$ không trực tiếp xử lý lỗi căn thời điểm nhảy sát rìu.
+Wrapper \code{CastleRewardShaping} dùng khi train thưởng $+10$ lúc chạm cờ, $+0{,}01$ cho mỗi pixel tiến xa hơn, phạt đứng yên $-0{,}05$/bước sau 30 bước và cắt lượt sau 150 bước không tiến. Phạt và cắt lượt nhắm vào hiện tượng kẹt, còn thất bại quan sát được của baseline chủ yếu là va chạm sát rìu. Vì vậy, cơ chế phạt đứng yên không trực tiếp giải quyết lỗi chính trong mẫu 100 lượt này.
 
 Checkpoint Chi đạt \textbf{20/20} và \textbf{100/100} ở bước 3.002.368. Tuy nhiên, baseline và checkpoint Chi khác đồng thời về ngân sách, seed và shaping. Vì vậy, kết quả chỉ hỗ trợ việc chọn checkpoint Chi để nộp; báo cáo không quy chênh lệch quan sát được riêng cho reward shaping.
 
@@ -23,28 +23,31 @@ Checkpoint Chi đạt \textbf{20/20} và \textbf{100/100} ở bước 3.002.368.
 \caption{Lượt 18/100 của baseline 1-4 (1M, seed 2026). Ba ảnh theo thời gian trong phòng Bowser trước khi lượt kết thúc ở bước 193, $x=2.231$. Ở bước 184 Mario đang trên không; đến bước 192 Mario và Bowser chồng hình ngay trước rìu. Chuỗi ảnh phù hợp với va chạm ở lượt này. Lượt chơi được tái hiện với cùng chuỗi NOOP và lấy mẫu hành động, khớp vị trí và số bước trong JSON.}\label{fig:that-bai-1-4}
 \end{figure}
 
-\subsection{Màn ngoài danh sách 4-2: giả thuyết reward hacking}\label{subsec:4-2}
+\subsection{Màn 4-2: bẫy warp và đối chứng thưởng tiến độ}\label{subsec:4-2}
 
-Trên 4-2 (màn underground ngoài danh sách thưởng), hai checkpoint gốc 1-1 và 1-4 đều đạt 0/20 khi thăm dò, chết sớm ở hố/ống đầu màn ($x \approx 191\text{--}350$, 22--39 bước). Chi huấn luyện chuyển giao từ checkpoint 1-4 shaping với cùng cấu hình shaping (seed 3, dự kiến 5M bước); lượt chạy dừng ở 3.325.952 bước sau 10,5 giờ (100,8 sps). Trong \code{progress.csv}, \code{flag_rate} train đạt đỉnh \textbf{0,16} ở bước 782.336 ($x = 2.715{,}0$) rồi giảm dần về \textbf{0,00} ở cuối lần chạy trong khi $x$ vẫn tăng lên $3.520{,}1$. Bảng~\ref{tab:that-bai} tổng hợp các checkpoint 1-4 và 4-2 được phân tích trong mục này.
+Lượt train thăm dò của Chi trên 4-2 dùng thưởng theo vị trí $x$. Checkpoint còn lưu ở bước 1.003.520 đạt 6/100 cờ trên seed đánh giá 2026; 56/100 lượt kết thúc trong vùng warp $x=3.518\text{--}3.569$, xa hơn cột cờ ở $x=3.161$. Tọa độ đích cao hơn làm cả thưởng $x$ cơ sở và thưởng tiến độ bổ sung có thể khuyến khích đi lạc. Đây là quan sát từ một checkpoint, không tách được tác dụng của phần thưởng bổ sung.
 
-\par\noindent\captionof{table}{Các checkpoint trong phân tích thất bại, chấm trên seed 2026.}\label{tab:that-bai}
-\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\dimexpr\linewidth-2pt\relax}{@{}Q{1.45}Q{0.64}Q{0.60}Q{1.31}@{}}
-\toprule
-Thí nghiệm (đánh giá seed 2026) & 20 lượt & 100 lượt & Ghi chú phân bố cuối lượt \\
+Nhóm đã chạy đối chứng A/B/C \emph{sau} thăm dò này (Bảng~\ref{tab:reward-42}). Cả chín lượt dùng cùng checkpoint nguồn 1-4, cùng PPO, ngân sách 1.003.520 bước, ba seed train 11/22/33 và ba seed chấm 2026/123/731 (20 lượt mỗi seed chấm). Cả ba giữ thưởng $x$ cơ sở, thưởng cờ, phạt kẹt và cắt lượt như nhau. A không cộng thưởng tiến độ; B cộng $0{,}01$ cho mỗi pixel lập kỷ lục $x$; C như B nhưng dừng cộng sau $x=3.161$.
+
+\par\noindent\captionof{table}{Đối chứng A/B/C trên 4-2. Mỗi cột seed chấm có 20 lượt; Warp là số lượt kết thúc tại $x=3.518\text{--}3.569$ trong 60 lượt.}\label{tab:reward-42}
+\noindent{\small\setstretch{1.08}\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\dimexpr\linewidth-2pt\relax}{@{}Yrrrrr@{}}
+\toprule Model & 2026 & 123 & 731 & Cờ/60 & Warp/60 \\
 \midrule
-1-4 baseline (1M, seed 1) & 17/20 & 94/100 & 5/6 thua ở $x = 2.231\text{--}2.233$ \\
-1-4 Chi shaping (3M, seed 2) & \textbf{20/20} & \textbf{100/100} & 189--190 bước, không còn kẹt \\
-4-2 Hiền (1-1 → 4-2, 1M, seed 1) & 1/20 & --- & 10/20 dừng ở ống $x \approx 2.866$ \\
-4-2 Chi shaping (1M còn lưu, seed 3) & 0/20 & 6/100 & 56/100 vào warp zone rồi hết giờ \\
+A11 & 14 & 13 & 15 & 42 & 0 \\
+A22 & 0 & 0 & 0 & 0 & 38 \\
+A33 & 18 & 15 & 15 & 48 & 0 \\
+\midrule
+B11 & 1 & 0 & 0 & 1 & 55 \\
+B22 & 18 & 19 & 19 & 56 & 0 \\
+B33 & 12 & 13 & 15 & 40 & 0 \\
+\midrule
+C11 & 19 & 20 & 19 & 58 & 0 \\
+C22 & 19 & 18 & 17 & 54 & 0 \\
+C33 & 0 & 0 & 0 & 0 & 59 \\
 \bottomrule
-\end{tabularx}
-\par}\par\medskip
+\end{tabularx}\par}\par\medskip
 
-Checkpoint 4-2 còn lưu ở bước 1.003.520 đạt \textbf{0/20} và \textbf{6/100} (\code{mean_x} $= 3.035{,}83$). Trong 100 lượt: \textbf{56 lượt} đi vào màn hình ``WELCOME TO WARP ZONE!'' ở $x = 3.518\text{--}3.569$ rồi hết giờ (1.976--2.005 bước); 6 lượt chạm cờ ở $x = 3.161$ (384--460 bước); 7 lượt dừng đúng tại ống $x = 2.866$ (12 lượt trong dải $2.844\text{--}2.866$); 22 lượt chết sớm trong $\leq 300$ bước. Kết quả 0/20 không mâu thuẫn với 6/100: nếu xác suất thắng mỗi lượt khoảng 6\%, xác suất không thắng lượt nào trong 20 lượt là $0{,}94^{20}\approx0{,}29$.
+Tổng cờ của A, B, C lần lượt là 90, 97 và 112/180, nhưng hiệu ứng theo seed train đổi chiều: C trừ B là $+57$, $-2$, $-40$ cờ ở seed 11, 22, 33. Chặn thưởng tiến độ giúp B11 thành C11 đi từ 55 lượt warp xuống 0, nhưng B33 thành C33 lại đi từ 0 lên 59. Cả A22 cũng có 38 lượt warp dù không có thưởng tiến độ bổ sung. Kết quả ủng hộ việc \emph{vùng warp là một cơ chế thất bại quan trọng}, nhưng không chứng minh trần thưởng C ngăn được warp một cách ổn định hoặc riêng phần thưởng B gây ra bẫy. Ba seed train mỗi cấu hình còn ít; cần seed mới và ghi lựa chọn ngay tại chỗ rẽ để kiểm tra cơ chế.
 
-Tín hiệu reward cơ sở đã chứa thành phần \code{x_pos} với trọng số 1, còn wrapper shaping cộng thêm bonus khi đạt $x$ mới. Vì vùng warp zone có tọa độ $x=3.518\text{--}3.569$, lớn hơn vị trí cột cờ $x=3.161$, cả reward gốc và bonus tiến độ đều có thể ưu tiên nhánh phụ có tọa độ cao. Hiện tượng Mario đi vào warp zone rồi hết giờ vì vậy phù hợp với giả thuyết reward theo tọa độ $x$ không tương thích với bố cục màn 4-2; dữ liệu hiện có chưa tách được đóng góp riêng của \code{progress_bonus}.
-
-Ngoài ra, xu hướng \code{flag_rate} giảm về 0 được quan sát trong log đến bước 3.325.952, trong khi phép đánh giá 6/100 sử dụng checkpoint còn lưu tại bước 1.003.520. Hai bằng chứng thuộc hai thời điểm khác nhau và không được dùng để khẳng định hành vi của cùng một checkpoint.
-
-\par\noindent \textbf{Kết luận và hướng sửa.} Nếu tiếp tục nghiên cứu 4-2, cần chạy đối chứng cùng checkpoint nguồn, seed và ngân sách với ba cấu hình: reward cơ sở; reward cơ sở cộng bonus tiến độ; và bonus tiến độ bị cắt sau $x=3.161$. Do nhóm chưa thực hiện đối chứng này, phần 4-2 chỉ được trình bày như một giả thuyết thất bại của tín hiệu reward theo tọa độ, không phải bằng chứng nhân quả về reward shaping. \par
+Các số 6/100 và 56/100 của checkpoint Chi ở trên thuộc một lượt train khác, nên không nằm trong bảng đối chứng. Dữ liệu gốc, cấu hình và kiểm tra phát lại nằm trong \path{results/ppo-team-20261220} của kho mã.\par

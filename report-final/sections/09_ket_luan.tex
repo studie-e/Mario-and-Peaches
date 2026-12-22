@@ -2,6 +2,6 @@
 
 \section{Kết luận}\label{sec:ket-luan}
 
-PPO tự cài từ ảnh xám đạt 20/20 lượt trên seed chấm 2026 ở cả ba màn 1-1, 1-4 và 2-4. Trên hai seed train của 1-1, $\gamma=0{,}9$ đạt mốc chạm cờ sớm hơn $\gamma=0{,}99$; trên 1-4, chuyển giao giúp đạt $x\geq2.000$ sớm hơn 49k--95k bước trong hai cặp một seed. Kết quả 4-2 chưa chứng minh rằng dự đoán trạng thái quan trọng để tăng entropy, hoặc chọn tham số bằng random search, làm tăng số cờ ổn định.
+PPO tự cài từ ảnh đạt 20/20 lượt trên seed chấm 2026 ở cả ba màn 1-1, 1-4 và 2-4. Trên 1-1, $\gamma=0{,}9$ đạt mốc train sớm hơn nhưng một lượt $\gamma=0{,}99$ bị resume; giả thuyết ổn định cuối màn chưa được kiểm tra đủ sạch. Trên 1-4, chuyển giao giúp đạt $x\geq2.000$ sớm hơn 49k--95k bước ở hai cặp một seed. Trên 4-2, đối chứng A/B/C xác nhận bẫy warp xuất hiện ở cả ba cấu hình, nhưng chưa chứng minh cách chặn thưởng tiến độ luôn khắc phục được. Dự đoán trạng thái để chỉnh entropy và random search chưa cho thấy lợi ích ổn định.
 
-Các so sánh còn ít seed train; phép chấm 100 lượt dùng lại seed 2026 và mới thử thêm seed 7. Model 1-4 nộp khác baseline cả ngân sách, seed và shaping; lượt 2-4 bị đổi lịch learning rate khi resume. Vì vậy nhóm chưa quy chênh lệch cho một nguyên nhân riêng. Bước tiếp theo là lặp thí nghiệm trên nhiều seed, train 2-4 từ đầu, đối chứng reward 4-2, ghi nhãn nguyên nhân thất bại và so $\beta(s)$ với mức hằng bằng trung bình của nó từ checkpoint còn cả thắng lẫn thua.
+Giới hạn chính là số seed train ít và lịch learning rate bị gãy ở lượt 2-4. Bước tiếp theo là lặp A/B/C trên seed mới, ghi lựa chọn tại chỗ rẽ warp, train 2-4 từ đầu và so $\beta(s)$ với mức hằng bằng trung bình từ checkpoint còn cả thắng lẫn thua.

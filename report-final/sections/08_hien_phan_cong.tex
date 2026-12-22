@@ -17,15 +17,15 @@ Model nộp & 20 lượt, seed 2026 & 100 lượt, seed 2026 & 20 lượt, seed 
 \end{tabularx}
 \par}\par\medskip
 
-Kết quả chính sử dụng seed công khai 2026 theo đúng giao thức chấm của đề, với tối đa 3.000 bước mỗi lượt. Lượt $i$ bắt đầu sau 0--30 bước NOOP sinh từ seed chung và chính sách lấy mẫu hành động; môi trường đánh giá tắt shaping và chuẩn hóa phần thưởng. Cả ba checkpoint đều đạt 20/20 và vượt ngưỡng 16/20 (Bảng~\ref{tab:ket-qua-nop}). Các phép đánh giá 100 lượt tiếp tục dùng cùng seed 2026 nên chỉ đo độ ổn định trên chuỗi ngẫu nhiên của giao thức này; chúng không phải phép đo tổng quát hóa trên seed chưa thấy.
+Theo giao thức chấm seed 2026, tối đa 3.000 bước/lượt và tắt shaping, cả ba checkpoint đạt 20/20 (Bảng~\ref{tab:ket-qua-nop}). Phép chấm 100 lượt vẫn dùng seed này nên không đo tổng quát hóa sang seed mới.
 
-\textbf{Kiểm tra trên seed mới.} Sau khi chốt ba checkpoint, nhóm chỉ đổi seed đánh giá sang 7, giữ 20 lượt và giới hạn 3.000 bước/lượt. Màn 1-1, 1-4 và 2-4 lần lượt đạt 18/20, 20/20, 20/20 (cột seed 7 của Bảng~\ref{tab:ket-qua-nop}); hai lượt thua của 1-1 dừng ở $x=310$ sau 27 bước và $x=2.468$ sau 367 bước. Đây là kiểm tra độ nhạy trên một chuỗi khởi đầu và lấy mẫu hành động khác; số seed còn ít để ước lượng biến thiên giữa nhiều seed. JSON từng màn nằm trong thư mục \code{evaluation/} của gói nguồn.
+\textbf{Seed mới.} Sau khi chốt checkpoint, nhóm đổi seed chấm sang 7 và giữ 20 lượt, tối đa 3.000 bước/lượt. Ba màn đạt 18/20, 20/20, 20/20; một seed bổ sung chưa đủ ước lượng độ biến thiên. JSON từng màn nằm trong \code{evaluation/}.
 
 \textbf{Lệnh kiểm tra model nộp} (đổi \code{2-4} thành \code{1-1} hoặc \code{1-4} cho hai màn còn lại):
 
 {\code{python -m mario_ppo.evaluate --ckpt checkpoints/2-4.pt --level 2-4 --episodes 20 --seed 2026 --out ket-qua-2-4.json --video 2-4.mp4}\par}
 
-Trong repo, tệp nộp nằm dưới \code{nop-bai/}; \code{model_manifest.json} lưu đường dẫn gốc và SHA-256 đầy đủ. Nhật ký 2-4 kèm \code{resume_history.json} và cấu hình cả 3 đoạn, với 733 hàng dữ liệu gộp đúng đến bước 3.002.368.
+Gói \code{nop-bai/} có SHA-256 đầy đủ và lịch resume 2-4 để tái tạo checkpoint.
 
 \subsection{Phân công đóng góp của nhóm}
 

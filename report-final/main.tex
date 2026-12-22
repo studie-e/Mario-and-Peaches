@@ -48,7 +48,7 @@
 \begin{document}
 
 \begin{abstract}
-Nhóm tự cài PPO actor--critic từ ảnh và chuyển giao trọng số qua ba màn 1-1 → 1-4 → 2-4. Cả ba checkpoint đạt 20/20 lượt theo giao thức của đề và 18--20/20 ở seed đánh giá 7. Trên 1-1, $\gamma=0{,}9$ đạt mốc chạm cờ sớm hơn $\gamma=0{,}99$ ở hai seed train; trên 1-4, chuyển giao giúp tiến sâu sớm hơn 49k--95k bước nhưng chưa tăng rõ tỷ lệ thắng cuối. Trên 4-2, nhóm ép bảy hành động từ cùng trạng thái, học dự đoán mức ảnh hưởng của quyết định rồi dùng dự đoán để chỉnh hệ số entropy. Bộ dự đoán đạt PR-AUC 0,25--0,28 so với 0,38 của quy tắc entropy thấp. Hệ số thích ứng đạt 19/60 cờ so với 27/60 của hệ số cố định theo bộ chấm gốc, nhưng đạt 28/60 so với 21/60 khi đặt lại seed lấy mẫu mỗi lượt. Random search đạt 59/180 trên ba seed train mới so với 109/180 của baseline. Các phép thử chưa chứng minh việc tự chỉnh mức khám phá giúp PPO thắng nhiều hơn.
+Nhóm tự cài PPO từ ảnh và chuyển giao trọng số qua ba màn 1-1 → 1-4 → 2-4; cả ba checkpoint nộp đạt 20/20 lượt theo giao thức của đề. Trên 1-1, $\gamma=0{,}9$ đạt các mốc train sớm hơn nhưng một lượt $\gamma=0{,}99$ bị nhiễu bởi resume, nên chưa kết luận về ổn định cuối màn. Trên 1-4, chuyển giao giúp tiến sâu sớm hơn 49k--95k bước trong hai cặp một seed, chưa tăng rõ tỷ lệ thắng cuối. Trên 4-2, đối chứng ba cấu hình thưởng tiến độ A/B/C đạt lần lượt 90, 97 và 112/180 cờ, nhưng hiệu ứng đổi chiều theo seed train; bẫy warp vẫn xuất hiện khi chặn thưởng sau cột cờ. Bộ dự đoán trạng thái quan trọng đạt PR-AUC 0,25--0,28 so với 0,38 của quy tắc entropy thấp. Chọn tham số bằng random search đạt 59/180 trên seed train mới so với 109/180 của baseline. Dữ liệu chưa chứng minh tự điều chỉnh mức khám phá làm tăng tỷ lệ thắng ổn định.
 \end{abstract}
 
 \keywords{học tăng cường, PPO, Super Mario Bros, học chuyển giao, định hình phần thưởng, hệ số entropy}
@@ -70,5 +70,6 @@ Nhóm tự cài PPO actor--critic từ ảnh và chuyển giao trọng số qua 
 \input{sections/09_hoc_tham_so.tex}
 \input{sections/08_hien_phan_cong.tex}
 \input{sections/09_ket_luan.tex}
+\input{sections/10_references.tex}
 
 \end{document}
