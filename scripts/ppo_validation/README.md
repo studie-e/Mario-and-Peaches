@@ -13,6 +13,7 @@ Thiết kế đối chứng, thống kê, tìm siêu tham số và chấm độc
 | `bayesian_search.py` | Bayesian Optimization, random search, chấm cuối |
 | `evaluate_predictions.py` | Chấm mô hình dự đoán của Linh so với hằng, entropy cao, entropy thấp |
 | `evaluate_checkpoints.py` | Chấm checkpoint của cả nhóm trên seed giữ riêng, so theo cặp seed train. `--chi-output` chấm vòng 3 của Chi |
+| `holdout2.py` | Tập giữ riêng 2: khóa lượt, thu mù, export cho Linh, khóa dự đoán, chấm `mlp_cu` với `mlp_cu_moi` đúng một lần. Giao thức ở `results/ppo-validation/holdout2/PROTOCOL.md` |
 | `build_kaggle_notebook.py` | Sinh `notebooks/ppo_validation/*.ipynb` từ mã trên |
 
 ## Chạy trên Kaggle CPU
@@ -32,6 +33,7 @@ Các notebook cùng đợt chạy song song được. Đợt sau cần Add Input
 | 3b, sau đợt 2 | `wave3_final_evaluation_seed201`, `202`, `203`, cần 4 notebook đợt 1, đợt 2 và 3a cùng seed | 4 giờ mỗi cái |
 | 4 | `wave4_report` | vài phút |
 | khi Chi xong vòng 3 | `round3_holdout_chi`, cần output Kaggle vòng 3 của Chi | dưới 1 giờ |
+| tập giữ riêng 2 | `holdout2_branches_<checkpoint>`, 8 notebook chạy song song (không train) | 1,5–3 giờ mỗi cái |
 | tùy chọn | `optional_flag_bonus` | 5 giờ |
 
 Giờ train tính theo 77–93 bước/giây đo ở 14 bản cũ trên Kaggle. Giờ phân nhánh suy từ tốc độ trên laptop.
@@ -53,6 +55,7 @@ Giữ `branches.csv` của test ngoài repo tới khi Linh khóa mô hình.
 | `chi21/` | Chi-21 đủ 30 seed. `seven_action_branches chi21` ghi vào đây |
 | `validation/`, `train_partK/`, `test_partK/` | `seven_action_branches` ghi vào đây. `test_partK/` bị git bỏ qua |
 | `bayes/` | Các lượt tìm lr, β, gộp từ nhiều notebook, không có `.pt`. `--root` mặc định của `bayesian_search` |
+| `holdout2/` | Giao thức, bảng 48 lượt đã khóa, sau này là bảng chấm công khai. Dữ liệu thu nằm ở `holdout2-PRIVATE/`, git bỏ qua |
 | `kaggle-output/` | File zip tải từ Kaggle, còn đủ `.pt`. Git bỏ qua |
 
 ## Xử lý kết quả

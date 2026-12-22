@@ -1,0 +1,155 @@
+{
+ "name": "holdout2",
+ "owner": "Cúc",
+ "version": 1,
+ "question": "Thêm dữ liệu A11/A33 của Hiền vào train làm PR-AUC của MLP tăng hay giảm, đo trên cùng một tập giữ riêng.",
+ "base_protocol": "results/ppo-validation/protocol.json",
+ "level": "4-2",
+ "checkpoints": {
+  "B11": "results/ppo-team-20261220/4-2-B-s11/checkpoints/step_001003520.pt",
+  "C11": "results/ppo-team-20261220/4-2-C-s11/checkpoints/step_001003520.pt",
+  "C33": "results/ppo-team-20261220/4-2-C-s33/checkpoints/step_001003520.pt",
+  "A11": "results/ppo-team-20261220/4-2-A-s11/checkpoints/step_001003520.pt",
+  "A33": "results/ppo-team-20261220/4-2-A-s33/checkpoints/step_001003520.pt",
+  "A22": "results/ppo-team-20261220/4-2-A-s22/checkpoints/step_001003520.pt",
+  "B33": "results/ppo-team-20261220/4-2-B-s33/checkpoints/step_001003520.pt",
+  "C22": "results/ppo-team-20261220/4-2-C-s22/checkpoints/step_001003520.pt"
+ },
+ "groups": {
+  "cũ": [
+   "B11",
+   "C11",
+   "C33"
+  ],
+  "thêm mới": [
+   "A11",
+   "A33"
+  ],
+  "chưa train": [
+   "A22",
+   "B33",
+   "C22"
+  ]
+ },
+ "group_reason": {
+  "cũ": "Có trong train Wave 1 của cả hai mô hình.",
+  "thêm mới": "Hiền chỉ thêm dữ liệu train từ A11, A33. Chỉ mlp_cu_moi gặp hai checkpoint này.",
+  "chưa train": "Không mô hình nào được train hay chọn bằng A22, B33, C22. A22 thắng 0/60, B33 40/60, C22 54/60."
+ },
+ "episodes": {
+  "prefix_seeds": [
+   54000,
+   54047
+  ],
+  "rule": "Lượt thứ i dùng prefix_seed 54000 + i và checkpoint ORDER[i mod 8], i = 0..47. Mỗi checkpoint 6 lượt. Xen kẽ để một phần chạy dở vẫn đều giữa các checkpoint.",
+  "order": [
+   "B11",
+   "C11",
+   "C33",
+   "A11",
+   "A33",
+   "A22",
+   "B33",
+   "C22"
+  ]
+ },
+ "state_rule": "Hai mốc x mỗi lượt, rút trước khi chạy: default_rng([prefix_seed, 2]) lấy U(400, 1700) rồi U(1700, 2900). NOOP đầu lượt default_rng(prefix_seed).integers(0, 31). Trạng thái là bước đầu tiên có x >= mốc. Không tới thì not_reached, cùng bước với mốc trước thì same_step. Không rút lại, không thay lượt.",
+ "continuation_seeds": [
+  4801,
+  4802,
+  4803,
+  4804,
+  4805,
+  4806,
+  4807,
+  4808,
+  4809,
+  4810
+ ],
+ "min_sets": 10,
+ "max_agent_steps": 3000,
+ "max_branches": 6720,
+ "reserved": {
+  "prefix_seeds": [
+   54000,
+   54999
+  ],
+  "continuation_seeds": [
+   4801,
+   4899
+  ],
+  "never_train_checkpoints": [
+   "A22",
+   "B33",
+   "C22"
+  ],
+  "rule": "Không trạng thái nào thuộc ba mục trên được dùng để fit, chọn mô hình, chọn ngưỡng hay dừng sớm. Kể cả 14 trạng thái B33 trong test Wave 1."
+ },
+ "training_data": {
+  "cu": "Wave 1 train 116 trạng thái (B11, C11, C33). Validation Wave 1 22 trạng thái chỉ để chọn hoặc dừng sớm, như bản V2.",
+  "moi": "Thêm Wave 2 A11/A33 (46 trạng thái, seed 52000-52023) và dữ liệu bổ sung A11/A33 của Hiền (seed 53000-53031, tiếp diễn 4701-4710).",
+  "not_allowed": "Test Wave 1 (seed 70000-70027) không vào train của mô hình nào, để hiệu hai mô hình chỉ do dữ liệu A11/A33.",
+  "same_recipe": "Cùng kiến trúc MLP, đầu vào 512 chiều, bộ chuẩn hóa fit trên train của chính điều kiện đó, cùng siêu tham số, seed train và quy tắc dừng. Không chọn lại kiến trúc bằng tập này."
+ },
+ "label": {
+  "primary": "D >= 0.5",
+  "secondary": "D_cv >= 0.5",
+  "note": "10 seed tiếp diễn × 7 hành động. Trạng thái thiếu bộ đủ bảy hành động thì không chấm, ghi số bị loại."
+ },
+ "duplicates": "Trạng thái có obs_hash trùng bất kỳ dữ liệu nào khác của nhóm (Wave 1, Wave 2, bổ sung, pilot, demo) bị loại trước khi mở nhãn.",
+ "models": {
+  "required": [
+   "mlp_cu",
+   "mlp_cu_moi"
+  ],
+  "optional": "Tên khác, ví dụ mlp_v2 (bản đã khóa sha 15eec777...) hoặc mlp_cu_r2, mlp_cu_moi_r2 cho seed train khác. Báo cạnh bảng chính, không đổi kết luận chính.",
+  "baselines": "Cúc tự tính từ states.csv: entropy thấp = -H, entropy cao = H của mạng đang điều khiển."
+ },
+ "metrics": {
+  "pr_auc": "Average precision, điểm bằng nhau tính chung một ngưỡng (như evaluate_predictions).",
+  "positive_rate": "Tỷ lệ trạng thái dương, cũng là PR-AUC kỳ vọng của điểm hằng.",
+  "interval": "Bootstrap theo lượt gốc (checkpoint, prefix_seed), phân tầng theo checkpoint, 10.000 lần, seed 0, phân vị 2,5 và 97,5. Hiệu hai mô hình tính trên cùng mẫu bootstrap. Bỏ mẫu không có trạng thái dương, báo tỷ lệ bị bỏ."
+ },
+ "groups_reported": [
+  "tất cả",
+  "cũ",
+  "thêm mới",
+  "chưa train"
+ ],
+ "conclusive": {
+  "min_positive": 5,
+  "min_negative": 5,
+  "min_episodes": 10,
+  "max_undefined_share": 0.05
+ },
+ "primary_contrast": "PR-AUC(mlp_cu_moi) - PR-AUC(mlp_cu), nhãn D, nhóm tất cả.",
+ "secondary_contrasts": [
+  "mlp_cu_moi - mlp_cu ở từng nhóm",
+  "mlp_cu - entropy thấp",
+  "mlp_cu_moi - entropy thấp",
+  "Các hiệu trên với nhãn D_cv"
+ ],
+ "decision": "Nhóm thiếu dữ liệu thì ghi 'thiếu dữ liệu'. Ngược lại: khoảng 95% của hiệu nằm hẳn trên 0 thì 'tăng', hẳn dưới 0 thì 'giảm', chứa 0 thì 'chưa phân biệt được'. Không thêm lượt, đổi nhãn hay đổi nhóm sau khi mở.",
+ "order_of_work": [
+  "Cúc khóa file này trước khi Hiền thu dữ liệu bổ sung hoặc tập giữ riêng.",
+  "Hiền thu tập giữ riêng bằng collect, giao Cúc cả thư mục, không đưa branches.csv lên Git.",
+  "Cúc export states.csv (bỏ cột control_*) và features.npz cho Linh.",
+  "Linh train hai điều kiện, dự đoán đủ mọi trạng thái đã export, giao predictions.csv và manifest.json.",
+  "Cúc chạy lock-predictions và commit predictions_lock.json trước khi mở nhãn.",
+  "Cúc chạy score đúng một lần."
+ ],
+ "seen_before_lock": "Toàn bộ Wave 1 (gồm test đã mở lúc 15:20 ngày 22/12), Wave 2 A11/A33, pilot, demo. Chưa có dữ liệu nào với prefix_seed 54000-54999 hay seed tiếp diễn 4801-4899. Chưa ai chạy A22 hay C22 trong phân nhánh.",
+ "locked_at": "2026-12-22T17:18:52+07:00",
+ "episodes_sha256_lf": "ffa7562addcc3eaf175b69764ad5e3a5b6732932abd31981f316a2026c35d66c",
+ "checkpoint_sha256": {
+  "B11": "ef337127b35b6cb5b2701f0f8a082d1136f6fe149e6ee65c1c64fd915b2dfe1b",
+  "C11": "187e1617f036036ede82db1f8c0e25962c1bfc2d711c4f240fa2b68bbc0f7530",
+  "C33": "3ab86f0ded7e7ba108fd0a6bfd2353d196a6abf0897d4cf12eca7f62ffafa325",
+  "A11": "ce35b54e920a80daf8d034ce0c7c9d3716cccd6676f2b0676d05e9a75f35ef53",
+  "A33": "4780d81a18ff4638db0337d4f80be1cb5bd1e5400b48dfc90fb7335eb2788d89",
+  "A22": "f2fed1a8933c4fa96ddc6383de188a7868eb1ad6e108d592b5da7b2a3088d52f",
+  "B33": "b12cf4f5ff4336a631f3047c63fbf8c16e569d515b2391cfff0cd5879c8b9850",
+  "C22": "8eb1c08ad210068a19168b3b0e69403b7ae7ec0d0d4b40ded933c402301e8530"
+ },
+ "encoder_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191"
+}

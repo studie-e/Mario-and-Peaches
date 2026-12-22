@@ -16,6 +16,9 @@ BRANCH_FILES = [*PROTOCOL, f"{DATA}/protocol_supplement.json", "results/ppo-adap
 HOLDOUT_FILES = [*PROTOCOL, f"{DATA}/round3_holdout.json", "results/ppo-adaptive/chi-verify-20261222/official-protocol.json",
                  "scripts/ppo_validation/bayesian_search.py", "scripts/ppo_validation/decision_metrics.py",
                  "scripts/ppo_validation/evaluate_checkpoints.py"]
+HOLDOUT2_FILES = [*PROTOCOL, f"{DATA}/holdout2/protocol.json", f"{DATA}/holdout2/episodes.csv",
+                  "scripts/ppo_validation/holdout2.py", "scripts/ppo_validation/seven_action_branches.py",
+                  "scripts/ppo_validation/train_test_sampling.py", "scripts/ppo_validation/decision_metrics.py"]
 SEARCH_PATHS = ["/best_models/1-4/selected-20261204/", "/results/ppo-team-20261220/configs/"]
 BRANCH_PATHS = ["/runs/4-2/chi/", *[f"/results/ppo-team-20261220/4-2-{a}/checkpoints/" for a in ("B-s11", "C-s11", "C-s33", "B-s33")],
                 "/best_models/1-4/selected-20261204/"]
@@ -172,6 +175,31 @@ display(Markdown(Path(OUT, "RESULTS.md").read_text(encoding="utf-8")))
 '''
 
 
+HOLDOUT2_RUN = '''# Chạy tiếp nếu Add Input output của phiên trước cùng checkpoint. Log không in số cờ.
+from pathlib import Path
+OUT = "/kaggle/working/holdout2/@NAME@"
+for old in Path("/kaggle/input").rglob("holdout2/@NAME@/states.csv"):
+    shutil.copytree(old.parent, OUT, dirs_exist_ok=True)
+run("scripts.ppo_validation.holdout2", "collect", "--checkpoint", "@NAME@", "--out", OUT, "--workers", os.cpu_count())
+n = sum(1 for _ in open(f"{OUT}/branches.csv")) - 1
+print(n, "nhánh. Đủ khi bằng số mốc đạt × 70. Tải cả thư mục holdout2/@NAME@ giao Cúc, không mở branches.csv.")
+'''
+
+
+def holdout2(name):
+    folder = f"4-2-{name[0]}-s{name[1:]}"
+    intro = f"""# Tập giữ riêng 2 · {name} · 6 lượt, tối đa 12 trạng thái × 7 hành động × 10 seed
+
+**Không train** · Kaggle CPU · ước tính 1,5–3 giờ
+
+Lượt, mốc x và seed 4801–4810 đọc từ `holdout2/episodes.csv` đã khóa. Mã kiểm SHA-256 checkpoint và bộ mã hóa trước khi chạy.
+**Không mở `branches.csv`.** Giao Cúc cả thư mục `holdout2/{name}/`. Cúc export `states.csv` và `features.npz` cho Linh.
+
+{SETUP}"""
+    return dict(intro=intro, files=HOLDOUT2_FILES, code=[HOLDOUT2_RUN.replace("@NAME@", name)],
+                paths=[f"/results/ppo-team-20261220/{folder}/checkpoints/", "/best_models/1-4/selected-20261204/"])
+
+
 def holdout():
     intro = f"""# Chấm độc lập vòng 3 của Chi · 15 checkpoint × seed 9001–9003
 
@@ -236,6 +264,7 @@ NOTEBOOKS = {
                            INIT + RANDOM + BAYES + [f"final-{a}-s{s}" for s in (201, 202, 203) for a in ("baseline", "bayes", "random")],
                            "vài phút", "**Add Input:** output của mọi notebook train, gồm cả đợt 3a và 3b."),
     "round3_holdout_chi": holdout(),
+    **{f"holdout2_branches_{n}": holdout2(n) for n in ("B11", "C11", "C33", "A11", "A33", "A22", "B33", "C22")},
     "optional_flag_bonus": search(
         "Kiểm riêng thưởng cờ 5 và 30", "Tùy chọn", ["--stage", "flag"], ["init-0"], "khoảng 5 giờ",
         "**Add Input:** output của `wave1_initial_points_0_1_2`.\n\nSo với lượt init-0 dùng thưởng cờ 10, cùng seed train. "

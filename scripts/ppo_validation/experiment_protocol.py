@@ -21,6 +21,8 @@ CHECKPOINTS = {
     "C11": f"{TEAM}/4-2-C-s11/checkpoints/step_001003520.pt",
     "C33": f"{TEAM}/4-2-C-s33/checkpoints/step_001003520.pt",
     "B33": f"{TEAM}/4-2-B-s33/checkpoints/step_001003520.pt",
+    # Thêm cho tập giữ riêng 2 (holdout2.py). protocol.json đã khóa chỉ băm 5 bản trên, holdout2/protocol.json băm cả 8.
+    **{n: f"{TEAM}/4-2-{n[0]}-s{n[1:]}/checkpoints/step_001003520.pt" for n in ("A11", "A22", "A33", "B22", "C22")},
 }
 
 PROTOCOL = {
