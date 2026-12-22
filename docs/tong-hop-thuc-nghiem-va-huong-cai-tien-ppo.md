@@ -1,10 +1,10 @@
 # PPO cho Mario · Một quyết định có thể đảo kết quả cả màn?
 
-**Nhóm 10 · Tổng hợp thực nghiệm và kế hoạch nghiên cứu tiếp theo · 21/12/2026**
+**Nhóm 10 · Tổng hợp thực nghiệm và kế hoạch nghiên cứu tiếp theo · 22/12/2026**
 
 > Ở bước 189 của màn 4-2, Mario định chạy sang phải và nhảy. Nhóm thay hành động đó bằng cách thả hết nút trong bốn khung hình. Ngay sau đó, hai lượt chơi có cùng vị trí ngang và chỉ lệch một pixel theo chiều cao. Mười quyết định sau, độ lệch tăng lên 154 pixel. Một lượt hết giờ, lượt kia lấy cờ.
 
-**Đề xuất cho buổi họp** — Ưu tiên kiểm tra xem các quyết định hiếm như trên có giúp tăng xác suất thắng khi lặp lại hay không. Nhóm đã có checkpoint để thử ngay. Chỉ chi ngân sách huấn luyện mới sau khi kiểm tra được giả thuyết này trên dữ liệu độc lập.
+**Đề xuất cho buổi họp** — Chốt cách chấm trước khi tăng ngân sách train. Trong [thử nghiệm PPO trên màn 4-2](../results/ppo-adaptive/hien-v2/wave2/README.md), thứ hạng giữa β cố định và β(s) đảo ở cả ba seed train khi thay cách lấy mẫu hành động lúc đánh giá.
 
 ### Đọc nhanh trong một phút
 
@@ -20,6 +20,7 @@
 | 4–6 | Hai hệ số γ, lịch sử ảnh và cách đánh giá ảnh hưởng thế nào? |
 | 7 | Các thử nghiệm trước đây dẫn tới ba checkpoint nộp bài ra sao? |
 | 8–9 | Nhóm nên thử gì tiếp, đo bằng cách nào và ai phụ trách? |
+| 10 | Tăng khám phá ở các trạng thái quan trọng có giúp Mario lấy cờ nhiều hơn? |
 | Phụ lục | Đọc số liệu chi tiết và tái hiện kết quả ở đâu? |
 
 **Quy ước** — Một lượt chơi kết thúc thành công khi môi trường trả về `flag_get = true`. Số cờ chia số lượt là tỷ lệ thắng. Một lượt huấn luyện gồm nhiều lượt chơi. Seed huấn luyện quyết định một lần học của mạng. Seed đánh giá dùng để chấm mạng đã cố định. Điểm chấm gốc, phép đo trong lúc học và các lượt can thiệp được báo cáo riêng.
@@ -214,7 +215,7 @@ Cả hai cột dùng seed 2026. Không cộng chúng thành 120 lượt độc l
 | Sàng lọc màn thưởng, cùng mốc 1M, 100 lượt | 1-4 đạt 94, 6-1 đạt 88, 3-1 đạt 9, 1-2 đạt 5, 2-1 đạt 2, 5-2 đạt 0 cờ. | 1-4 đứng đầu sáu bản đã chấm theo giao thức này. |
 | Sàng lọc buổi 5, 20 lượt | 2-4 Hiền 18, 4-2 Chi 0, 4-2 Hiền 1, 7-1 Hiền 4, 7-1 Linh 5, 8-1 Hiền 0 cờ. Linh học khoảng 2,5M, các bản kia khoảng 1M. | Chọn 2-4 để chạy tiếp cho bài nộp và 4-2 để nghiên cứu nguyên nhân thất bại. |
 
-## 8. Bốn hướng cải tiến đề xuất, chưa có kết quả
+## 8. Bốn hướng cải tiến đề xuất ngày 21/12
 
 **Câu hỏi trung tâm** — Khi một chính sách gần như bỏ qua một hành động, có cách nào phát hiện rằng hành động ấy sẽ tăng cơ hội thắng, rồi giúp mạng tự lựa chọn tốt hơn khi chỉ nhìn ảnh?
 
@@ -268,7 +269,7 @@ B11 và C11 có cùng kiến trúc, cùng nguồn chuyển giao, khác xa về t
 
 Chấm trực tiếp trước, sau đó nếu cần thì đóng băng bộ mã hóa và chỉ học lại actor, hoặc làm ngược lại với cùng ngân sách. Critic không trực tiếp chọn hành động lúc chấm. Hai phần đã thích nghi cùng nhau, nên ghép thất bại có thể do biểu diễn không tương thích. Cần đối chứng trước khi quy lỗi cho một phần mạng.
 
-## 9. Phân công đề xuất và thứ tự triển khai
+## 9. Phân công đề xuất ban đầu ngày 21/12
 
 | Thành viên | Việc làm trước | Sản phẩm để cả nhóm kiểm tra |
 |---|---|---|
@@ -286,6 +287,23 @@ Chấm trực tiếp trước, sau đó nếu cần thì đóng băng bộ mã h
 5. Tổng hợp cả kết quả thuận và nghịch, chuẩn bị báo cáo và tập demo.
 
 **Gợi ý mở đầu buổi bảo vệ.** Mở B11 trong demo, dừng tại bước 189 và cho lớp đoán điều gì xảy ra nếu thả hết nút. Chuyển sang “Sau 10 bước”, rồi mở kết quả. Tiếp theo dùng lượt 21 của Chi để cho thấy đổi một quyết định cũng có thể làm mất cờ. Kết thúc bằng câu hỏi về xác suất thắng qua nhiều lần lặp. Đây là điểm nối giữa bằng chứng đã có và nghiên cứu tiếp theo.
+
+## 10. Tăng khám phá đúng lúc có giúp Mario lấy cờ?
+
+Ở màn 4-2, mô hình của Linh dự đoán mức quan trọng u(s) từ ảnh. Nhóm dùng β(s) = 0,003 + 0,027 × u(s) để khuyến khích PPO thử nhiều hành động hơn khi u(s) cao. Nhánh xáo giữ các giá trị β trong từng đợt nhưng đổi ngẫu nhiên trạng thái nhận chúng. Nhánh này giúp kiểm tra lợi ích của việc gán β **đúng lúc**.
+
+Từ cùng checkpoint C11 ở bước 503.808, nhóm chạy ba cấu hình với ba seed train 711, 712, 713. Mỗi lượt có 8.192 bước học mới. Mỗi cách chấm dùng lại 9 checkpoint, 20 lượt mỗi checkpoint, cùng số bước chờ đầu lượt.
+
+| Cách chấm validation | β cố định 0,01 | β(s) | β xáo | β(s) so với cố định |
+|---|---:|---:|---:|---:|
+| Bộ chấm gốc, đặt seed một lần | 27/60 | 19/60 | 17/60 | −13,3 điểm phần trăm |
+| Kiểm tra bổ sung, đặt lại seed mỗi lượt | 21/60 | 28/60 | 23/60 | +11,7 điểm phần trăm |
+
+**Vì sao có thể đảo thứ hạng?** Bộ chấm gốc lấy mẫu hành động liên tục. Nếu một mạng kết thúc lượt sớm, lượt tiếp theo của mạng đó có thể dùng đoạn khác của chuỗi số ngẫu nhiên. Khi đặt lại seed đầu mỗi lượt, sự phụ thuộc này biến mất và chuỗi lấy mẫu cũng thay đổi. Phép thử bổ sung được thực hiện sau khi thấy bảng đầu. Giữ riêng hai kết quả, chưa chọn được cấu hình thắng ổn định.
+
+**Phân biệt rủi ro và cơ hội cải thiện.** Trên A11 và A33, nhóm thu thêm 3.220 nhánh ở 46 trạng thái. Trong 13 trạng thái mà chênh lệch giữa nút tốt nhất và tệ nhất đạt ít nhất 50 điểm phần trăm, chỉ 2 trạng thái có lợi ích ước tính R_cv trên 1 điểm phần trăm. Mario có thể đã biết tránh nút nguy hiểm. Đây là kết quả can thiệp một bước, chưa giải thích được vì sao PPO thắng hay thua khi đổi β.
+
+**Bước tiếp theo** — Cúc chấm mù một lần theo giao thức. Chi đối chiếu bản tích hợp với pilot. Hiền và Chi so sánh trên nhiều seed chấm đã định trước. Linh phân tích các trường hợp dự đoán rủi ro cao nhưng dư địa cải thiện thấp. Xem [kết quả theo seed và khoảng bất định](../results/ppo-adaptive/hien-v2/wave2/results/README.md) cùng [kế hoạch PPO tự điều chỉnh](ke-hoach-phan-cong-ppo-tu-dieu-chinh.md).
 
 ## Phụ lục · Dữ liệu và cách kiểm tra
 

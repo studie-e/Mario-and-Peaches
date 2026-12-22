@@ -1,0 +1,32 @@
+{
+  "711": {
+    "ref": "hiennguyen396/hien-wave2-711-70ae865",
+    "version": 1,
+    "submitted_sha256": "2da15f45782522e135b6d2405d6fafb2c864001d0a688c29d5c23c92961d543f"
+  },
+  "712": {
+    "ref": "hiennguyen396/hien-wave2-712-70ae865",
+    "version": 1,
+    "submitted_sha256": "8cfd2684b6a851d6da55c05be54631dd35c786c90eaaad761afed0e6f90ebd74"
+  },
+  "713": {
+    "ref": "hiennguyen396/hien-wave2-713-70ae865",
+    "version": 1,
+    "submitted_sha256": "9004deb56e59a2163d0c092982a42343d5971d3811e043fb8a539efcc160b96c"
+  },
+  "A11": {
+    "ref": "hiennguyen396/hien-wave2-a11-70ae865",
+    "version": 1,
+    "submitted_sha256": "0667a646eed9ba445db2c4555b8c3a716ae3e0246153850a094d9491c9fc638e"
+  },
+  "A33": {
+    "ref": "hiennguyen396/hien-wave2-a33-70ae865",
+    "version": 1,
+    "submitted_sha256": "2ed2780a54dc9efd6c2a5ca56c829060276c8687ad5a5d2aadb233096f8a3f95"
+  },
+  "paired": {
+    "ref": "hiennguyen396/hien-wave2-paired-70ae865",
+    "version": 1,
+    "submitted_sha256": "4f8a293a894ab261a67ea1bffd8a78a09645f7ba516ccaaacca5473aa9410166"
+  }
+}

@@ -1,0 +1,7 @@
+seed,control,extra_flags,delta_pp
+711,fixed,-2,-10
+711,shuffled,-1,-5
+712,fixed,-1,-5
+712,shuffled,0,0
+713,fixed,-5,-25
+713,shuffled,3,15

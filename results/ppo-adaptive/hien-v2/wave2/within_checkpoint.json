@@ -1,0 +1,9 @@
+{
+  "checkpoint": "C11",
+  "states": 8,
+  "positive": 6,
+  "observed_ap": 0.9305555555555556,
+  "assignments": 28,
+  "at_least_as_high": 5,
+  "note": "Exploratory only. Same validation used to select model. States may share an episode."
+}

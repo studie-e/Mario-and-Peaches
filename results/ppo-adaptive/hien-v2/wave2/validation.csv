@@ -1,0 +1,9 @@
+model,subset,pr_auc,positive_rate_top20,top20_n,positives,states
+constant,all,0.2727272727272727,0.2727272727272727,4,6,22
+constant,C11,0.75,0.75,2,6,8
+frozen_mlp,all,0.5748015873015873,0.75,4,6,22
+frozen_mlp,C11,0.9305555555555556,1.0,2,6,8
+checkpoint_only,all,0.75,0.75,4,6,22
+checkpoint_only,C11,0.75,0.75,2,6,8
+train_cv_logistic,all,0.5648148148148148,0.5,4,6,22
+train_cv_logistic,C11,0.9305555555555556,1.0,2,6,8

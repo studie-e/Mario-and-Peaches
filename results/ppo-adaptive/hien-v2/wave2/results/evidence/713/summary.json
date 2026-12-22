@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "fixed",
+    "seed": 713,
+    "steps": 8192,
+    "updates": 256,
+    "train_s": 140.35380092499997,
+    "eval_s": 135.37477406,
+    "episodes": 20,
+    "validation_steps": 8776,
+    "wins": 12,
+    "flag_rate": 0.6,
+    "x_mean": 2912.3,
+    "validation_seed": 8102
+  },
+  {
+    "arm": "adaptive",
+    "seed": 713,
+    "steps": 8192,
+    "updates": 256,
+    "train_s": 132.724647064,
+    "eval_s": 128.757481139,
+    "episodes": 20,
+    "validation_steps": 8307,
+    "wins": 7,
+    "flag_rate": 0.35,
+    "x_mean": 2665.35,
+    "validation_seed": 8102
+  },
+  {
+    "arm": "shuffled",
+    "seed": 713,
+    "steps": 8192,
+    "updates": 256,
+    "train_s": 130.75340401800008,
+    "eval_s": 122.1770529669999,
+    "episodes": 20,
+    "validation_steps": 7972,
+    "wins": 4,
+    "flag_rate": 0.2,
+    "x_mean": 2531.0,
+    "validation_seed": 8102
+  }
+]

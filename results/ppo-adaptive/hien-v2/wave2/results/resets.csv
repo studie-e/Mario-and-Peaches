@@ -1,0 +1,10 @@
+seed,arm,original_wins,reset_wins,validation_steps
+711,fixed,7,5,6217
+711,adaptive,5,9,8594
+711,shuffled,6,5,11789
+712,fixed,8,7,6475
+712,adaptive,7,9,6675
+712,shuffled,7,8,12183
+713,fixed,12,9,6762
+713,adaptive,7,10,6782
+713,shuffled,4,10,6780
