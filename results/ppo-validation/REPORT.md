@@ -83,6 +83,36 @@ và số cờ của cả 10 lượt khớp `protocol.json` và các tệp chấm
 - Nhánh random chọn random-0 theo quy tắc đã khóa (trung bình hậu nghiệm lớn nhất trong các điểm đã thử). Baseline và random được chấm cuối
   trong lúc Bayesian Optimization còn tìm, vì cấu hình hai nhánh này không phụ thuộc lượt bayes. Số bước, seed và bộ chấm không đổi.
 
+### Chấm cuối baseline và random, seed train 201–203
+
+Ba notebook đợt 3a, 19,7 giờ Kaggle CPU, 86–91 bước/giây. Mỗi lượt train 1.003.520 bước từ trọng số 1-4, chỉ chấm checkpoint cuối, 20 lượt trên
+mỗi seed 9001, 9002, 9003. Cấu hình khóa ở `bayes/chosen.json` trước khi train: baseline lr 2,5 × 10⁻⁴, β 0,01; random lấy random-0, lr 3,9 × 10⁻⁴,
+β 0,0042. Ba notebook ghi cùng một `chosen.json`, và 10 lượt tìm kiếm trong output trùng từng tệp với bản trong repo.
+
+| Seed train | Nhánh | Cờ 9001 | Cờ 9002 | Cờ 9003 | Tổng | Cờ ở 100 lượt train cuối | Lượt chấm dừng ở x ≥ 3.500 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 201 | baseline | 17/20 | 18/20 | 18/20 | 53/60 | 87% | 0/60 |
+| 201 | random | 0/20 | 0/20 | 1/20 | 1/60 | 7% | 52/60 |
+| 202 | baseline | 0/20 | 0/20 | 0/20 | 0/60 | 0% | 56/60 |
+| 202 | random | 0/20 | 0/20 | 0/20 | 0/60 | 0% | 55/60 |
+| 203 | baseline | 19/20 | 19/20 | 18/20 | 56/60 | 81% | 0/60 |
+| 203 | random | 19/20 | 19/20 | 20/20 | 58/60 | 95% | 0/60 |
+| | **baseline** | | | | **109/180** | | |
+| | **random** | | | | **59/180** | | |
+
+Random trừ baseline, cùng seed train: −52 (201), +0 (202), +2 (203).
+
+- **Không kết luận random search hơn hay kém baseline.** Với 3 cặp, p hai phía nhỏ nhất của phép đảo dấu là 0,25. Hai cặp gần hòa, một cặp lệch
+  52 cờ. Tổng 109 với 59 chủ yếu do một seed.
+- Kết quả có hai kiểu, không có mức giữa. Ba lượt lấy cờ 53–58/60 và không lượt chấm nào tới vùng warp. Ba lượt còn lại được 0–1/60, 52–56/60 lượt
+  chấm dừng ở x ≥ 3.500, tức kẹt ở bẫy warp đã thấy ở mục 3.
+- Seed train ảnh hưởng mạnh hơn cấu hình. Ở seed 202 cả hai cấu hình kẹt warp, ở seed 203 cả hai lấy cờ. Chỉ seed 201 tách hai nhánh.
+- random-0 được 27/40 ở validation nhưng chỉ 59/180 (33%) trên seed mới, thấp hơn baseline 109/180 (61%). Đúng như cảnh báo ở trên: điểm được
+  chọn vì cao nhất trên một seed train thì thiên cao.
+- Tỷ lệ cờ ở 100 lượt train cuối khớp kết quả chấm ở cả 6 lượt (81–95% với lượt tốt, 0–7% với lượt kẹt). Ở ba lượt tốt, cờ đầu tiên khi train
+  xuất hiện ở bước 272–321 nghìn.
+- Nhánh random đã tốn thêm 6.021.120 bước train để chọn cấu hình mà không hơn baseline ở chấm cuối.
+
 ### Thưởng cờ 5 và 30 (tùy chọn)
 
 Giữ cấu hình và seed train 1000 của init-0, chỉ đổi thưởng cờ khi train. Chấm bằng bộ chấm gốc, không shaping. Notebook `optional_flag_bonus`,
@@ -164,7 +194,6 @@ Nhãn test và bảng chấm đầy đủ giữ ngoài Git, ở `test-PRIVATE/` 
 | Việc | Đang chờ |
 |---|---|
 | 5 lượt Bayesian Optimization | Notebook đợt 2 |
-| Chấm cuối baseline và random, seed train 201–203 | Notebook đợt 3a, chạy song song với đợt 2 |
 | Chấm cuối Bayesian Optimization | Notebook đợt 3b, sau đợt 2 |
 | Chấm độc lập 15 checkpoint vòng 3 của Chi | Output Kaggle của Chi. Cách chấm đã khóa ở mục 8 của `PROTOCOL_SUPPLEMENT.md` |
 

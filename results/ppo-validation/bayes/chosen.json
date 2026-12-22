@@ -1,0 +1,17 @@
+{
+ "baseline": {
+  "config": {
+   "algo.lr": 0.00025,
+   "algo.ent_coef": 0.01
+  }
+ },
+ "random": {
+  "trial": "random-0",
+  "config": {
+   "algo.lr": 0.0003913,
+   "algo.ent_coef": 0.004203
+  },
+  "observed": 0.675,
+  "posterior_mean": 0.5243182713407929
+ }
+}

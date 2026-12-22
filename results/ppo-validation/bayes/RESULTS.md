@@ -18,3 +18,21 @@ Mục tiêu: Tổng cờ / 40 trên hai seed validation, bộ chấm gốc, khô
 | flag-5 | 1000 | 0.00025 | 0.01 | 0/40 | 602,112 | 69,737 | 2.16 | 0.0098 | 0.926 | 11.6% |
 
 **Chưa đủ lượt tìm.** init 5/5, bayes 0/5, random 5/5.
+
+## Chấm cuối trên seed mới
+
+Mỗi ô là số cờ theo từng seed chấm, mỗi seed 20 lượt.
+
+| Nhánh | train 201 | train 202 | train 203 | Tổng |
+|---|---|---|---|---|
+| baseline | 17 / 18 / 18 | 0 / 0 / 0 | 19 / 19 / 18 | 109/180 |
+| bayes | chưa chạy | chưa chạy | chưa chạy | 0/0 |
+| random | 0 / 0 / 1 | 0 / 0 / 0 | 19 / 19 / 20 | 59/180 |
+
+| Chênh lệch số cờ, cùng seed train | 201 | 202 | 203 |
+|---|---:|---:|---:|
+| bayes trừ baseline | - | - | - |
+| random trừ baseline | -52 | +0 | +2 |
+| bayes trừ random | - | - | - |
+
+Chênh lệch ghép cặp theo seed train. Với 3 cặp, p hai phía nhỏ nhất của phép đảo dấu là 0,25, nên báo từng cặp, không tuyên bố có ý nghĩa thống kê.
