@@ -23,3 +23,5 @@ PYTHONPATH=. python -m scripts.linh_data_comparison predict \
 ```
 
 Lệnh `predict` chỉ đọc state/feature/entropy, từ chối cột nhãn và dữ liệu trùng đã biết; nó xuất xác suất của hai mô hình, điểm `-entropy` và mã băm trong manifest. Không dùng nhãn test để fit hoặc chọn mô hình.
+
+**Giao thức holdout2 khóa sau thí nghiệm này:** mô hình `old_plus_wave2_development.joblib` mới chỉ có 46 trạng thái A11/A33 đã phân tích, chưa gồm lượt thu mới 53000–53031 nên **không phải** mô hình `mlp_cu_moi` cuối cùng. Khi Hiền bàn giao hai thư mục A11/A33 có `states.csv`, `branches.csv`, `features.npz`, chạy `scripts.linh_holdout2 fit --additional <A11> <A33> --out <thư-mục-mới>`. Sau khi Cúc export đầu vào mù, dùng `scripts.linh_holdout2 predict` để xuất đúng định dạng `state_id,split,model,score` và manifest cho Cúc khóa. Script này đã được thử với dữ liệu giả tạo tạm; chưa có kết quả holdout2 thật.

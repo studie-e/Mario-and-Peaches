@@ -1,0 +1,136 @@
+{
+  "purpose": "exploratory; does not replace locked holdout2 MLP pair",
+  "train_states": 162,
+  "train_episodes": 83,
+  "train_positives": 27,
+  "validation_states": 22,
+  "validation_positives": 6,
+  "folds": [
+    {
+      "states": 33,
+      "episodes": 17,
+      "positives": 6
+    },
+    {
+      "states": 31,
+      "episodes": 16,
+      "positives": 5
+    },
+    {
+      "states": 34,
+      "episodes": 17,
+      "positives": 5
+    },
+    {
+      "states": 32,
+      "episodes": 16,
+      "positives": 6
+    },
+    {
+      "states": 32,
+      "episodes": 17,
+      "positives": 5
+    }
+  ],
+  "input": "frozen CNN 512; policy candidates add entropy, p0..p6, critic from pre-action states only",
+  "target": "D from branch outcomes; binary at D >= 0.5 or continuous D regression",
+  "results": {
+    "mlp_512_baseline": {
+      "train_episode_group_cv": {
+        "pr_auc_D_ge_0_5": 0.4718537004179535,
+        "spearman_D": 0.18240857317321338
+      },
+      "old_wave1_validation": {
+        "pr_auc_D_ge_0_5": 0.3837481962481962,
+        "spearman_D": 0.008641609816184578
+      }
+    },
+    "mlp_pca32": {
+      "train_episode_group_cv": {
+        "pr_auc_D_ge_0_5": 0.42953632189623947,
+        "spearman_D": 0.14261298411178283
+      },
+      "old_wave1_validation": {
+        "pr_auc_D_ge_0_5": 0.3232804232804233,
+        "spearman_D": 0.22715088659685176
+      }
+    },
+    "mlp_pca32_policy": {
+      "train_episode_group_cv": {
+        "pr_auc_D_ge_0_5": 0.5138041261341658,
+        "spearman_D": 0.12871737572515027
+      },
+      "old_wave1_validation": {
+        "pr_auc_D_ge_0_5": 0.30203245040706345,
+        "spearman_D": 0.2308544336609309
+      }
+    },
+    "mlp_policy_only": {
+      "train_episode_group_cv": {
+        "pr_auc_D_ge_0_5": 0.17978142416102155,
+        "spearman_D": -0.06551333727006035
+      },
+      "old_wave1_validation": {
+        "pr_auc_D_ge_0_5": 0.3188128456510809,
+        "spearman_D": -0.04629433830098881
+      }
+    },
+    "ridge_D_pca32_policy": {
+      "train_episode_group_cv": {
+        "pr_auc_D_ge_0_5": 0.25311276279167494,
+        "spearman_D": 0.052640165938028595,
+        "mae_D": 0.25329590518901374
+      },
+      "old_wave1_validation": {
+        "pr_auc_D_ge_0_5": 0.24345238095238095,
+        "spearman_D": -0.09045381525115169,
+        "mae_D": 0.3113918042995713
+      }
+    },
+    "huber_D_pca32_policy": {
+      "train_episode_group_cv": {
+        "pr_auc_D_ge_0_5": 0.18992515360272372,
+        "spearman_D": -0.034015897060396885,
+        "mae_D": 0.24361703283858008
+      },
+      "old_wave1_validation": {
+        "pr_auc_D_ge_0_5": 0.4236737312395207,
+        "spearman_D": 0.06822625655462296,
+        "mae_D": 0.26483118065992445
+      }
+    },
+    "mlp_D_pca32_policy": {
+      "train_episode_group_cv": {
+        "pr_auc_D_ge_0_5": 0.2451622802082984,
+        "spearman_D": 0.05602497547768305,
+        "mae_D": 0.28633542082927843
+      },
+      "old_wave1_validation": {
+        "pr_auc_D_ge_0_5": 0.5823232323232324,
+        "spearman_D": 0.05711111675604726,
+        "mae_D": 0.26595603227615355
+      }
+    },
+    "entropy_low": {
+      "train_episode_group_cv": {
+        "pr_auc_D_ge_0_5": 0.2809251033192669,
+        "spearman_D": 0.0324251280558252
+      },
+      "old_wave1_validation": {
+        "pr_auc_D_ge_0_5": 0.4173791486291486,
+        "spearman_D": -0.04691159614500199
+      }
+    }
+  },
+  "paired_episode_bootstrap_pca_policy_minus_mlp512": {
+    "draws": 2000,
+    "valid_draws": 2000,
+    "seed": 0,
+    "pr_auc_difference_95_interval": [
+      -0.08093187698415918,
+      0.16349165062399834
+    ]
+  },
+  "holdout2_labels_read": false,
+  "warning": "Wave 1 validation helped select the original MLP; CV is exploratory and from already analysed development data."
+}
