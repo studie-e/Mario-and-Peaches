@@ -1,0 +1,112 @@
+{
+  "protocol_version": 2,
+  "label": "D >= 0.5",
+  "threshold_D": 0.5,
+  "feature_version": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+  "selected_model": "mlp",
+  "selection_rule": "highest validation PR-AUC among fitted models; alphabetical tie break",
+  "splits": {
+    "train": {
+      "constant": {
+        "pr_auc": 0.1206896551724138,
+        "positive_rate_top20": 0.1206896551724138,
+        "top20_n": 23,
+        "positives": 14,
+        "states": 116
+      },
+      "random": {
+        "pr_auc": 0.1493133298292183,
+        "positive_rate_top20": 0.08695652173913043,
+        "top20_n": 23,
+        "positives": 14,
+        "states": 116
+      },
+      "entropy_high": {
+        "pr_auc": 0.08434019952432281,
+        "positive_rate_top20": 0.043478260869565216,
+        "top20_n": 23,
+        "positives": 14,
+        "states": 116
+      },
+      "entropy_low": {
+        "pr_auc": 0.23617702718491038,
+        "positive_rate_top20": 0.2608695652173913,
+        "top20_n": 23,
+        "positives": 14,
+        "states": 116
+      },
+      "logistic": {
+        "pr_auc": 0.9999999999999999,
+        "positive_rate_top20": 0.6086956521739131,
+        "top20_n": 23,
+        "positives": 14,
+        "states": 116
+      },
+      "forest": {
+        "pr_auc": 0.9999999999999999,
+        "positive_rate_top20": 0.6086956521739131,
+        "top20_n": 23,
+        "positives": 14,
+        "states": 116
+      },
+      "mlp": {
+        "pr_auc": 0.9999999999999999,
+        "positive_rate_top20": 0.6086956521739131,
+        "top20_n": 23,
+        "positives": 14,
+        "states": 116
+      }
+    },
+    "validation": {
+      "constant": {
+        "pr_auc": 0.2727272727272727,
+        "positive_rate_top20": 0.2727272727272727,
+        "top20_n": 4,
+        "positives": 6,
+        "states": 22
+      },
+      "random": {
+        "pr_auc": 0.36935466494290026,
+        "positive_rate_top20": 0.25,
+        "top20_n": 4,
+        "positives": 6,
+        "states": 22
+      },
+      "entropy_high": {
+        "pr_auc": 0.308759867583397,
+        "positive_rate_top20": 0.25,
+        "top20_n": 4,
+        "positives": 6,
+        "states": 22
+      },
+      "entropy_low": {
+        "pr_auc": 0.4173791486291486,
+        "positive_rate_top20": 0.25,
+        "top20_n": 4,
+        "positives": 6,
+        "states": 22
+      },
+      "logistic": {
+        "pr_auc": 0.5648148148148148,
+        "positive_rate_top20": 0.5,
+        "top20_n": 4,
+        "positives": 6,
+        "states": 22
+      },
+      "forest": {
+        "pr_auc": 0.5414624183006536,
+        "positive_rate_top20": 0.75,
+        "top20_n": 4,
+        "positives": 6,
+        "states": 22
+      },
+      "mlp": {
+        "pr_auc": 0.5748015873015873,
+        "positive_rate_top20": 0.75,
+        "top20_n": 4,
+        "positives": 6,
+        "states": 22
+      }
+    }
+  }
+}

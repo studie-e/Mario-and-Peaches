@@ -1,0 +1,14 @@
+{
+  "states": 138,
+  "splits": {
+    "train": 116,
+    "validation": 22
+  },
+  "feature_version": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+  "source_folders": [
+    "results/ppo-adaptive/hien-v2/wave1/train",
+    "results/ppo-adaptive/hien-v2/wave1/validation"
+  ],
+  "labels": "D >= 0.5",
+  "test_labels_read": false
+}

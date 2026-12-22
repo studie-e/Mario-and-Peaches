@@ -1,0 +1,9 @@
+{
+  "model_sha256": "15eec777c2d1477ed40c67f471dbc72951bee2dff39ceec2c753497ac08c7a7c",
+  "predictions_sha256": "ea6e4af5be90cc6c6233506b2d8c46c160d1a20d88116d31f5c9e71eb01d7c65",
+  "model": "mlp",
+  "states": 55,
+  "label": "D >= 0.5",
+  "feature_version": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+  "test_feature_version_declared": false
+}

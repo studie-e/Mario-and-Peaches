@@ -1,3 +1,5 @@
 # Script chạy trong WSL/Linux phải giữ xuống dòng LF
 *.sh text eol=lf
 *.pdf binary
+*.joblib binary
+results/ppo-adaptive/hien-v2/wave1/linh/blind-test/predictions.csv text eol=lf
