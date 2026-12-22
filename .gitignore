@@ -11,6 +11,13 @@ results/ppo-adaptive/**/queue.lock
 results/ppo-adaptive/**/*.tmp
 results/ppo-adaptive/hien/
 results/ppo-adaptive/**/*.zip
+# Kiểm chứng PPO: checkpoint, file nén tải từ Kaggle, lượt train dở dang
+results/ppo-validation/**/*.pt
+results/ppo-validation/**/*.zip
+results/ppo-validation/**/*.tmp
+results/ppo-validation/**/partial/
+# Nhãn test giữ kín tới khi Linh khóa mô hình
+results/ppo-validation/**/test_part*/
 results/ppo-team-*/frozen/
 results/ppo-team-*/*.pt
 results/ppo-team-*/**/checkpoints/

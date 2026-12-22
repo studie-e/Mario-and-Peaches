@@ -1,0 +1,24 @@
+{
+ "branches": 210,
+ "rejected": {},
+ "not_reached": [],
+ "same_step": [],
+ "stop_reasons": {
+  "time_up": 135,
+  "death": 48,
+  "flag": 27
+ },
+ "branch_steps": 244971,
+ "prefix_steps_if_replayed": 50610,
+ "prefix_steps_run": 7230,
+ "branch_seconds": 6848.7,
+ "contrast": {
+  "original": 4,
+  "replacement": 3,
+  "original_only": 9,
+  "replacement_only": 0,
+  "sets": 30,
+  "p_exact": 0.00390625
+ },
+ "any_difference_p": 4.999750012499375e-05
+}
