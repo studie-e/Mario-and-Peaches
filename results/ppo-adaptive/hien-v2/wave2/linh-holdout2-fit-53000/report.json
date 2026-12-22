@@ -1,0 +1,46 @@
+{
+  "model_sha256": "74e69a6cddd703258ff9688ead9dc95e30302a409459e2bf32c26a76654e4567",
+  "train_states": 226,
+  "positives": 40,
+  "wave2_development": {
+    "A11": {
+      "states": 22,
+      "episodes": 12,
+      "positives": 8
+    },
+    "A33": {
+      "states": 24,
+      "episodes": 12,
+      "positives": 5
+    }
+  },
+  "additional": {
+    "A11": {
+      "states": 32,
+      "positives": 6,
+      "episodes": 16
+    },
+    "A33": {
+      "states": 32,
+      "positives": 7,
+      "episodes": 16
+    }
+  },
+  "selection_states": 22,
+  "protocol_locked_at": "2026-12-22T17:18:52+07:00",
+  "source_files_sha256": {
+    "A11": {
+      "states.csv": "cab6673bec0b9c9c5a5e6f9540a84bd28986619ffc71bc70c8719089659e6567",
+      "branches.csv": "22ad057e0ffbf12875ccb4913fc6e6e90a3ea04e55d34ce1c0a88cc17d61f409",
+      "features.npz": "87e9b596e99d10ff229fbf438d68c2d65ab3164f209ab31e37b69df852e69b5b",
+      "metrics.csv": "e9e0e8c31108408e75b74059236d1f12fdd0b1943c7aa1808eb8da26dacd634b"
+    },
+    "A33": {
+      "states.csv": "54f03028ba725c67e03bdccaebd88a86f316509fbe27276192a1ff44b9fe4c5c",
+      "branches.csv": "a6abb981e6cf4561f5f01105dfc1a732785318df14ba7952f7e4bd2804cc435e",
+      "features.npz": "a35ed96b09b723206b9c47e0fb2c4c9040ba52f02c7dcecfdb8a769bb5e41891",
+      "metrics.csv": "88413cbd06a7dc1159fa0a92814eae889c10939cb774e52567ee973d1888d4b4"
+    }
+  },
+  "holdout_labels_read": false
+}

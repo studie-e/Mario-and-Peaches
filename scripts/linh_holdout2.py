@@ -45,6 +45,7 @@ def load_additional(folders: list[Path], known_ids: set[str], known_hashes: set[
     for index, folder in enumerate(folders):
         states = file_rows(folder / "states.csv")
         branches = file_rows(folder / "branches.csv")
+        metrics = file_rows(folder / "metrics.csv")
         if not states or not branches:
             raise ValueError(f"Empty additional data: {folder}")
         checkpoints = {row["checkpoint"] for row in states}
@@ -58,6 +59,17 @@ def load_additional(folders: list[Path], known_ids: set[str], known_hashes: set[
         valid_states = [row for row in states if row["status"] == "ok"]
         if len({row["state_id"] for row in states}) != len(states):
             raise ValueError(f"Duplicate additional state IDs: {folder}")
+        expected_seeds = set(range(53000, 53016)) if checkpoint == "A11" else set(range(53016, 53032))
+        actual_seeds = {int(row["prefix_seed"]) for row in states}
+        if actual_seeds != expected_seeds or len(valid_states) != 32 or len(states) != 32:
+            raise ValueError(f"Missing planned additional episodes/states: {folder}")
+        if any(sum(int(row["prefix_seed"]) == seed for row in valid_states) != 2
+               for seed in expected_seeds):
+            raise ValueError(f"Expected two reached states per additional episode: {folder}")
+        if (len(metrics) != len(valid_states) or len({row["state_id"] for row in metrics}) != len(metrics)
+                or {row["state_id"] for row in metrics} != {row["state_id"] for row in valid_states}):
+            raise ValueError(f"Additional metrics do not match states: {folder}")
+        metrics_by_id = {row["state_id"]: row for row in metrics}
         with np.load(folder / "features.npz", allow_pickle=False) as data:
             feature_ids = [str(value) for value in data["state_id"]]
             matrix = np.asarray(data["features"], dtype=np.float32)
@@ -83,11 +95,19 @@ def load_additional(folders: list[Path], known_ids: set[str], known_hashes: set[
                 raise ValueError(f"State/observation overlap: {key}")
             if not np.isfinite(float(state["entropy"])):
                 raise ValueError(f"Invalid entropy: {key}")
+            probabilities = np.asarray([float(state[f"p{action}"]) for action in range(7)])
+            if (not np.isfinite(probabilities).all() or (probabilities < 0).any()
+                    or not np.isclose(probabilities.sum(), 1, atol=1e-5)):
+                raise ValueError(f"Invalid policy probabilities: {key}")
             sets = groups[key]
             if set(sets) != set(range(4701, 4711)):
                 raise ValueError(f"Missing continuation seeds: {key}")
             outcomes = np.asarray([sets[s] for s in sorted(sets)], dtype=np.float64)
             d = float(np.ptp(outcomes.mean(axis=0)))
+            metric = metrics_by_id[key]
+            if (metric["checkpoint"] != checkpoint or metric["episode"] != state["episode"]
+                    or int(metric["sets"]) != 10 or not np.isclose(float(metric["D"]), d)):
+                raise ValueError(f"Additional metrics disagree with branches: {key}")
             label = int(d >= 0.5 - 1e-9)
             all_ids.append(key)
             all_features.append(features[key])
@@ -138,6 +158,10 @@ def fit(folders: list[Path], out: Path):
               "positives": int(y[train].sum() + dev_y.sum() + add_y.sum()),
               "wave2_development": dev_counts, "additional": add_counts,
               "selection_states": len(selection_ids), "protocol_locked_at": protocol["locked_at"],
+              "source_files_sha256": {folder.name: {
+                  name: sha256((folder / name).read_bytes())
+                  for name in ("states.csv", "branches.csv", "features.npz", "metrics.csv")}
+                  for folder in folders},
               "holdout_labels_read": False}
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
