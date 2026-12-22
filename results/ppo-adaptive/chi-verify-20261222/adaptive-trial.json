@@ -1,6 +1,7 @@
 {
   "format": "chi-adaptive-ppo-trial-plan-v1",
-  "status": "prepared_dry_run_only_not_launched",
+  "status": "superseded_draft_pre_lock_not_launched",
+  "superseded_by": "results/ppo-adaptive/chi-verify-20261222/official-protocol.json",
   "training_launched": false,
   "round": 3,
   "protocol_version": 2,

@@ -30,8 +30,8 @@ Ví dụ bật β cố định 0,03 và loss phụ:
         adaptive.aux_features_npz=results/ppo-adaptive/hien-v2/wave1/train/features.npz
 
 Các chế độ β: ``off``, ``fixed``, ``mean`` (truyền β trung bình tập train qua
-``beta_value``), ``shuffled`` (xáo u trong minibatch) và ``learned`` (nạp
-manifest dự đoán đã đóng băng qua ``scripts.chi_predictor_loader``).
+``beta_value``), ``shuffled`` (xáo u một lần trên toàn rollout, giữ β theo mẫu qua các epoch)
+và ``learned`` (nạp manifest dự đoán đã đóng băng qua ``scripts.chi_predictor_loader``).
 
 Loss phụ nhận ``obs`` uint8 (nếu có ``aux_obs_npz``) hoặc ``features`` 512 chiều
 của bộ mã hóa chung đã đóng băng (``aux_features_npz``). Theo V2, loss phụ chỉ
@@ -258,7 +258,7 @@ def build_aux_batch(cfg, adaptive):
     return batch, summary
 
 
-def build_beta(adaptive):
+def build_beta(adaptive, *, train_seed=0):
     """Trả ``(beta_fn, u_predictor, metadata)`` theo ``adaptive.beta_mode``."""
     mode = str(adaptive.beta_mode)
     if mode == "off":
@@ -270,9 +270,16 @@ def build_beta(adaptive):
     meta = {"beta_mode": mode, "predictor": predictor.metadata}
     if mode == "learned":
         return None, predictor, meta
+    seed_base = 100_000 * int(train_seed) + int(adaptive.beta_shuffle_seed)
     beta_fn = shuffled_beta_fn(predictor, beta_min=float(adaptive.beta_min),
-                               beta_max=float(adaptive.beta_max),
-                               seed=int(adaptive.beta_shuffle_seed))
+                               beta_max=float(adaptive.beta_max), seed=seed_base)
+    meta.update({
+        "shuffle_scope": "rollout",
+        "shuffle_seed_base": seed_base,
+        "shuffle_seed_formula": "100000 * train_seed + beta_shuffle_seed + rollout_index",
+        "rollout_index_starts_at": 1,
+        "beta_attached_across_minibatches_and_epochs": True,
+    })
     return beta_fn, None, meta
 
 
@@ -282,7 +289,7 @@ def build_context(cfg):
     adaptive_dict = OmegaConf.to_container(adaptive, resolve=True)
     if not adaptive.enabled:
         return {"enabled": False, "adaptive": adaptive_dict}
-    beta_fn, u_predictor, beta_meta = build_beta(adaptive)
+    beta_fn, u_predictor, beta_meta = build_beta(adaptive, train_seed=int(cfg.get("seed", 0)))
     aux_batch = aux_summary = None
     if float(adaptive.aux_coef) > 0:
         aux_batch, aux_summary = build_aux_batch(cfg, adaptive)

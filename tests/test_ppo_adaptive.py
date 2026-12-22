@@ -258,7 +258,7 @@ def test_adaptive_update_constant_beta_matches_original_update():
         assert torch.allclose(po, pa, atol=1e-5)
 
 
-def test_adaptive_update_u_predictor_is_no_grad_and_shuffled_with_minibatches():
+def test_adaptive_update_u_predictor_is_no_grad_and_matches_minibatches():
     torch.manual_seed(0)
     model = _TinyAC()
     batch = _rollout(model, n=32, seed=5)
@@ -466,21 +466,24 @@ def test_constant_beta_fn_and_validation():
             constant_beta_fn(bad)
 
 
-def test_shuffled_beta_fn_preserves_marginal_and_is_reproducible():
+def test_shuffled_beta_fn_preserves_rollout_marginal_and_is_reproducible():
     obs = torch.arange(32, dtype=torch.float32).unsqueeze(1) / 31.0
-    flags = []
+    flags, chunks = [], []
 
     def predictor(x):
         flags.append(torch.is_grad_enabled())
+        chunks.append(x.clone())
         return x[:, 0]
 
-    fn_a = shuffled_beta_fn(predictor, seed=0)
-    fn_b = shuffled_beta_fn(predictor, seed=0)
-    fn_c = shuffled_beta_fn(predictor, seed=1)
+    fn_a = shuffled_beta_fn(predictor, seed=0, predictor_batch_size=8)
+    fn_b = shuffled_beta_fn(predictor, seed=0, predictor_batch_size=8)
+    fn_c = shuffled_beta_fn(predictor, seed=1, predictor_batch_size=8)
+    assert fn_a.scope == "rollout" and fn_a.seed == 0
     state = torch.get_rng_state()
     beta_a = fn_a(obs)
     assert torch.equal(state, torch.get_rng_state())
-    assert flags == [False]
+    assert flags == [False] * 4
+    assert torch.equal(torch.cat(chunks), obs)
     beta_b = fn_b(obs)
     beta_c = fn_c(obs)
     assert torch.equal(beta_a, beta_b)
@@ -491,12 +494,68 @@ def test_shuffled_beta_fn_preserves_marginal_and_is_reproducible():
     assert beta_a.shape == (32,) and not beta_a.requires_grad
     assert 0.003 - 1e-7 <= float(beta_a.min()) and float(beta_a.max()) <= 0.03 + 1e-7
 
+    generator = torch.Generator(device="cpu").manual_seed(2)
+    second_expected = expected[torch.randperm(32, generator=generator)]
+    assert torch.equal(fn_a(obs), second_expected)
+    assert torch.equal(fn_b(obs), second_expected)
     with pytest.raises(ValueError):
         shuffled_beta_fn(lambda x: torch.ones(x.shape[0] + 1))(obs)
     with pytest.raises(ValueError):
         shuffled_beta_fn(lambda x: torch.full((x.shape[0],), 1.5))(obs)
     with pytest.raises(ValueError):
         shuffled_beta_fn(lambda x: torch.full((x.shape[0],), -0.1))(obs)
+    with pytest.raises(ValueError):
+        shuffled_beta_fn(predictor, predictor_batch_size=0)
+
+
+def test_shuffled_rollout_beta_stays_attached_through_all_minibatches(monkeypatch):
+    import mario_ppo.ppo_adaptive as adaptive
+
+    torch.manual_seed(19)
+    model = _TinyAC()
+    batch = _rollout(model, n=32, seed=8)
+    seen = []
+    calls = []
+
+    def predictor(obs):
+        calls.append(obs.detach().clone())
+        return torch.sigmoid(obs[:, 0])
+
+    beta_fn = shuffled_beta_fn(predictor, seed=23, predictor_batch_size=7)
+    original_loss = adaptive.adaptive_ppo_loss
+
+    def record_loss(new_logp, entropy, values, mb, cfg, beta_per_sample=None):
+        seen.append((mb["obs"].detach().clone(), beta_per_sample.detach().clone()))
+        return original_loss(new_logp, entropy, values, mb, cfg, beta_per_sample)
+
+    monkeypatch.setattr(adaptive, "adaptive_ppo_loss", record_loss)
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-2)
+    cfg = _cfg(update_epochs=3, num_minibatches=4)
+    torch.manual_seed(123)
+    stats = adaptive_ppo_update(model, optimizer, batch, cfg, beta_fn=beta_fn)
+
+    assert stats["minibatch_updates"] == 12
+    assert len(calls) == 5  # ceil(32 / 7): one pass over this rollout, not once per minibatch/epoch
+    assert sum(len(chunk) for chunk in calls) == len(batch["obs"])
+    assert len(seen) == 12
+    beta_for_obs = {}
+    for obs_mb, beta_mb in seen[:4]:
+        for obs_row, beta in zip(obs_mb, beta_mb):
+            key = obs_row.cpu().numpy().tobytes()
+            assert key not in beta_for_obs
+            beta_for_obs[key] = float(beta)
+    assert len(beta_for_obs) == 32
+    for epoch in range(3):
+        recovered = {}
+        for obs_mb, beta_mb in seen[epoch * 4:(epoch + 1) * 4]:
+            for obs_row, beta in zip(obs_mb, beta_mb):
+                recovered[obs_row.cpu().numpy().tobytes()] = float(beta)
+        assert recovered == beta_for_obs
+    original_u = torch.sigmoid(batch["obs"][:, 0])
+    expected_marginal = beta_from_u(original_u).sort().values
+    actual_marginal = torch.tensor(list(beta_for_obs.values())).sort().values
+    assert torch.allclose(actual_marginal, expected_marginal, atol=1e-7, rtol=0)
+    assert all(math.isfinite(value) for value in stats.values())
 
 
 def test_branch_aux_targets_D_vs_D_cv_and_prior_weighting():

@@ -107,7 +107,7 @@ Trong 13 trạng thái quan trọng mới, 7 trạng thái có R dưới 0,0017.
 
 Sau khi ghép commit `20aa70d`, [kiểm thử trên một batch tổng hợp](../../../../tests/test_hien_wave2.py) xác nhận [pilot](../../../../scripts/hien_beta_pilot.py) và [bản của Chi](../../../../mario_ppo/ppo_adaptive.py) cho trọng số trùng khớp khi dùng cùng u(s), cùng thứ tự minibatch và cùng trạng thái Adam ban đầu. Phép thử này kiểm tra công thức và cập nhật, chưa xác nhận hai lượt train thực tế sẽ giống nhau.
 
-[Kế hoạch 5 cấu hình của Chi](../../chi-verify-20261222/adaptive-trial.json) bắt đầu từ mô hình chuyển giao 1-4 với Adam mới và xáo β trong từng minibatch. Pilot trên Kaggle tiếp tục C11 và xáo một lần trên toàn bộ đợt thu mẫu. Hai thí nghiệm cần báo riêng. Trong 9 lượt đã chạy, chưa có hai đối chứng β cao cố định và β cố định bằng trung bình trên tập train.
+[Giao thức chính thức đã khóa của Chi](../../chi-verify-20261222/official-protocol.json) bắt đầu từ đúng trọng số chuyển giao 1-4 đã ghim, `global_step=0`, Adam mới; chạy năm nhánh trên ba seed train với 8.192 bước mỗi nhánh/seed. β-xáo dùng một hoán vị trên toàn rollout và giữ β đi cùng mẫu qua các minibatch/epoch. [Kế hoạch dry-run trước đó](../../chi-verify-20261222/adaptive-trial.json) là bản nháp một seed, xáo trong minibatch và đã được đánh dấu superseded. Pilot Kaggle vẫn là thí nghiệm khác: tiếp tục C11 và xáo một lần trên toàn bộ đợt thu mẫu. Không gộp hai thiết kế. Chưa có lượt chính thức nào được chạy.
 
 ### Thiết lập của pilot
 

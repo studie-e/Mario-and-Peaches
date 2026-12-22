@@ -2,6 +2,9 @@
 
 ## Bản V2 ngày 22/12
 
+- **Thử nghiệm PPO thích nghi của Chi:** [giao thức chính thức đã khóa](chi-verify-20261222/official-protocol.json), chưa chạy. Mốc chung là trọng số 1-4 đã ghim SHA-256, `global_step=0` và Adam mới. β-xáo dùng một hoán vị trên toàn rollout rồi giữ β theo mẫu qua các minibatch/epoch; không dùng bản nháp một seed trong [kế hoạch dry-run cũ](chi-verify-20261222/adaptive-trial.json) làm giao thức chính thức.
+- [Kiểm predictor với ảnh thật](chi-verify-20261222/real-image-input-verify.json) chỉ xác nhận đường `uint8 obs → encoder đóng băng → predictor V2 → PPO update`; sáu ảnh probe không phải trạng thái Wave 1, và đây không phải kết quả huấn luyện.
+
 - [Gói dữ liệu cho Linh và Cúc](hien-v2/wave1/README.md) có 116 trạng thái train, 22 validation và 55 test. Chỉ dùng nhãn train và validation. Gói test riêng do Cúc giữ không đưa lên Git.
 - [Đối chứng 3,77 điểm trên seed 22](REPORT.md) có đủ bốn lượt. Xem [chỉ số tính lại ở độ chính xác kép](reward61/audit.json). Phép chạy seed 11 dừng do chưa khớp trọng số.
 - Từ gốc repo, chạy `python -m scripts.hien_wave1 --zip hien-linh-wave1-v2.zip` để đóng gói bộ dự đoán. Bộ demo và pilot dưới đây chỉ dùng kiểm tra mã.

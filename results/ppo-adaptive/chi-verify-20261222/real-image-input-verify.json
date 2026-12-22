@@ -1,0 +1,38 @@
+{
+  "kind": "interface_check_only_not_training_result",
+  "all_passed": true,
+  "observations": {
+    "path": "results/ppo-team-20261220/observations.npz",
+    "sha256": "213957c7a76274549cb65e0bf92933063e75d5aabeee19de849bb2e8797c0014",
+    "source": "six pinned real PPO probe observations; not Wave 1 states",
+    "count": 6,
+    "dtype": "torch.uint8",
+    "shape_per_observation": [
+      4,
+      84,
+      84
+    ],
+    "labels_accessed": false
+  },
+  "predictor": {
+    "format": "chi-frozen-u-predictor-v2",
+    "model_sha256": "15eec777c2d1477ed40c67f471dbc72951bee2dff39ceec2c753497ac08c7a7c",
+    "encoder_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "u_shape": [
+      6
+    ],
+    "u_min": 0.008613222278654575,
+    "u_max": 0.9731147289276123,
+    "image_path_vs_raw_feature_path_max_abs_diff": 0.0,
+    "frozen_encoder_requires_grad": false
+  },
+  "ppo_update_interface": {
+    "used_real_uint8_images": true,
+    "minibatches": 2,
+    "learned_beta_mean": 0.009241126710548997,
+    "statistics_finite": true,
+    "checkpoint_written": false,
+    "actions_or_rewards_are_experimental_results": false
+  },
+  "test_labels_used": false
+}
