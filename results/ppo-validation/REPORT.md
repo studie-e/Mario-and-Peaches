@@ -83,6 +83,24 @@ và số cờ của cả 10 lượt khớp `protocol.json` và các tệp chấm
 - Nhánh random chọn random-0 theo quy tắc đã khóa (trung bình hậu nghiệm lớn nhất trong các điểm đã thử). Baseline và random được chấm cuối
   trong lúc Bayesian Optimization còn tìm, vì cấu hình hai nhánh này không phụ thuộc lượt bayes. Số bước, seed và bộ chấm không đổi.
 
+### Thưởng cờ 5 và 30 (tùy chọn)
+
+Giữ cấu hình và seed train 1000 của init-0, chỉ đổi thưởng cờ khi train. Chấm bằng bộ chấm gốc, không shaping. Notebook `optional_flag_bonus`,
+4,3 giờ Kaggle CPU.
+
+| Lượt | Thưởng cờ | Cờ khi train | Cờ 8101 | Cờ 8102 | Tổng | x cuối TB khi chấm | 100 lượt train cuối dừng ở x ≥ 3.500 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| init-0 | 10 | 1/3.218 | 1/20 | 0/20 | 1/40 | 2.995 / 3.123 | 70 |
+| flag-5 | 5 | 1/3.210 | 0/20 | 0/20 | 0/40 | 3.420 / 3.265 | 71 |
+| flag-30 | 30 | 1/3.211 | 0/20 | 0/20 | 0/40 | 3.009 / 3.335 | 74 |
+
+- **Phép thử này không đo được tác dụng của thưởng cờ.** Thưởng cờ chỉ được trả khi lấy cờ. Cả ba lượt lấy cờ đúng một lần khi train, ở cùng
+  bước 468.784. Trước đó ba lượt trùng nhau ở cả 2.893 lượt chơi đầu (cùng bước, cùng x, cùng thưởng), vì cùng seed và chưa lượt nào nhận thưởng
+  cờ. Thưởng cờ chỉ có thể tác động trong 133 nghìn bước cuối, từ đúng một lần nhận thưởng.
+- Chênh lệch 1/40 với 0/40 là nhiễu từ đoạn train cuối, không phải tác dụng của mức thưởng.
+- Cả ba đều kẹt ở bẫy warp: khoảng 70% lượt train cuối dừng ở x ≥ 3.500, xa hơn điểm lấy cờ x 3.161. Vấn đề ở 4-2 là mô hình hiếm khi tới cờ,
+  nên chỉnh độ lớn thưởng cờ không giúp được. Muốn đo thưởng cờ thì phải dùng cấu hình đã lấy cờ thường xuyên khi train, như random-0, và nhiều seed.
+
 ## 6. Dự đoán trạng thái quan trọng trên 100 lượt mới
 
 Hiền chạy các notebook phân nhánh của Cúc (commit `fb5e7dd`). Cúc kiểm lại độc lập: cả ba tập khớp bảng 100 lượt, `metrics.csv` tính lại trùng

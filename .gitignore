@@ -67,3 +67,4 @@ tmp/round3-holdout-input/
 
 # Mọi checkpoint PyTorch. 110 tệp .pt đã theo dõi vẫn giữ nguyên; bản mới cần nộp thì dùng git add -f
 *.pt
+*.zip

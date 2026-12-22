@@ -1,0 +1,49 @@
+{
+ "stage": "flag",
+ "index": 5,
+ "name": "flag-5",
+ "config": {
+  "algo.lr": 0.00025,
+  "algo.ent_coef": 0.01,
+  "env.shaping_flag_bonus": 5
+ },
+ "train_seed": 1000,
+ "requested_steps": 602112,
+ "eval_seeds": [
+  8101,
+  8102
+ ],
+ "objective": 0.0,
+ "evals": [
+  {
+   "seed": 8101,
+   "wins": 0,
+   "episodes": 20,
+   "mean_x": 3420.05
+  },
+  {
+   "seed": 8102,
+   "wins": 0,
+   "episodes": 20,
+   "mean_x": 3265.15
+  }
+ ],
+ "eval_steps": 69737,
+ "train_steps": 602112,
+ "sps": 83.3,
+ "lr_first": 0.00025,
+ "lr_last": 1.7006802721088455e-06,
+ "kl_mean": 0.009799523809523808,
+ "kl_max": 0.02588,
+ "clipfrac_mean": 0.10474061224489796,
+ "entropy_first": 1.11799,
+ "entropy_last": 0.92587,
+ "value_loss_last": 0.04753,
+ "train_flag_rate_last100": 0.0,
+ "stall_rate": 0.11557632398753893,
+ "warp_step_rate": 0.09050309576955783,
+ "checkpoint_sha256": "d78021c53a459eb20a7945cc960748d5a6d2a1ec2a84c81d965f90dc16a19a7a",
+ "train_seconds": 7249.7,
+ "seconds": 7764.9,
+ "cpu_count": 4
+}

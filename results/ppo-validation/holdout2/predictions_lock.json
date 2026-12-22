@@ -1,0 +1,29 @@
+{
+ "locked_at": "2026-12-22T21:22:10+07:00",
+ "predictions_sha256": "949a6424c1e22214a1eb9b3ec5f70e4018caf87def22a8beab10a223a5a27684",
+ "manifest_sha256": "09e49446a4bfbe72d9788c6b972b7b23476530508b77bf6f720041d5d36a120a",
+ "models": {
+  "mlp_cu": {
+   "states": 92,
+   "sha256": "5d264d1845b7cbcc04616e6e61e4b6476227ae0cbb4bffe74a476b2efbea527e",
+   "train_states": 116,
+   "train_checkpoints": [
+    "B11",
+    "C11",
+    "C33"
+   ]
+  },
+  "mlp_cu_moi": {
+   "states": 92,
+   "sha256": "74e69a6cddd703258ff9688ead9dc95e30302a409459e2bf32c26a76654e4567",
+   "train_states": 226,
+   "train_checkpoints": [
+    "A11",
+    "A33",
+    "B11",
+    "C11",
+    "C33"
+   ]
+  }
+ }
+}

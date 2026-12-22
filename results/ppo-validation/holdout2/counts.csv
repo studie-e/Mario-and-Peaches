@@ -1,0 +1,9 @@
+checkpoint,group,planned_episodes,planned_states,scored_episodes,scored_states,positive_D,positive_D_cv,excluded
+B11,cũ,6,12,6,12,0,0,0
+C11,cũ,6,12,6,11,3,3,1
+C33,cũ,6,12,6,12,0,0,0
+A11,thêm mới,6,12,6,12,3,3,0
+A33,thêm mới,6,12,6,12,5,5,0
+A22,chưa train,6,12,6,12,0,0,0
+B33,chưa train,6,12,5,10,3,3,2
+C22,chưa train,6,12,6,11,3,2,1

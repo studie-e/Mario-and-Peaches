@@ -1,0 +1,16 @@
+{
+ "states": 92,
+ "by_checkpoint": {
+  "B11": 12,
+  "C11": 11,
+  "C33": 12,
+  "A11": 12,
+  "A33": 12,
+  "A22": 12,
+  "B33": 10,
+  "C22": 11
+ },
+ "encoder_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+ "states_sha256": "bc8ec36effad75c012a2f27961559ffc3c1c4e99c0423d670a36161445da6845",
+ "features_sha256": "877732fd0cd0f0d864a3541fc24e4e8bed565748281c7645740f3e08d7aae0ca"
+}
