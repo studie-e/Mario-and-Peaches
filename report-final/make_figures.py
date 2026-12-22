@@ -43,7 +43,7 @@ def finish(fig, axes, filename, legend=True):
     if legend:
         handles, labels = axes.flat[0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="lower center", ncol=len(labels),
-                   frameon=False, fontsize=11, bbox_to_anchor=(0.5, -0.04))
+                   frameon=False, fontsize=11, bbox_to_anchor=(0.5, -0.13))
     fig.savefig(OUT / filename, dpi=220, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
 

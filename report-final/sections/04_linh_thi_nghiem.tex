@@ -19,17 +19,19 @@ Chi & 0,99 & 2 & 20 & 3.161,0 \\
 \bottomrule
 \end{tabularx}
 \par}\par\medskip
-\par\noindent\captionof{table}{Bước train đầu tiên đạt từng ngưỡng chạm cờ trên 1-1 (k = nghìn bước).}\label{tab:gamma-moc}
-\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\dimexpr\linewidth-2pt\relax}{@{}Q{1.54}Q{0.82}Q{0.82}Q{0.82}@{}}
+\begin{table}[!htbp]
+\centering
+\caption{Bước train đầu tiên đạt từng ngưỡng chạm cờ trên 1-1 (k = nghìn bước).}\label{tab:gamma-moc}
+{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{1.54}Q{0.82}Q{0.82}Q{0.82}@{}}
 \toprule Cấu hình & Flag $\geq0{,}5$ & Flag $\geq0{,}8$ & Flag $\geq0{,}95$ \\
 \midrule $\gamma=0{,}9$, seed 1 & 741k & 963k & 1.225k \\
 $\gamma=0{,}9$, seed 2 & 479k & 750k & 1.237k \\
 $\gamma=0{,}99$, seed 1 & 1.196k & 2.073k & 2.675k \\
 $\gamma=0{,}99$, seed 2 & 930k & 1.409k & 2.220k \\
 \bottomrule
-\end{tabularx}
-\par}\par\medskip
+\end{tabularx}\par}
+\end{table}
 
 Theo cửa sổ train (Bảng~\ref{tab:gamma-moc}), hai lượt $\gamma=0{,}9$ đạt các ngưỡng sớm hơn, nhưng lượt $\gamma=0{,}99$ seed 1 đã resume nên cặp này không sạch để ước lượng tác động nhân quả của $\gamma$. Giả thuyết đặt ra là \emph{ổn định hơn ở cuối màn}, không phải hiệu quả mẫu. Trên 20 lượt chấm cùng seed 2026 (Bảng~\ref{tab:gamma-20}), hai lượt $\gamma=0{,}99$ đạt 20/20, hai lượt $\gamma=0{,}9$ đạt 19/20. Chênh lệch một lượt và chỉ một seed chấm chưa đủ để xác nhận hay bác bỏ giả thuyết ổn định; cần nhiều seed chấm và lượt train không bị resume. Nhóm chọn checkpoint Cúc làm nguồn vì đạt 20/20 và 100/100 theo giao thức đã dùng, không quy kết lựa chọn đó cho riêng $\gamma$.
 
@@ -37,14 +39,16 @@ Theo cửa sổ train (Bảng~\ref{tab:gamma-moc}), hai lượt $\gamma=0{,}9$ �
 
 Giả thuyết trước khi chạy là trọng số học từ màn 1-1 giúp tác tử học nhanh hơn trong giai đoạn đầu của màn 1-4. Mỗi cặp có cùng $\gamma=0{,}99$, seed train 1 và lịch \code{total_steps} đặt trước; chỉ khác cách khởi tạo trọng số. Lượt chuyển giao nạp checkpoint 1-1 và đặt lại bước về 0, còn lượt từ đầu dùng khởi tạo ngẫu nhiên. Cặp 2M chạy trên cùng máy. Các lượt đều dùng reward cơ sở. Model shaping của Chi được đánh giá như một ứng viên riêng.
 
-\par\noindent\captionof{table}{Chuyển giao và học từ đầu trên 1-4, seed đánh giá 2026. Các ô là số lượt chạm cờ.}\label{tab:chuyen-giao}
-\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\dimexpr\linewidth-2pt\relax}{@{}Q{0.75}Q{1.12}Q{1.02}Q{1.12}Q{0.99}@{}}
+\begin{table}[!htbp]
+\centering
+\caption{Chuyển giao và học từ đầu trên 1-4, seed đánh giá 2026. Các ô là số lượt chạm cờ.}\label{tab:chuyen-giao}
+{\small\setstretch{1.12}\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}Q{0.75}Q{1.12}Q{1.02}Q{1.12}Q{0.99}@{}}
 \toprule Ngân sách & Chuyển giao / 100 & Từ đầu / 100 & Chuyển giao / 20 & Từ đầu / 20 \\
 \midrule 1M & 94 & 91 & 17 & 19 \\
 2M & 97 & 98 & 20 & 20 \\
 \bottomrule
-\end{tabularx}
-\par}\par\medskip
+\end{tabularx}\par}
+\end{table}
 
 \par\noindent Kết quả cuối của hai cách khởi tạo gần như ngang nhau (Bảng~\ref{tab:chuyen-giao}). Ở 1M, lượt từ đầu cao hơn khi chấm 20 lượt (19 so với 17), còn chuyển giao cao hơn khi chấm 100 lượt (94 so với 91). Ở 2M, hai cách cùng đạt 20/20 và chỉ chênh một lượt thắng khi chấm 100 lượt. Mỗi ô chỉ có một seed train nên chưa thể kết luận chuyển giao làm tăng xác suất hoàn thành cuối cùng. Mục~\ref{sec:chuyen-giao} vì vậy chỉ xem xét lợi thế về tốc độ đạt một số mốc trong quá trình học. \par

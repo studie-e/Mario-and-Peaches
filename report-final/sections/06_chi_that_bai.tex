@@ -29,9 +29,11 @@ Lượt train thăm dò của Chi trên 4-2 dùng thưởng theo vị trí $x$. 
 
 Nhóm đã chạy đối chứng A/B/C \emph{sau} thăm dò này (Bảng~\ref{tab:reward-42}). Cả chín lượt dùng cùng checkpoint nguồn 1-4, cùng PPO, ngân sách 1.003.520 bước, ba seed train 11/22/33 và ba seed chấm 2026/123/731 (20 lượt mỗi seed chấm). Cả ba giữ thưởng $x$ cơ sở, thưởng cờ, phạt kẹt và cắt lượt như nhau. A không cộng thưởng tiến độ; B cộng $0{,}01$ cho mỗi pixel lập kỷ lục $x$; C như B nhưng dừng cộng sau $x=3.161$.
 
-\par\noindent\captionof{table}{Đối chứng A/B/C trên 4-2. Mỗi cột seed chấm có 20 lượt; Warp là số lượt kết thúc tại $x=3.518\text{--}3.569$ trong 60 lượt.}\label{tab:reward-42}
-\noindent{\small\setstretch{1.08}\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\dimexpr\linewidth-2pt\relax}{@{}Yrrrrr@{}}
+\begin{table}[!htbp]
+\centering
+\caption{Đối chứng A/B/C trên 4-2. Mỗi cột seed chấm có 20 lượt; Warp là số lượt kết thúc tại $x=3.518\text{--}3.569$ trong 60 lượt.}\label{tab:reward-42}
+{\small\setstretch{1.08}\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
 \toprule Model & 2026 & 123 & 731 & Cờ/60 & Warp/60 \\
 \midrule
 A11 & 14 & 13 & 15 & 42 & 0 \\
@@ -46,7 +48,8 @@ C11 & 19 & 20 & 19 & 58 & 0 \\
 C22 & 19 & 18 & 17 & 54 & 0 \\
 C33 & 0 & 0 & 0 & 0 & 59 \\
 \bottomrule
-\end{tabularx}\par}\par\medskip
+\end{tabularx}\par}
+\end{table}
 
 Tổng cờ của A, B, C lần lượt là 90, 97 và 112/180, nhưng hiệu ứng theo seed train đổi chiều: C trừ B là $+57$, $-2$, $-40$ cờ ở seed 11, 22, 33. Chặn thưởng tiến độ giúp B11 thành C11 đi từ 55 lượt warp xuống 0, nhưng B33 thành C33 lại đi từ 0 lên 59. Cả A22 cũng có 38 lượt warp dù không có thưởng tiến độ bổ sung. Kết quả ủng hộ việc \emph{vùng warp là một cơ chế thất bại quan trọng}, nhưng không chứng minh trần thưởng C ngăn được warp một cách ổn định hoặc riêng phần thưởng B gây ra bẫy. Ba seed train mỗi cấu hình còn ít; cần seed mới và ghi lựa chọn ngay tại chỗ rẽ để kiểm tra cơ chế.
 
