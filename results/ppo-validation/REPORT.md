@@ -8,7 +8,7 @@ Giao thức khóa trong `protocol.json` trước khi mở nhánh nào. Người 
 |---|---:|---:|---:|---:|---:|---:|
 | `branches.csv` (Hiền) | 3 | 4101–4105 | 105 | 15/15 | 0 | 94.384, cộng 23.660 bước phát lại |
 | `chi21_12_seeds.csv` (Cúc) | 1 | 12 trong 30 seed đã khóa | 84 | 12/12 | 0 | 92.721, cộng 2.892 bước phát lại |
-| `branches/chi21/` (Cúc, Kaggle) | 1 | 4101–4130 | 210 | 30/30 | 0 | 244.971, cộng 7.230 bước phát lại |
+| `chi21/` (Cúc, Kaggle) | 1 | 4101–4130 | 210 | 30/30 | 0 | 244.971, cộng 7.230 bước phát lại |
 
 - Ba lượt đối chứng khớp bản ghi gốc về số bước, x cuối, cờ và hành động mạng đề xuất.
 - Hai người viết mã riêng. Trên 35 nhánh chung của Chi-21, cờ, x cuối và số bước trùng 35/35.
@@ -61,7 +61,7 @@ trên 20 seed còn lại.
 ## 5. Tìm lr và β, 10 lượt đầu
 
 Mỗi lượt train 602.112 bước từ trọng số 1-4, rồi chấm 20 lượt trên mỗi seed validation 8101 và 8102. Cấu hình, seed train, số bước, checkpoint
-và số cờ của cả 10 lượt khớp `protocol.json` và các tệp chấm. Bảng đủ ở `bayesian-search/RESULTS.md`.
+và số cờ của cả 10 lượt khớp `protocol.json` và các tệp chấm. Bảng đủ ở `bayes/RESULTS.md`, hình Chi-21 30 seed ở `chi21/Chi-21-actions.png`.
 
 | Lượt | seed train | lr | β | Cờ 8101 | Cờ 8102 | Tổng |
 |---|---:|---:|---:|---:|---:|---:|
