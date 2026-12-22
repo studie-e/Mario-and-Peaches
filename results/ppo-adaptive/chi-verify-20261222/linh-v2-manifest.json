@@ -1,0 +1,21 @@
+{
+  "format": "chi-frozen-u-predictor-v2",
+  "encoder_checkpoint": "../../../best_models/1-4/selected-20261204/checkpoint.pt",
+  "encoder_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+  "model": "../hien-v2/wave1/linh/fit/frozen_predictor.joblib",
+  "model_sha256": "15eec777c2d1477ed40c67f471dbc72951bee2dff39ceec2c753497ac08c7a7c",
+  "model_name": "mlp",
+  "protocol_version": 2,
+  "label": "D >= 0.5",
+  "threshold_D": 0.5,
+  "feature_dim": 512,
+  "feature_version": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+  "predictions": "../hien-v2/wave1/linh/fit/predictions.csv",
+  "predictions_sha256": "ad7aa785bc6e19873f8edf0902cee49f5efd177db2ff64065257b1092581ba85",
+  "blind_predictions": "../hien-v2/wave1/linh/blind-test/predictions.csv",
+  "blind_predictions_sha256": "ea6e4af5be90cc6c6233506b2d8c46c160d1a20d88116d31f5c9e71eb01d7c65",
+  "fit_report": "../hien-v2/wave1/linh/fit/report.json",
+  "fit_report_sha256": "89160a37fb5fc801f58cc8adfbaadba680abd5f9e57d28df90768520f8ef15cf",
+  "blind_manifest": "../hien-v2/wave1/linh/blind-test/manifest.json",
+  "blind_manifest_sha256": "c9abe8aecfefb8864233b4ee398d81ce8045affb7cbe8196088ba15fb8933a56"
+}

@@ -1,0 +1,95 @@
+{
+  "manifest": "results/ppo-adaptive/chi-verify-20261222/linh-v2-manifest.json",
+  "manifest_sha256": "d71dac30bcdcbc6341badda5bc29df16d4a0409a06e85ce0c84809e6d69d0baf",
+  "predictor": {
+    "format": "chi-frozen-u-predictor-v2",
+    "model": "results/ppo-adaptive/hien-v2/wave1/linh/fit/frozen_predictor.joblib",
+    "model_name": "mlp",
+    "model_sha256": "15eec777c2d1477ed40c67f471dbc72951bee2dff39ceec2c753497ac08c7a7c",
+    "encoder_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "feature_version": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "protocol_version": 2,
+    "label": "D >= 0.5",
+    "threshold_D": 0.5,
+    "feature_dim": 512,
+    "predictions": "results/ppo-adaptive/hien-v2/wave1/linh/fit/predictions.csv",
+    "predictions_sha256": "ad7aa785bc6e19873f8edf0902cee49f5efd177db2ff64065257b1092581ba85",
+    "blind_predictions": "results/ppo-adaptive/hien-v2/wave1/linh/blind-test/predictions.csv",
+    "blind_predictions_sha256": "ea6e4af5be90cc6c6233506b2d8c46c160d1a20d88116d31f5c9e71eb01d7c65",
+    "blind_manifest": "results/ppo-adaptive/hien-v2/wave1/linh/blind-test/manifest.json",
+    "fit_report": "results/ppo-adaptive/hien-v2/wave1/linh/fit/report.json"
+  },
+  "environment": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2",
+    "joblib": "1.6.0",
+    "torch": "2.14.1+cpu"
+  },
+  "checks": {
+    "all_passed": true,
+    "manifest_hashes_verified_by_loader": true,
+    "fit_report_matches": true,
+    "blind_manifest_matches": true,
+    "fit_predictions_sha256_matches": true,
+    "blind_predictions_sha256_matches": true,
+    "blind_test_states": 55,
+    "blind_test_covered": 55,
+    "test_feature_version_declared": false,
+    "test_labels_used": false,
+    "test_files_inspected": [
+      "features.npz",
+      "states.csv"
+    ]
+  },
+  "splits": {
+    "train": {
+      "states": 116,
+      "reference": "scripts.linh_predictor.predict_u",
+      "reference_max_abs_diff": 0.0,
+      "stored_fit_predictions_max_abs_diff": 9.313225746154785e-09,
+      "u": {
+        "min": 0.0010428463574498892,
+        "max": 0.9857078194618225,
+        "mean": 0.12443123011677205
+      },
+      "beta": {
+        "min": 0.0030281569343060255,
+        "max": 0.02961411140859127,
+        "mean": 0.0063596433711013405
+      }
+    },
+    "validation": {
+      "states": 22,
+      "reference": "scripts.linh_predictor.predict_u",
+      "reference_max_abs_diff": 0.0,
+      "stored_fit_predictions_max_abs_diff": 1.1920928955078125e-07,
+      "u": {
+        "min": 0.002813252154737711,
+        "max": 0.9696391224861145,
+        "mean": 0.10791074926964939
+      },
+      "beta": {
+        "min": 0.003075957763940096,
+        "max": 0.0291802566498518,
+        "mean": 0.005913590324449946
+      }
+    },
+    "blind_test": {
+      "states": 55,
+      "reference": "scripts.linh_predictor.predict_u",
+      "reference_max_abs_diff": 0.0,
+      "stored_blind_predictions_max_abs_diff": 1.341104507446289e-07,
+      "u": {
+        "min": 0.0004424923681654036,
+        "max": 0.995537281036377,
+        "mean": 0.12475302991224453
+      },
+      "beta": {
+        "min": 0.003011947264894843,
+        "max": 0.029879508540034294,
+        "mean": 0.006368331966752356
+      }
+    }
+  }
+}

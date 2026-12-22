@@ -1,0 +1,155 @@
+{
+  "format": "chi-adaptive-ppo-trial-plan-v1",
+  "status": "prepared_dry_run_only_not_launched",
+  "training_launched": false,
+  "round": 3,
+  "protocol_version": 2,
+  "primary_label": "D >= 0.5",
+  "base_config": "results/ppo-team-20261220/configs/4-2-B-s11.yaml",
+  "base_config_sha256": "71ded3dd4e10964b809ad9832ff2cd4ffe6699c0c314cfb9bc4e17bcbadb9840",
+  "common": {
+    "level": "4-2",
+    "seed": 11,
+    "device": "cpu",
+    "torch_threads": 2,
+    "algo.total_steps": 8192,
+    "checkpoint_every": 4096,
+    "eval_episodes": 1,
+    "eval_max_steps": 3000,
+    "video": false
+  },
+  "predictor": {
+    "manifest": "results/ppo-adaptive/chi-verify-20261222/linh-v2-manifest.json",
+    "manifest_sha256": "d71dac30bcdcbc6341badda5bc29df16d4a0409a06e85ce0c84809e6d69d0baf",
+    "encoder_checkpoint": "best_models/1-4/selected-20261204/checkpoint.pt",
+    "encoder_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "model_sha256": "15eec777c2d1477ed40c67f471dbc72951bee2dff39ceec2c753497ac08c7a7c",
+    "model_name": "mlp",
+    "train_beta_mean_from_V2": 0.0063596433711013405
+  },
+  "start_checkpoint": {
+    "team_start_present": false,
+    "team_start_expected_path": "results/ppo-team-20261220/start.pt",
+    "team_start_locked_sha256": "8bbf60511433f7563b8bf5705d2107233ab7c345b5edc942ffef31ac877b65d4",
+    "derived_from": "best_models/1-4/selected-20261204/checkpoint.pt",
+    "derived_from_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "derive_command": "python -m scripts.chuyen_giao best_models/1-4/selected-20261204/checkpoint.pt tmp/pdfs/chi-adaptive-trial/start.pt",
+    "observed_local_derived_sha256": "6f93fa87407b3a95a353d6d37ea32a47e59b6546daffd4c2ce2ee4bd3c493e2d",
+    "observed_model_weights_equal_source": true,
+    "observed_global_step": 0,
+    "observed_optimizer_state_entries": 0,
+    "note": "Team start.pt is ignored/absent from the repo and its locked SHA-256 cannot be reproduced by the local serializer. A fresh round-3 trial must use one shared checkpoint derived from the pinned 1-4 source for all variants; it is not a bitwise continuation of the team B11/C11/C33 runs."
+  },
+  "variants": [
+    {
+      "name": "ppo_original",
+      "purpose": "Original PPO baseline with fixed ent_coef=0.01 and all adaptive improvements disabled.",
+      "overrides": [
+        "adaptive.enabled=false"
+      ],
+      "dry_run": {
+        "enabled": false,
+        "beta_mode": "off",
+        "beta_value": 0.01,
+        "aux_coef": 0.0
+      }
+    },
+    {
+      "name": "fixed_high_0.03",
+      "purpose": "Constant high beta control.",
+      "overrides": [
+        "adaptive.enabled=true",
+        "adaptive.beta_mode=fixed",
+        "adaptive.beta_value=0.03"
+      ],
+      "dry_run": {
+        "enabled": true,
+        "beta_mode": "fixed",
+        "beta_value": 0.03,
+        "aux_coef": 0.0
+      }
+    },
+    {
+      "name": "fixed_mean_train",
+      "purpose": "Constant beta equal to the mean V2 predicted beta on Wave 1 train features.",
+      "overrides": [
+        "adaptive.enabled=true",
+        "adaptive.beta_mode=fixed",
+        "adaptive.beta_value=0.0063596433711013405"
+      ],
+      "dry_run": {
+        "enabled": true,
+        "beta_mode": "fixed",
+        "beta_value": 0.0063596433711013405,
+        "aux_coef": 0.0
+      }
+    },
+    {
+      "name": "shuffled",
+      "purpose": "Same marginal beta distribution as V2 predictor, permuted within each minibatch.",
+      "overrides": [
+        "adaptive.enabled=true",
+        "adaptive.beta_mode=shuffled",
+        "adaptive.predictor_manifest=results/ppo-adaptive/chi-verify-20261222/linh-v2-manifest.json",
+        "adaptive.beta_min=0.003",
+        "adaptive.beta_max=0.03",
+        "adaptive.beta_shuffle_seed=0"
+      ],
+      "dry_run": {
+        "enabled": true,
+        "beta_mode": "shuffled",
+        "aux_coef": 0.0,
+        "predictor_format": "chi-frozen-u-predictor-v2",
+        "predictor_model_name": "mlp"
+      }
+    },
+    {
+      "name": "learned_beta",
+      "purpose": "V2 frozen predictor beta(s) = 0.003 + 0.027 * u(s) with stop-gradient.",
+      "overrides": [
+        "adaptive.enabled=true",
+        "adaptive.beta_mode=learned",
+        "adaptive.predictor_manifest=results/ppo-adaptive/chi-verify-20261222/linh-v2-manifest.json",
+        "adaptive.beta_min=0.003",
+        "adaptive.beta_max=0.03"
+      ],
+      "dry_run": {
+        "enabled": true,
+        "beta_mode": "learned",
+        "aux_coef": 0.0,
+        "predictor_format": "chi-frozen-u-predictor-v2",
+        "predictor_model_name": "mlp"
+      }
+    }
+  ],
+  "dry_run": {
+    "performed": true,
+    "all_passed": true,
+    "command_template": "python -m scripts.chi_adaptive_train --config results/ppo-team-20261220/configs/4-2-B-s11.yaml --dry-run algo.total_steps=8192 checkpoint_every=4096 eval_episodes=1 video=false device=cpu torch_threads=2 <variant overrides>",
+    "env": ".venv",
+    "notes": [
+      "Round 3 leaves adaptive.aux_coef=0; auxiliary branch loss belongs to round 4.",
+      "Learned/shuffled dry-run validates manifest and joblib metadata; the frozen encoder is loaded lazily on the first rollout obs."
+    ]
+  },
+  "run_template": "python -m scripts.chi_adaptive_train --config results/ppo-team-20261220/configs/4-2-B-s11.yaml resume=tmp/pdfs/chi-adaptive-trial/start.pt run_dir=tmp/pdfs/chi-adaptive-trial/<variant> algo.total_steps=8192 checkpoint_every=4096 eval_episodes=1 eval_max_steps=3000 video=false device=cpu torch_threads=2 <variant overrides>",
+  "blockers": [
+    {
+      "id": "team_start_checkpoint_absent",
+      "detail": "results/ppo-team-20261220/start.pt is not in Git and is absent locally; existing configs resume ../start.pt. Mitigation above derives a fresh start from the pinned source, but its SHA-256 differs from the locked team start hash, so bitwise replay of the original team runs is not possible locally."
+    },
+    {
+      "id": "kaggle_access_and_packaging",
+      "detail": "The current Kaggle account lhngphngchi cannot access dataset hiennguyen396/ppo-team10-transfer-20261220 (403 Forbidden). Existing scripts/prepare_kaggle_ppo.py and scripts/kaggle_ppo_worker.py target the frozen team 1M protocol and do not package ppo_adaptive.py, chi_adaptive_train.py, the V2 sklearn/joblib predictor, or this derived start checkpoint. A remote run requires custom packaging or a runnable local CPU run."
+    },
+    {
+      "id": "raw_obs_archive_absent",
+      "detail": "Wave 1 provides features.npz (512-d), not raw uint8 observations. Round 3 beta modes use live PPO rollout observations through the frozen encoder, and round-4 aux loss can use the features path; the obs path is covered only by marked fixtures."
+    },
+    {
+      "id": "meta_gradient_real_pipeline",
+      "detail": "Meta-gradient is implemented and checked by finite differences on a small batch only; there is no real-data validation meta-gradient pipeline yet."
+    }
+  ],
+  "not_launched_note": "No training run was started and no trial result is claimed by this artifact. Test labels remain private and were not read."
+}
