@@ -2,7 +2,7 @@
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth,height=228pt,keepaspectratio]{figures/2-4-duong-cong.png}
+\includegraphics[width=\textwidth,height=250pt,keepaspectratio]{figures/2-4-duong-cong.png}
 \caption{Lịch sử train 2-4 ghép từ ba đoạn. Vạch đứt: resume tại 1.003.520 bước; vạch chấm: khôi phục tại 1.503.232 bước. Phần chạy lặp sau khi ngắt đã được loại.}\label{fig:2-4-duong-cong}
 \end{figure*}
 
@@ -30,7 +30,7 @@ Checkpoint 2-4 & 20 lượt, seed 2026 & 100 lượt, seed 2026 \\
 Các checkpoint 2M và 2,5M chưa vượt kết quả 20 lượt của checkpoint 1M. Lịch learning rate bị gãy tại mốc tiếp tục huấn luyện, nên dữ liệu hiện có chưa tách được tác động của thêm ngân sách khỏi tác động của việc đặt lại lịch learning rate. Nhóm cũng chưa train 2-4 từ đầu, vì vậy chưa đo riêng được đóng góp của chuyển giao từ 1-4. \par
 
 \subsection{Các lượt kết thúc sớm ở checkpoint 1M}
-Trong 100 lượt trên seed 2026, checkpoint 1M thắng 88 lượt (Hình~\ref{fig:phan-bo-2-4}). Có 88 vị trí cuối nằm trong dải $x=2.244$--$2.261$ và 12 vị trí tách khỏi dải này. Ba lượt dừng trước $x=800$ sau 23--77 bước; ba quanh $x=1.458$--$1.495$ sau 132--145 bước; ba ở $x=1.769$--$1.953$; ba ở $x=2.147$--$2.237$. Như vậy các lượt kết thúc ngoài cụm đích trải từ đầu đến sát cuối lâu đài. JSON lưu tổng số thắng, vị trí và số bước từng lượt, thiếu nhãn cờ riêng từng lượt. Phân nhóm theo vị trí giúp khoanh vùng cần xem lại, chưa phân biệt được chết vì lửa, rơi hố hay va chạm.
+Trong 100 lượt trên seed 2026, checkpoint 1M thắng 88 lượt (Hình~\ref{fig:phan-bo-2-4}). Nhóm phân tích mốc 1M vì có 12 lượt thua; model nộp 3M chỉ thua 2/100 trên cùng seed chấm (Bảng~\ref{tab:2-4}), nên không suy nguyên nhân hai lượt ấy từ mẫu 1M. Có 88 vị trí cuối nằm trong dải $x=2.244$--$2.261$ và 12 vị trí tách khỏi dải này. Ba lượt dừng trước $x=800$ sau 23--77 bước; ba quanh $x=1.458$--$1.495$ sau 132--145 bước; ba ở $x=1.769$--$1.953$; ba ở $x=2.147$--$2.237$. Như vậy các lượt kết thúc ngoài cụm đích trải từ đầu đến sát cuối lâu đài. JSON lưu tổng số thắng, vị trí và số bước từng lượt, thiếu nhãn cờ riêng từng lượt. Phân nhóm theo vị trí giúp khoanh vùng cần xem lại, chưa phân biệt được chết vì lửa, rơi hố hay va chạm.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/phan-bo-2-4.png}

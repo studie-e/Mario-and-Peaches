@@ -12,7 +12,7 @@ Nhóm dùng GAE~\cite{gae} với sai số TD $\delta_t=r_t+\gamma(1-\mathrm{term
 \begin{equation}\label{eq:ppo-loss}
 L_\pi=-\mathbb E_t\!\left[\min\!\left(\rho_t\hat A_t,\,\mathrm{clip}(\rho_t,1-\varepsilon,1+\varepsilon)\hat A_t\right)\right].
 \end{equation}
-Loss tổng là $L_\pi+0{,}25L_V-0{,}01\mathcal H$; $\varepsilon=0{,}2$, lợi thế được chuẩn hóa từng minibatch và chuẩn gradient bị cắt ở 0,5.
+Loss tổng là $L_\pi+0{,}25L_V-0{,}01\mathcal H$, với $L_V=\mathbb E_t[(V_\theta(s_t)-\hat R_t)^2]$ là sai số của critic so với đích lợi tức GAE và $\mathcal H$ là entropy chính sách; $\varepsilon=0{,}2$, lợi thế được chuẩn hóa từng minibatch và chuẩn gradient bị cắt ở 0,5.
 
 Mỗi cập nhật thu $N T=16\times256=4.096$ chuyển trạng thái rồi dùng 4 epoch, 8 minibatch mỗi epoch (32 bước tối ưu). Nếu $d=4\times84\times84$ là số giá trị ảnh và $P$ là số tham số, bộ nhớ rollout tăng theo $O(NTd+P)$; GAE tốn $O(NT)$, còn tính mạng và cập nhật tốn xấp xỉ $O((1+4)NT C_{\rm net})$ phép tính, với $C_{\rm net}$ là chi phí một lượt qua mạng. PPO là on-policy, tái dùng cùng rollout qua vài epoch; khác DQN~\cite{dqn} dùng replay để cập nhật off-policy và TRPO~\cite{trpo} dùng ràng buộc trust region. Nhóm chọn PPO vì clipped loss cho phép tối ưu bậc một; báo cáo không có đối chứng thực nghiệm trực tiếp với DQN hoặc TRPO.
 

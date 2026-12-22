@@ -4,7 +4,7 @@
 
 \subsection{Màn thưởng 1-4: cụm kết thúc thất bại và checkpoint được chọn}
 
-Trên 100 lượt đánh giá của baseline 1-4 ở bước 1M, 5/6 lượt thua kết thúc sát rìu tại $x=2.231\text{--}2.233$ sau 193--195 bước; Hình~\ref{fig:that-bai-1-4} cho thấy một lượt Mario va vào Bowser ngay trước rìu. Hình~\ref{fig:vi-tri-ket-thuc} chỉ tổng hợp vị trí cuối và không tách được các lượt kẹt rất dài ở $x=2.266\text{--}2.270$; nhóm không dùng hình này để suy ra nguyên nhân hành vi.
+Trên 100 lượt đánh giá của baseline 1-4 ở bước 1M, 5/6 lượt thua kết thúc sát rìu tại $x=2.231\text{--}2.233$ sau 193--195 bước; Hình~\ref{fig:that-bai-1-4} cho thấy một lượt Mario va vào Bowser ngay trước rìu. Hình~\ref{fig:vi-tri-ket-thuc} cho thấy cả sáu lượt thua nằm ở các khoảng vị trí dưới $x=2.240$.
 
 Wrapper \code{CastleRewardShaping} dùng khi train thưởng $+10$ lúc chạm cờ, $+0{,}01$ cho mỗi pixel tiến xa hơn, phạt đứng yên $-0{,}05$/bước sau 30 bước và cắt lượt sau 150 bước không tiến. Phạt và cắt lượt nhắm vào hiện tượng kẹt, còn thất bại quan sát được của baseline chủ yếu là va chạm sát rìu. Vì vậy, cơ chế phạt đứng yên không trực tiếp giải quyết lỗi chính trong mẫu 100 lượt này.
 
