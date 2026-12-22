@@ -33,8 +33,22 @@ Các notebook cùng đợt chạy song song được. Đợt sau cần Add Input
 | tùy chọn | `optional_flag_bonus` | 5 giờ |
 
 Giờ train tính theo 77–93 bước/giây đo ở 14 bản cũ trên Kaggle. Giờ phân nhánh suy từ tốc độ trên laptop.
-Hết giờ thì chạy lại chính notebook đó với output cũ làm input, lượt đã xong được bỏ qua. Tải `bayesian-search/` và `branches/` về
-`results/ppo-validation/`. Giữ `branches.csv` của test ngoài repo tới khi Linh khóa mô hình.
+Hết giờ thì chạy lại chính notebook đó với output cũ làm input, lượt đã xong được bỏ qua. Tải về theo đúng chỗ mã đọc:
+`bayesian-search/` của Kaggle vào `results/ppo-validation/bayes/`, `branches/<tập>/` vào `results/ppo-validation/<tập>/`.
+Giữ `branches.csv` của test ngoài repo tới khi Linh khóa mô hình.
+
+## Thư mục kết quả `results/ppo-validation/`
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `REPORT.md`, `PROTOCOL_SUPPLEMENT.md` | Báo cáo và bản bổ sung giao thức |
+| `protocol.json`, `protocol_supplement.json` | Giao thức đã khóa. Mã đọc ở đúng chỗ này, không dời |
+| `branches.csv`, `states.csv`, `metrics.csv`, `summary.json`, `Chi-21-actions.png` | 105 nhánh của Hiền, ba ca, 5 seed. `audit_ppo_adaptive_data.py` đọc ở đây |
+| `chi21_12_seeds.csv` | Chi-21, 12 seed chạy trước trên laptop |
+| `chi21/` | Chi-21 đủ 30 seed. `seven_action_branches chi21` ghi vào đây |
+| `validation/`, `train_partK/`, `test_partK/` | `seven_action_branches` ghi vào đây. `test_partK/` bị git bỏ qua |
+| `bayes/` | Các lượt tìm lr, β, gộp từ nhiều notebook, không có `.pt`. `--root` mặc định của `bayesian_search` |
+| `kaggle-output/` | File zip tải từ Kaggle, còn đủ `.pt`. Git bỏ qua |
 
 ## Xử lý kết quả
 
