@@ -59,3 +59,11 @@ kaggle_jobs/**/*.pt
 kaggle_jobs/**/downloaded_*/
 kaggle_jobs/**/failed_*/
 kaggle_jobs/**/selected_*/
+docs/bao-cao-khung-sua
+docs/*.zip
+results/*.zip
+# Checkpoint giải nén để chấm holdout vòng 3, lấy lại từ results/Hien-Chi-15-checkpoints-8192.zip
+tmp/round3-holdout-input/
+
+# Mọi checkpoint PyTorch. 110 tệp .pt đã theo dõi vẫn giữ nguyên; bản mới cần nộp thì dùng git add -f
+*.pt
