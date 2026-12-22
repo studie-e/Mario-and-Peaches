@@ -11,4 +11,10 @@ Nguồn là `D:\Zalo Data\holdout2-export-Linh.zip`, SHA-256 `3d50b90c79c7b8fc8e
 
 `predictions.csv` có 184 dòng, đúng 92 ID cho mỗi mô hình, `split=holdout2`, điểm hữu hạn trong [0,1]. Đã chạy `read_predictions` và `check_manifest` của Cúc: hợp lệ. SHA-256 `predictions.csv` = `949a6424c1e22214a1eb9b3ec5f70e4018caf87def22a8beab10a223a5a27684`; SHA-256 `manifest.json` = `09e49446a4bfbe72d9788c6b972b7b23476530508b77bf6f720041d5d36a120a`.
 
-Sau khi Cúc commit `predictions_lock.json`, Cúc mới chạy chấm PR-AUC chính thức trên nhãn D và D_cv. Chưa có điểm holdout2 tại thời điểm bàn giao.
+Theo giao thức, Cúc cần commit `predictions_lock.json` trước khi mở nhãn và chấm PR-AUC trên D và D_cv. Tại thời điểm Linh bàn giao, chưa có điểm holdout2.
+
+## Cập nhật sau khi Cúc chấm ngày 22/12/2026
+
+[Kết quả chính thức](../../../../ppo-validation/holdout2/RESULTS.md) gồm 92 trạng thái từ 47 lượt gốc, 17 mẫu dương theo D. PR-AUC: `mlp_cu` **0,2844**, `mlp_cu_moi` **0,2497**, entropy thấp **0,3810**. Hiệu mới − cũ **−0,0347**, khoảng bootstrap 95% **[−0,1632; 0,0554]**. Kết luận theo giao thức: **chưa phân biệt được tác động của thêm dữ liệu**. Trên nhãn phụ D_cv, kết quả tương ứng là 0,2883, 0,2373 và 0,3824; hiệu mới − cũ −0,0510 [−0,1876; 0,0451]. Không dùng holdout2 đã mở để chọn lại kiến trúc, ngưỡng hay seed train.
+
+Đã đối chiếu SHA-256 của cả `predictions.csv` và `manifest.json` với `predictions_lock.json`; hai tệp khớp chính xác. Dự đoán ở commit `d750251` trước khi Cúc ghi khóa lúc 21:22:10 và mở nhãn lúc 21:23:48. Riêng yêu cầu **commit tệp khóa trước khi mở nhãn** trong giao thức chưa có dấu vết Git tương ứng: `predictions_lock.json` và `opened.json` cùng xuất hiện ở commit `5ce004e` lúc 21:36. Đây là sai khác về thứ tự lưu bằng chứng; bản dự đoán đã được cố định trong commit cha trước khi mở nhãn.
