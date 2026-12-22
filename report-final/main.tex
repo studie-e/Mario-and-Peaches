@@ -4,9 +4,10 @@
 \usepackage{ragged2e,setspace}
 \usepackage{booktabs,tabularx,array,graphicx,float}
 \usepackage{enumitem,placeins,stfloats}
+\usepackage{etoolbox}
 
 \setcopyright{none}
-\settopmatter{printacmref=false, printccs=false, printfolios=true, authorsperrow=4}
+\settopmatter{printacmref=false, printccs=false, printfolios=true, authorsperrow=2}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \acmConference[Học tăng cường 2026]{Báo cáo đồ án cuối kỳ}{Tháng 12 năm 2026}{Hà Nội, Việt Nam}
 \acmBooktitle{Báo cáo đồ án cuối kỳ Học tăng cường, tháng 12 năm 2026, Hà Nội, Việt Nam}
@@ -14,13 +15,13 @@
 \acmISBN{}
 
 \setlength{\parindent}{1em}
-\setlength{\parskip}{0pt}
+\setlength{\parskip}{0.5pt}
 \setlength{\emergencystretch}{3em}
 \widowpenalty=10000
 \clubpenalty=10000
 \setlist{nosep,leftmargin=1.5em}
 \renewcommand{\labelitemi}{\ensuremath{\bullet}}
-\renewcommand{\arraystretch}{1.0}
+\renewcommand{\arraystretch}{1.08}
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -39,19 +40,24 @@
 \affiliation[obeypunctuation=true]{\institution{24022270}\city{}\country{}}
 \renewcommand{\shortauthors}{Hiền, Linh, Cúc và Chi}
 
+% Giữ khoảng cách rõ ràng giữa mã sinh viên và phần nội dung hai cột.
+\makeatletter
+\pretocmd{\@printtopmatter}{\global\setbox\mktitle@bx=\vbox{\unvbox\mktitle@bx\vskip 8pt}}{}{}
+\makeatother
+
 \begin{document}
 
 \begin{abstract}
-Nhóm tự cài PPO actor--critic từ ảnh, xử lý ranh giới episode trong GAE và chuyển giao trọng số qua ba màn 1-1 → 1-4 → 2-4. Cả ba checkpoint đạt 20/20 lượt theo giao thức của đề và 18--20/20 khi đổi sang seed đánh giá 7. Trên 1-1, $\gamma=0{,}9$ đạt các mốc chạm cờ sớm hơn $\gamma=0{,}99$ ở cả hai seed train; trên 1-4, chuyển giao giúp đạt mốc tiến sâu sớm hơn 49k--95k bước nhưng chưa tăng rõ tỷ lệ hoàn thành cuối. Trên 4-2, nhóm ép bảy hành động từ cùng trạng thái, học dự đoán mức ảnh hưởng của quyết định rồi dùng dự đoán để chỉnh hệ số entropy. Bộ dự đoán đạt PR-AUC 0,25--0,28, so với 0,38 của quy tắc entropy thấp. Hệ số thích ứng đạt 19/60 cờ so với 27/60 của hệ số cố định theo bộ chấm gốc, nhưng đạt 28/60 so với 21/60 khi đặt lại seed lấy mẫu mỗi lượt. Cấu hình chọn bằng random search đạt 59/180 trên ba seed train mới, so với 109/180 của baseline. Các phép thử hiện chưa chứng minh việc tự chỉnh mức khám phá giúp PPO thắng nhiều hơn.
+Nhóm tự cài PPO actor--critic từ ảnh và chuyển giao trọng số qua ba màn 1-1 → 1-4 → 2-4. Cả ba checkpoint đạt 20/20 lượt theo giao thức của đề và 18--20/20 ở seed đánh giá 7. Trên 1-1, $\gamma=0{,}9$ đạt mốc chạm cờ sớm hơn $\gamma=0{,}99$ ở hai seed train; trên 1-4, chuyển giao giúp tiến sâu sớm hơn 49k--95k bước nhưng chưa tăng rõ tỷ lệ thắng cuối. Trên 4-2, nhóm ép bảy hành động từ cùng trạng thái, học dự đoán mức ảnh hưởng của quyết định rồi dùng dự đoán để chỉnh hệ số entropy. Bộ dự đoán đạt PR-AUC 0,25--0,28 so với 0,38 của quy tắc entropy thấp. Hệ số thích ứng đạt 19/60 cờ so với 27/60 của hệ số cố định theo bộ chấm gốc, nhưng đạt 28/60 so với 21/60 khi đặt lại seed lấy mẫu mỗi lượt. Random search đạt 59/180 trên ba seed train mới so với 109/180 của baseline. Các phép thử chưa chứng minh việc tự chỉnh mức khám phá giúp PPO thắng nhiều hơn.
 \end{abstract}
 
 \keywords{học tăng cường, PPO, Super Mario Bros, học chuyển giao, định hình phần thưởng, hệ số entropy}
 
 \maketitle
 \raggedbottom
-\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{5pt plus 2pt minus 2pt}
-\setlength{\intextsep}{4pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
 
 \input{sections/00_gioi_thieu.tex}
 \input{sections/01_hien_cai_dat.tex}

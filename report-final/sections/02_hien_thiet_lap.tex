@@ -6,7 +6,7 @@ Ba cấu hình nộp cuối cùng đều dùng CPU, 16 môi trường song song 
 
 \par\noindent\captionof{table}{Tham số PPO dùng chung cho ba model nộp.}\label{tab:tham-so}
 \noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{@{}Q{0.87}Q{1.13}@{}}
+\begin{tabularx}{\dimexpr\linewidth-2pt\relax}{@{}Q{0.87}Q{1.13}@{}}
 \toprule
 Tham số chung & Giá trị \\
 \midrule
@@ -25,7 +25,7 @@ Checkpoint; eval giữa train & Mỗi 500.000 bước; 5 lượt \\
 
 \par\noindent\captionof{table}{Cấu hình riêng và cách khởi tạo của từng model nộp.}\label{tab:cau-hinh-rieng}
 \noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{@{}Q{0.40}Q{1.60}@{}}
+\begin{tabularx}{\dimexpr\linewidth-2pt\relax}{@{}Q{0.40}Q{1.60}@{}}
 \toprule Model nộp & Cấu hình riêng và lịch khởi tạo \\
 \midrule 1-1 / Cúc & Khởi tạo ngẫu nhiên; $\gamma=0{,}99$; seed train 1; tiếp tục từ checkpoint 1.003.520 bước; reward cơ sở; tập hành động \code{simple}; tổng 3.002.368 bước \\
  1-4 / Chi & Nạp trọng số 1-1 của Cúc, đặt lại optimizer và bước; $\gamma=0{,}99$; seed train 2; tập hành động \code{simple}; 3.002.368 bước; thưởng cờ $+10$, thưởng tiến độ $+0{,}01$/pixel, phạt đứng yên $-0{,}05$/bước và cắt lượt sau 150 bước không tiến \\
@@ -40,7 +40,7 @@ Ba model dùng cùng các tham số PPO trong Bảng~\ref{tab:tham-so} và chỉ
 
 \par\noindent\captionof{table}{Tốc độ huấn luyện (SPS: số bước môi trường mỗi giây) và thời gian ước tính của ba lượt nộp.}\label{tab:toc-do}
 \noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{@{}Q{1.11}Q{0.88}Q{1.01}@{}}
+\begin{tabularx}{\dimexpr\linewidth-2pt\relax}{@{}Q{1.11}Q{0.88}Q{1.01}@{}}
 \toprule
 Lượt train nộp & SPS cuối log & Thời gian ước tính \\
 \midrule
