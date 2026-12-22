@@ -12,7 +12,7 @@ Thiết kế đối chứng, thống kê, tìm siêu tham số và chấm độc
 | `plot_action_results.py` | Hình xác suất chọn nút cạnh tỷ lệ lấy cờ |
 | `bayesian_search.py` | Bayesian Optimization, random search, chấm cuối |
 | `evaluate_predictions.py` | Chấm mô hình dự đoán của Linh so với hằng, entropy cao, entropy thấp |
-| `evaluate_checkpoints.py` | Chấm checkpoint của cả nhóm trên seed giữ riêng, so theo cặp seed train |
+| `evaluate_checkpoints.py` | Chấm checkpoint của cả nhóm trên seed giữ riêng, so theo cặp seed train. `--chi-output` chấm vòng 3 của Chi |
 | `build_kaggle_notebook.py` | Sinh `notebooks/ppo_validation/*.ipynb` từ mã trên |
 
 ## Chạy trên Kaggle CPU
@@ -31,6 +31,7 @@ Các notebook cùng đợt chạy song song được. Đợt sau cần Add Input
 | 3a, cùng lúc với đợt 2 | `wave3_baseline_random_seed201`, `202`, `203`, cần 4 notebook train đợt 1 | 7–8 giờ mỗi cái |
 | 3b, sau đợt 2 | `wave3_final_evaluation_seed201`, `202`, `203`, cần 4 notebook đợt 1, đợt 2 và 3a cùng seed | 4 giờ mỗi cái |
 | 4 | `wave4_report` | vài phút |
+| khi Chi xong vòng 3 | `round3_holdout_chi`, cần output Kaggle vòng 3 của Chi | dưới 1 giờ |
 | tùy chọn | `optional_flag_bonus` | 5 giờ |
 
 Giờ train tính theo 77–93 bước/giây đo ở 14 bản cũ trên Kaggle. Giờ phân nhánh suy từ tốc độ trên laptop.
@@ -46,6 +47,7 @@ Giữ `branches.csv` của test ngoài repo tới khi Linh khóa mô hình.
 |---|---|
 | `REPORT.md`, `PROTOCOL_SUPPLEMENT.md` | Báo cáo và bản bổ sung giao thức |
 | `protocol.json`, `protocol_supplement.json` | Giao thức đã khóa. Mã đọc ở đúng chỗ này, không dời |
+| `round3_holdout.json` | Cách chấm độc lập vòng 3 của Chi, khóa trước khi có kết quả. `evaluate_checkpoints --chi-output` đọc ở đây |
 | `branches.csv`, `states.csv`, `metrics.csv`, `summary.json`, `Chi-21-actions.png` | 105 nhánh của Hiền, ba ca, 5 seed. `audit_ppo_adaptive_data.py` đọc ở đây |
 | `chi21_12_seeds.csv` | Chi-21, 12 seed chạy trước trên laptop |
 | `chi21/` | Chi-21 đủ 30 seed. `seven_action_branches chi21` ghi vào đây |

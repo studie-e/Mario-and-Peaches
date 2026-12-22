@@ -1,0 +1,64 @@
+{
+ "name": "round3_holdout",
+ "owner": "Cúc",
+ "locked_at": "2026-12-22T15:53:44+07:00",
+ "purpose": "Chấm độc lập 15 checkpoint vòng 3 của Chi trên seed giữ riêng. Không thay phần chấm validation 8201–8203 của Chi, không dùng để chọn nhánh, chọn checkpoint hay đổi mô hình nộp.",
+ "seen_before_lock": "Chưa xem kết quả train hay chấm nào của vòng 3.",
+ "chi_protocol": {
+  "path": "results/ppo-adaptive/chi-verify-20261222/official-protocol.json",
+  "sha256_lf": "2f88adbf0bd7a2dd9209cf64672bc9f705a3b5ef48b50be7d1ff8affd61854f6",
+  "rule": "Giao thức của Chi khác mã băm này thì dừng, không chấm."
+ },
+ "checkpoints": {
+  "arms": [
+   "ppo_original",
+   "fixed_high_0.03",
+   "fixed_mean_train",
+   "shuffled",
+   "learned_beta"
+  ],
+  "train_seeds": [
+   11,
+   22,
+   33
+  ],
+  "global_step": 8192,
+  "source": "Output Kaggle của Chi: runs/<nhánh>-s<seed>/kaggle-run.json và checkpoints/step_000008192.pt cùng thư mục",
+  "rule": "Đủ đúng 15 checkpoint, mỗi cặp (nhánh, seed train) một lần. SHA-256 tệp phải khớp kaggle-run.json, global_step = 8192. Thiếu, thừa hay lệch thì dừng, không chấm phần còn lại."
+ },
+ "evaluation": {
+  "evaluator": "mario_ppo.evaluate nguyên bản, mã khớp code_sha256_lf của protocol.json",
+  "eval_seeds": [
+   9001,
+   9002,
+   9003
+  ],
+  "episodes": 20,
+  "max_steps": 3000,
+  "why_seeds": "Seed chấm cuối trong protocol.json, chưa dùng để chọn gì ở vòng 3. Không đổi seed hay cách lấy mẫu sau khi xem kết quả."
+ },
+ "comparisons": [
+  [
+   "learned_beta",
+   "ppo_original"
+  ],
+  [
+   "learned_beta",
+   "shuffled"
+  ],
+  [
+   "learned_beta",
+   "fixed_mean_train"
+  ]
+ ],
+ "comparison_reason": {
+  "ppo_original": "β cố định 0,01, mốc chính.",
+  "shuffled": "Cùng phân bố β nhưng gắn sai trạng thái. Tách lợi ích của việc gắn β với đúng trạng thái.",
+  "fixed_mean_train": "Cùng mức β trung bình. Tách tác động của cường độ entropy."
+ },
+ "unit": "Một seed train là một bản lặp. Mỗi ô là số cờ trên 60 lượt (3 seed chấm × 20). Không coi 180 lượt của một nhánh là 180 bản lặp.",
+ "report": "Báo đủ 5 nhánh × 3 seed train, kể cả bản 0 cờ. Với mỗi cặp so sánh, báo chênh lệch số cờ từng seed train và số seed train có chênh dương.",
+ "decision_rule": "Chỉ nói β(s) có hướng tốt hơn một đối chứng khi chênh dương ở cả 3/3 seed train. Ngay cả khi đó, p hai phía nhỏ nhất của phép đảo dấu với 3 cặp là 0,25, nên không tuyên bố có ý nghĩa thống kê. 2/3 hoặc ít hơn thì báo là chưa rõ hướng.",
+ "agreement": "Đặt cạnh kết quả validation 8201–8203 của Chi. Hai bộ seed cho thứ tự khác nhau thì báo cả hai, không chọn bộ có lợi.",
+ "cost": "Mỗi checkpoint 8.192 bước train. Báo riêng bước chấm thực tế. Chi phí gán nhãn cho predictor (5.600 nhánh train và validation) là chi phí chung của nhánh shuffled, learned_beta và fixed_mean_train, báo kèm khi kết luận về lợi ích."
+}

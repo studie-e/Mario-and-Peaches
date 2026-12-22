@@ -148,7 +148,7 @@ Nhãn test và bảng chấm đầy đủ giữ ngoài Git, ở `test-PRIVATE/` 
 | 5 lượt Bayesian Optimization | Notebook đợt 2 |
 | Chấm cuối baseline và random, seed train 201–203 | Notebook đợt 3a, chạy song song với đợt 2 |
 | Chấm cuối Bayesian Optimization | Notebook đợt 3b, sau đợt 2 |
-| Chấm checkpoint β(s) của Chi | Checkpoint của Chi |
+| Chấm độc lập 15 checkpoint vòng 3 của Chi | Output Kaggle của Chi. Cách chấm đã khóa ở mục 8 của `PROTOCOL_SUPPLEMENT.md` |
 
 ## 9. Pilot của Hiền
 

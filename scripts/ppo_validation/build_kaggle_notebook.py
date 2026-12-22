@@ -13,6 +13,9 @@ PROTOCOL = ["scripts/ppo_validation/experiment_protocol.py", f"{DATA}/protocol.j
 SEARCH_FILES = [*PROTOCOL, "scripts/ppo_validation/bayesian_search.py"]
 BRANCH_FILES = [*PROTOCOL, f"{DATA}/protocol_supplement.json", "results/ppo-adaptive/cuc/predictor-splits-v1.csv", "scripts/ppo_validation/train_test_sampling.py",
                 "scripts/ppo_validation/seven_action_branches.py", "scripts/ppo_validation/decision_metrics.py"]
+HOLDOUT_FILES = [*PROTOCOL, f"{DATA}/round3_holdout.json", "results/ppo-adaptive/chi-verify-20261222/official-protocol.json",
+                 "scripts/ppo_validation/bayesian_search.py", "scripts/ppo_validation/decision_metrics.py",
+                 "scripts/ppo_validation/evaluate_checkpoints.py"]
 SEARCH_PATHS = ["/best_models/1-4/selected-20261204/", "/results/ppo-team-20261220/configs/"]
 BRANCH_PATHS = ["/runs/4-2/chi/", *[f"/results/ppo-team-20261220/4-2-{a}/checkpoints/" for a in ("B-s11", "C-s11", "C-s33", "B-s33")],
                 "/best_models/1-4/selected-20261204/"]
@@ -154,6 +157,35 @@ run("scripts.ppo_validation.seven_action_branches", *{args!r}, "--root", OUT, "-
                 files=BRANCH_FILES, paths=BRANCH_PATHS, code=code)
 
 
+HOLDOUT_RUN = '''# Output Kaggle vòng 3 của Chi (Add Input). Mã kiểm đủ 15 checkpoint và SHA-256 từng bản trước khi chấm.
+from pathlib import Path
+
+records = sorted(Path("/kaggle/input").rglob("kaggle-run.json"))
+print(len(records), "kaggle-run.json")
+assert records, "Chưa Add Input output vòng 3 của Chi"
+OUT = "/kaggle/working/round3-holdout"
+run("scripts.ppo_validation.evaluate_checkpoints", "--chi-output", "/kaggle/input", "--out", OUT)
+'''
+
+HOLDOUT_SHOW = '''from IPython.display import Markdown, display
+display(Markdown(Path(OUT, "RESULTS.md").read_text(encoding="utf-8")))
+'''
+
+
+def holdout():
+    intro = f"""# Chấm độc lập vòng 3 của Chi · 15 checkpoint × seed 9001–9003
+
+**Không train** · Kaggle CPU · dưới 1 giờ
+
+**Add Input:** output Kaggle vòng 3 của Chi, thư mục có `runs/<nhánh>-s<seed>/kaggle-run.json` và checkpoint bước 8.192.
+
+Cách chấm đã khóa trong `round3_holdout.json` trước khi có kết quả: bộ chấm gốc, 20 lượt mỗi seed, so `learned_beta` với
+`ppo_original`, `shuffled`, `fixed_mean_train` theo từng seed train. Không dùng kết quả này để chọn nhánh hay checkpoint.
+
+{SETUP}"""
+    return dict(intro=intro, files=HOLDOUT_FILES, paths=[], code=[HOLDOUT_RUN, HOLDOUT_SHOW])
+
+
 INIT, RANDOM, BAYES = ([f"{k}-{j}" for j in range(5)] for k in ("init", "random", "bayes"))
 CHECK = "Mỗi lượt train 602.112 bước rồi chấm 40 lượt validation."
 NOTEBOOKS = {
@@ -203,6 +235,7 @@ NOTEBOOKS = {
     "wave4_report": search("Gộp kết quả", "Đợt 4", ["--stage", "report"],
                            INIT + RANDOM + BAYES + [f"final-{a}-s{s}" for s in (201, 202, 203) for a in ("baseline", "bayes", "random")],
                            "vài phút", "**Add Input:** output của mọi notebook train, gồm cả đợt 3a và 3b."),
+    "round3_holdout_chi": holdout(),
     "optional_flag_bonus": search(
         "Kiểm riêng thưởng cờ 5 và 30", "Tùy chọn", ["--stage", "flag"], ["init-0"], "khoảng 5 giờ",
         "**Add Input:** output của `wave1_initial_points_0_1_2`.\n\nSo với lượt init-0 dùng thưởng cờ 10, cùng seed train. "

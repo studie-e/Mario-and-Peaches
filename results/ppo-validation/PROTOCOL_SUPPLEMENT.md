@@ -87,3 +87,27 @@ python -m scripts.ppo_validation.evaluate_predictions --predictions predictions.
 ```
 
 Notebook Kaggle tương ứng: `wave1_branches_train_part1` đến `part3`, `wave1_branches_validation`, `wave1_branches_test_part1` và `part2`. Không train, không cần Add Input.
+
+## 8. Chấm độc lập vòng 3 của Chi
+
+Khóa lúc 15:53 ngày 22/12/2026 trong `round3_holdout.json`, trước khi xem kết quả train hay chấm nào của vòng 3.
+File khóa ghi SHA-256 của [giao thức vòng 3 của Chi](../ppo-adaptive/chi-verify-20261222/official-protocol.json). Giao thức đó đổi thì mã dừng.
+
+| Mục | Quy định |
+|---|---|
+| Checkpoint | Đủ 15 bản: 5 nhánh × seed train 11, 22, 33, bước 8.192. SHA-256 khớp `kaggle-run.json` của Chi. Thiếu hay lệch thì dừng |
+| Bộ chấm | `mario_ppo.evaluate` nguyên bản, tối đa 3.000 bước mỗi lượt |
+| Seed chấm | 9001, 9002, 9003, mỗi seed 20 lượt. Chưa dùng để chọn gì ở vòng 3. Không đổi sau khi xem kết quả |
+| Đơn vị | Một seed train là một bản lặp. Mỗi ô là số cờ trên 60 lượt |
+| So sánh | `learned_beta` trừ `ppo_original` (β cố định 0,01), trừ `shuffled` (gắn β sai trạng thái), trừ `fixed_mean_train` (cùng mức β trung bình) |
+| Kết luận | Chỉ nói có hướng tốt hơn khi chênh dương ở 3/3 seed train. Với 3 cặp, p nhỏ nhất là 0,25, nên không tuyên bố có ý nghĩa thống kê |
+| Báo cáo | Đủ 15 ô kể cả bản 0 cờ. Đặt cạnh kết quả validation 8201–8203 của Chi. Hai bộ seed cho thứ tự khác nhau thì báo cả hai |
+| Chi phí | 8.192 bước train mỗi bản. Ba nhánh dùng predictor còn mang chi phí gán nhãn 5.600 nhánh train và validation |
+
+Kết quả này không dùng để chọn nhánh, chọn checkpoint hay đổi mô hình nộp.
+
+```bash
+python -m scripts.ppo_validation.evaluate_checkpoints --chi-output <thư mục output Kaggle của Chi> --out <thư mục>
+```
+
+Notebook: `round3_holdout_chi`, Add Input là output Kaggle vòng 3 của Chi, chạy dưới 1 giờ.
