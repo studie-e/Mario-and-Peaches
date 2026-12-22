@@ -1,0 +1,56 @@
+% Người phụ trách: Hien
+
+\section{Thiết lập huấn luyện}\label{sec:thiet-lap}
+
+Ba cấu hình nộp cuối cùng đều dùng CPU, 16 môi trường song song và 2 luồng Torch; mỗi lần cập nhật thu $16 \times 256 = 4.096$ mẫu, do đó mốc ngân sách 3M ứng với checkpoint thực tế ở bước \textbf{3.002.368}. Mạng chỉ nhận 4 ảnh xám $84\times84$; mọi mẹo định hình phần thưởng chỉ bật trong khối \code{if not eval_mode:}, còn đánh giá luôn tắt shaping và chuẩn hóa phần thưởng.
+
+\par\noindent\captionof{table}{Tham số PPO dùng chung cho ba model nộp.}\label{tab:tham-so}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{0.87}Q{1.13}@{}}
+\toprule
+Tham số chung & Giá trị \\
+\midrule
+Thiết bị; môi trường; Torch threads & CPU; 16; 2 \\
+Rollout; số minibatch; epoch & 256 bước/môi trường; 8 minibatch; 4 \\
+$\gamma$; GAE $\lambda$; PPO clip $\varepsilon$ & 0,99; 0,95; 0,2 \\
+Adam lr; eps; lịch lr & 0,00025; 0,00001; giảm tuyến tính \\
+Entropy; value; gradient norm & 0,01; 0,25; 0,5 \\
+Target KL; value clipping & Không dùng (\code{null}); tắt \\
+Tập hành động; frame skip; frame stack & \code{simple}; 4; 4 \\
+NOOP khi train; chuẩn hóa reward & Ngẫu nhiên 0--30; bật \\
+Checkpoint; eval giữa train & Mỗi 500.000 bước; 5 lượt \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+\par\noindent\captionof{table}{Cấu hình riêng và cách khởi tạo của từng model nộp.}\label{tab:cau-hinh-rieng}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{0.40}Q{1.60}@{}}
+\toprule Model nộp & Cấu hình riêng và lịch khởi tạo \\
+\midrule 1-1 / Cúc & Khởi tạo ngẫu nhiên; $\gamma=0{,}99$; seed train 1; tiếp tục từ checkpoint 1.003.520 bước; reward cơ sở; tập hành động \code{simple}; tổng 3.002.368 bước \\
+ 1-4 / Chi & Nạp trọng số 1-1 của Cúc, đặt lại optimizer và bước; $\gamma=0{,}99$; seed train 2; tập hành động \code{simple}; 3.002.368 bước; thưởng cờ $+10$, thưởng tiến độ $+0{,}01$/pixel, phạt đứng yên $-0{,}05$/bước và cắt lượt sau 150 bước không tiến \\
+ 2-4 / Hiền & Nạp trọng số 1-4 của Chi, đặt lại optimizer và bước; $\gamma=0{,}99$; seed train 1; reward cơ sở; tập hành động \code{simple}; chạy ba đoạn với các mốc tiếp tục 1.003.520 và 1.503.232; kết thúc tại 3.002.368 bước \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+Ba model dùng cùng các tham số PPO trong Bảng~\ref{tab:tham-so} và chỉ khác nhau ở các điểm trong Bảng~\ref{tab:cau-hinh-rieng}. Trọng số reward cơ sở $(1;\,1;\,2;\,0{,}05;\,0{,}05)$ được giữ từ cấu hình chung của nhóm; nhóm chưa chạy đối chứng riêng cho từng thành phần nên không diễn giải đây là bộ trọng số tối ưu.
+
+\subsection{Phần cứng, tốc độ và các màn đã thăm dò}
+
+\par\noindent\captionof{table}{Tốc độ huấn luyện (SPS: số bước môi trường mỗi giây) và thời gian ước tính của ba lượt nộp.}\label{tab:toc-do}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{1.11}Q{0.88}Q{1.01}@{}}
+\toprule
+Lượt train nộp & SPS cuối log & Thời gian ước tính \\
+\midrule
+1-1 Cúc 3M & 140,8 & 5,92 giờ \\
+1-4 Chi 3M & 139,5 & 5,98 giờ \\
+2-4 Hiền, ba đoạn & 138,9 / 141,9 / 137,4 & 6,16 giờ (gồm phần chạy lại) \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+Thời gian ước tính trong Bảng~\ref{tab:toc-do} bằng số bước từng đoạn chia SPS tích lũy cuối đoạn (gồm cả chi phí lưu checkpoint và đánh giá 5 lượt). Máy kiểm tra hiện tại là Ubuntu WSL trên AMD Ryzen AI 7 350 (8 nhân/16 luồng); cấu hình CPU cụ thể của các phiên Kaggle và máy thành viên khác chưa được lưu đầy đủ trong tệp log.
+
+Ở ngân sách 1M, Hiền ghi nhận 1-2 đạt 1/20, 4-2 đạt 1/20, 7-1 đạt 4/20, 8-1 đạt 0/20 và 2-4 đạt 18/20. Trong các lượt thăm dò 5 episode ở màn khác, 3-3 và 6-1 đạt 4/5. Nhóm chọn 1-4 vì đã có nhiều ngân sách và đối chứng chuyển giao với học từ đầu trên cùng màn.

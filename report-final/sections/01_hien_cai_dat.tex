@@ -1,0 +1,36 @@
+% Người phụ trách: Hien
+
+\section{Cài đặt và kiểm tra}\label{sec:cai-dat}
+
+\subsection{Tiền xử lý, kiến trúc mạng và thuật toán PPO}
+
+Nhóm tự cài các khối cốt lõi của PPO để điều khiển Mario trực tiếp từ điểm ảnh trong môi trường \code{mo-supermario-v0}. Chuỗi tiền xử lý giữ đầu vào hoàn toàn là ảnh: tác tử chọn trong 7 hành động của tập \code{simple}; mỗi quyết định được lặp tối đa 4 khung hình qua \code{FrameSkip}, cộng dồn véc-tơ phần thưởng và lấy cực đại theo từng điểm ảnh của hai khung cuối để giảm nhấp nháy sprite trên NES. \code{GrayResize} chuyển ảnh RGB ($240\times256\times3$) sang ảnh xám $84\times84$ theo độ sáng (\code{COLOR_RGB2GRAY}); 4 khung liên tiếp xếp chồng thành tensor $(4,84,84)$ giúp mạng suy ra hướng chuyển động. \code{ScalarizeReward} lấy tích vô hướng của véc-tơ 5 thành phần \code{[x_pos, time, death, coin, enemy]} với trọng số $(1;\, 1;\, 2;\, 0{,}05;\, 0{,}05)$ và lưu véc-tơ gốc trong \code{info["vector_reward"]}.
+
+Mạng \code{ActorCritic} chuẩn hóa ảnh đầu vào về $[0,1]$, đi qua thân CNN gồm ba lớp tích chập: 32 kênh ($8\times8$, stride 4), 64 kênh ($4\times4$, stride 2), 64 kênh ($3\times3$, stride 1), tiếp theo là lớp tuyến tính 512 nút (tất cả đều dùng ReLU và khởi tạo trực giao). Hai đầu ra tách biệt sinh logits cho 7 hành động (\code{gain=0,01} để chính sách ban đầu gần đều) và giá trị trạng thái $V(s)$ (\code{gain=1,0}); hành động được lấy mẫu từ phân phối \code{Categorical}.
+
+Ở bước ước lượng lợi thế, GAE (\code{compute_gae}) phân biệt rõ hai loại ranh giới lượt: khi \code{terminated=1} (chết hoặc chạm cờ), giá trị tương lai đặt bằng $0$; khi \code{truncated=1} (cắt lượt do hết bước hoặc không tiến), giá trị kế tiếp được bootstrap từ \code{final_values} của \code{info["final_obs"]}. Truy hồi lợi thế bị cắt ở cả hai ranh giới để tránh trộn lẫn dữ liệu giữa hai lượt. PPO tối thiểu hóa mất mát chính sách có cắt tỷ số $r_t(\theta)$ quanh $[1-\varepsilon, 1+\varepsilon]$, cộng $0{,}25 \times L^{\mathrm{VF}}$ và trừ $0{,}01 \times \mathcal{H}$ (entropy). Lợi thế được chuẩn hóa theo từng minibatch (chỉ đưa vào nhánh actor) và chuẩn gradient được cắt tại $0{,}5$.
+
+\subsection{Kết quả kiểm tra mã nguồn (bảy tệp kiểm tra cơ sở)}
+
+\par\noindent\captionof{table}{Kết quả bộ kiểm tra mã nguồn theo từng tệp.}\label{tab:kiem-tra}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{1.40}Q{0.48}Q{1.12}@{}}
+\toprule
+Nhóm kiểm tra (\code{tests/}) & Đạt / Tổng & Nội dung chính \\
+\midrule
+\code{test_wrappers.py} & 7 / 7 & FrameSkip, GrayResize, ScalarizeReward \\
+\code{test_model.py} & 5 / 5 & Hình dạng, khởi tạo gần đều, gradient \\
+\code{test_gae.py} & 8 / 8 & Terminal, truncation, $\lambda=0/1$, biên rollout \\
+\code{test_ppo.py} & 10 / 10 & Policy/value loss, KL, clipfrac, dừng sớm \\
+\code{test_pipeline.py} & 7 / 7 & Môi trường, eval sạch, train/eval đầu cuối \\
+\code{test_chi_reward_shaping.py} & 6 / 6 & Thưởng tiến độ, cờ, phạt đứng yên/cắt lượt \\
+\code{test_plot.py} & 1 / 1 & Vẽ nhiều đường cong khi thiếu mốc \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+\par\noindent Bảy tệp trong Bảng~\ref{tab:kiem-tra} đạt 44/44 trong 48,71 giây trên Ubuntu WSL, Python 3.12, tại commit \code{e742268}.
+
+Ba vấn đề chính được phát hiện và xử lý trong quá trình hoàn thiện. Thứ nhất, nếu coi \code{truncated} giống \code{terminated}, GAE bỏ mất giá trị bootstrap ở các lượt bị cắt; nhóm sửa bằng cách lấy giá trị từ \code{final_obs} nhưng vẫn cắt truy hồi lợi thế tại biên episode. Thứ hai, khi môi trường tự reset, quan sát trả về không còn là trạng thái cuối; nhóm phải dùng \code{final_obs} thay cho quan sát sau reset. Thứ ba, các lượt tiếp tục huấn luyện làm phát sinh mốc bước trùng, đặt lại cửa sổ thống kê và có thể làm lịch learning rate nhảy lại; vì vậy nhóm lưu lịch resume và loại phần bước chạy lặp khi ghép đường cong.
+
+Bộ kiểm tra PPO có kiểm tra khả năng dừng sớm theo KL, nhưng các cấu hình nộp đều đặt \code{target_kl=null}; do đó cơ chế này không được kích hoạt trong các lượt train cuối. \par

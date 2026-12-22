@@ -1,0 +1,36 @@
+% Người phụ trách: Cuc
+
+\section{Kết quả chuyển giao trên màn 1-4}\label{sec:chuyen-giao}
+
+\subsection{Tốc độ đạt các mốc trong quá trình học}
+
+\par\noindent\captionof{table}{Bước train đầu tiên đạt từng mốc trên 1-4, cặp chuyển giao và từ đầu cùng seed train 1 (k = nghìn bước).}\label{tab:moc-chuyen-giao}
+\noindent{\small\setstretch{1.13}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{1.72}Q{0.82}Q{0.82}Q{0.82}Q{0.82}@{}}
+\toprule
+ & \multicolumn{2}{l}{Cặp 1M} & \multicolumn{2}{l}{Cặp 2M} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Bước đầu tiên đạt mốc & Chuyển giao & Từ đầu & Chuyển giao & Từ đầu \\
+\midrule
+X trung bình ≥ 2.000 & 143k & 238k & 164k & 213k \\
+Flag train ≥ 0,5 & 299k & 295k & 213k & 262k \\
+Flag train ≥ 0,8 & 508k & 528k & 410k & 438k \\
+Flag train ≥ 0,95 & 782k & 893k & 664k & 922k \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+Trong hai cặp một seed (Bảng~\ref{tab:moc-chuyen-giao}), chuyển giao cải thiện rõ nhất tốc độ đạt mốc vị trí $x\geq2.000$: sớm hơn 95k bước ở cặp 1M và 49k bước ở cặp 2M. Với các mốc \code{flag_rate}$\geq0{,}5$ và \code{flag_rate}$\geq0{,}8$, chênh lệch không quá 49k bước và còn đổi chiều tại mốc 0,5 của cặp 1M. Mốc \code{flag_rate}$\geq0{,}95$ nghiêng về chuyển giao nhưng nhạy với nhiễu của cửa sổ 100 lượt train. Do đó, dữ liệu hỗ trợ kết luận hẹp rằng trọng số 1-1 giúp Mario tiến sâu vào màn 1-4 sớm hơn; chưa có bằng chứng ổn định rằng chuyển giao cải thiện tỷ lệ hoàn thành cuối cùng. Hình~\ref{fig:chuyen-giao-2m} cho thấy cái giá của điểm xuất phát này: chính sách 1-1 gần tất định nên ở các cập nhật đầu, PPO phải thay đổi chính sách mạnh hơn hẳn so với lượt từ đầu.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,height=190pt,keepaspectratio]{figures/chuyen-giao-2m.png}
+\caption{Cặp 1-4 ngân sách 2M, seed train 1, làm mượt trung bình trượt 10 cập nhật. Ở cập nhật đầu, lượt chuyển giao có entropy 0,40 so với 1,94 và approx KL 0,145 so với 0,007: chính sách 1-1 đã gần tất định nên PPO phải điều chỉnh mạnh cho màn mới.}\label{fig:chuyen-giao-2m}
+\end{figure*}
+
+\subsection{Lựa chọn checkpoint nộp cho 1-4}
+
+\par\noindent
+Model nộp cho 1-4 là bản của Chi: chuyển giao từ 1-1 của Cúc, shaping khi train, seed train 2, 3.002.368 bước. Bản Chi ở 3.002.368 bước và bản chuyển giao của Linh ở 9.506.816 bước cùng đạt 100/100 ở seed đánh giá 2026; nhóm chọn Chi vì dùng ít bước hơn, không phải vì model này đã được chứng minh tốt hơn. Bản Hiền 5M và Cúc từ đầu 2M cùng đạt 98/100. Các ứng viên khác nhau về ngân sách, seed và shaping nên đây là phép chọn checkpoint, không phải so sánh có kiểm soát. Vì dùng shaping, model nộp cũng không thuộc các cặp ở Mục~\ref{subsec:chuyen-giao-tu-dau}.
+
+\par

@@ -1,0 +1,56 @@
+% Người phụ trách: cả nhóm
+
+\section{PPO có thể tự điều chỉnh mức khám phá?}\label{sec:hoc-tham-so}
+Ở 4-2, tiến xa theo trục $x$ vẫn có thể dẫn vào vùng warp và hết giờ. Thay vì chỉ đo vị trí cuối, nhóm đặt câu hỏi về từng quyết định: nếu giữ nguyên trạng thái rồi đổi nút bấm, cơ hội lấy cờ thay đổi bao nhiêu? Nếu dự đoán được thời điểm ấy từ ảnh, PPO có thể dùng dự đoán để điều chỉnh hệ số entropy trong lúc học.
+
+\subsection{Từ một cú nhảy đến dữ liệu phân nhánh}
+Ở lượt 21 của Chi, bước 242, Mario nhảy rồi lấy cờ, dù chính sách gán 92,5\% xác suất cho thả nút. Nhóm phát lại tiền tố, ép một trong bảy hành động ở đúng bước đó rồi để chính sách chơi tiếp. Với cùng 30 seed tiếp diễn, thả nút đạt 0/30; mỗi tổ hợp có nút A đạt 9/30. Một lượt chơi thành công vì thế có thể che giấu một lựa chọn mà mạng hiếm khi thực hiện.
+
+Với mỗi trạng thái, gọi $q_a$ là tỷ lệ thắng sau khi ép nút $a$. Nhóm dùng $D=\max_a q_a-\min_a q_a$ và khóa ngưỡng $D\geq0{,}5$ cho nhãn chính. Cú nhảy trên có $D=0{,}30$: nó gợi ý thí nghiệm nhưng vẫn nằm dưới ngưỡng.
+
+Các lượt gốc lấy từ chín checkpoint 4-2, cùng chuyển giao từ model 1-4 nộp và train 1.003.520 bước. Tên checkpoint gồm một chữ cái chỉ cấu hình thưởng tiến độ khi train và hai chữ số chỉ seed train (11, 22 hoặc 33): A không cộng thêm; B cộng $0{,}01$ cho mỗi pixel lập kỷ lục $x$; C như B nhưng dừng cộng tại $x=3.161$. Ví dụ, C11 là cấu hình C với seed train 11. Trên ba seed chấm 2026, 123 và 731, A11, B11 và C11 lần lượt đạt 42/60, 1/60 và 58/60 cờ, nên các checkpoint này gồm cả chính sách thường thắng lẫn chính sách kẹt ở bẫy warp. Pilot của Hiền kiểm tra đủ 840 nhánh. Đợt chính Wave 1 lấy lượt gốc từ B11, C11 và C33 (tập test có thêm B33), tổng cộng 100 lượt gốc và 9.450 nhánh. Với $S$ trạng thái đạt tới và $K$ seed tiếp diễn, chi phí là $7KS$ lượt mô phỏng, cộng chi phí phát lại tiền tố và lượt đối chứng.
+
+\subsection{Học tín hiệu và đưa vào PPO}
+Từ 512 đặc trưng ảnh, mạng của Linh học điểm $u(s)\in[0,1]$ để xếp hạng các trạng thái theo khả năng có $D$ cao. Chi đóng băng mạng này, chọn quy tắc $\beta(s)=0{,}003+0{,}027u(s)$ và thay thành phần entropy trong loss bằng
+\[ -\mathrm{mean}_{i}\,[\beta(s_i)\,H(\pi(\cdot\mid s_i))]. \]
+Gradient đi qua chính sách. Dữ liệu dạy mạng dự đoán tầm quan trọng; tăng mức khuyến khích khám phá khi điểm cao là giả thuyết của nhóm. Đối chứng xáo hoán đổi các giá trị $\beta$ giữa trạng thái trong rollout để thử xem việc gán đúng thời điểm có ích hay không.
+
+\subsection{Tín hiệu, số cờ và cách chọn tham số}
+\textbf{Tín hiệu dự đoán.} Bộ dự đoán chưa xếp hạng trạng thái quan trọng tốt hơn quy tắc entropy thấp. Cúc chấm tập giữ riêng trên 92 trạng thái thuộc 47 lượt gốc của tám checkpoint (thêm A11, A22, A33, B33 và C22), với 17 trạng thái dương. PR-AUC bằng 0,284 cho mạng học từ 116 trạng thái và 0,250 khi mở rộng lên 226. Đối chứng xếp trạng thái entropy thấp lên đầu đạt 0,381. Hiệu mới trừ cũ là $-0{,}035$, khoảng bootstrap 95\% theo lượt gốc $[-0{,}163;\,+0{,}055]$. Chưa xác định được chiều tác động của dữ liệu bổ sung. Test Wave 1 (55 trạng thái, 6 dương) cho kết quả cùng chiều: MLP 0,29, entropy thấp 0,38. Dự đoán đã có trên Git trước khi mở nhãn và checksum khớp. Tệp khóa và dấu mở nhãn cùng xuất hiện ở commit kế tiếp.
+
+\textbf{Khả năng lấy cờ.} Chưa cấu hình nào lấy thêm cờ ổn định. Hiền thử từ checkpoint trung gian của C11 ở bước 503.808, đã biết chơi 4-2, thêm 8.192 bước cho từng cấu hình và seed train. Mỗi ô dưới đây là số cờ trên 20 lượt validation (seed 8102).
+
+\par\noindent\captionof{table}{Số cờ theo seed train, khởi tạo C11. Ba cột seed và cột Gốc dùng bộ chấm gốc; cột Đặt lại là kiểm tra bổ sung trên cùng chín checkpoint, đặt lại seed lấy mẫu đầu mỗi lượt.}\label{tab:c11}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Hệ số entropy & 711 & 712 & 713 & Gốc & Đặt lại \\
+\midrule
+$\beta$ cố định 0,01 & 7 & 8 & 12 & 27/60 & 21/60 \\
+$\beta(s)$ theo trạng thái & 5 & 7 & 7 & 19/60 & 28/60 \\
+$\beta$ xáo & 6 & 7 & 4 & 17/60 & 23/60 \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+Với bộ chấm gốc, hệ số cố định thắng ở cả ba seed; so với xáo, gán đúng trạng thái thắng một, hòa một, thua một. Bộ chấm gốc chỉ đặt seed lấy mẫu một lần cho 20 lượt, nên độ dài lượt trước làm lệch chuỗi ngẫu nhiên của lượt sau. Khi đặt lại seed đầu mỗi lượt, thứ hạng đảo: $\beta(s)$ đạt 28/60 và cao hơn hệ số cố định ở cả ba seed (Bảng~\ref{tab:c11}). Phép kiểm tra này được thêm sau khi xem bảng đầu, nên nhóm giữ riêng hai kết quả, không chọn cách cho điểm cao hơn. Chênh lệch giữa các cấu hình vì vậy chưa vượt độ nhạy với lấy mẫu. $\beta(s)$ trung bình chỉ khoảng 0,0069, nên chênh lệch so với cố định 0,01 còn bao gồm khác biệt về mức khám phá chung.
+
+Trong phép thử chính thức của Chi, cả năm cấu hình chuyển từ 1-4 (PPO gốc, $\beta=0{,}03$, $\beta$ hằng bằng trung bình train, $\beta$ xáo và $\beta(s)$) đều đạt 0/180 trên seed validation 8201--8203 và trên seed giữ riêng 9001--9003. Với 16 môi trường, 8.192 bước chỉ là hai đợt cập nhật PPO. Trong 17 lượt train dài 0,6--1M bước từ cùng trọng số 1-4 có lấy được cờ, cờ đầu tiên sớm nhất ở bước 65.920, 16 lượt còn lại đều sau 184 nghìn bước. Phép thử ngắn thiếu khả năng phân biệt phương án.
+
+\textbf{Chọn tham số cho cả lượt train.} Pilot UCB/PBT của Hiền có 28 lượt kiểm đều đạt tỷ lệ 1,0 nên không tách được các bộ điều khiển. Cúc tìm cặp learning rate và $\beta$ cố định: mỗi lượt train 602.112 bước từ trọng số 1-4, chấm 40 lượt trên seed validation 8101--8102. Năm điểm khởi đầu đạt 0--2/40; random search tìm được random-0 ($\mathrm{lr}=3{,}9\cdot10^{-4}$, $\beta=0{,}0042$) đạt 27/40. Cấu hình này và baseline ($\mathrm{lr}=2{,}5\cdot10^{-4}$, $\beta=0{,}01$) được khóa trước khi chấm cuối: train 1.003.520 bước trên seed train mới 201--203, chấm 60 lượt mỗi seed trên seed 9001--9003.
+
+\par\noindent\captionof{table}{Chấm cuối baseline và random search trên 4-2, seed chấm 9001--9003.}\label{tab:random-cuoi}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Nhánh & Seed 201 & 202 & 203 & Tổng \\
+\midrule
+Baseline & 53/60 & 0/60 & 56/60 & 109/180 \\
+Random-0 & 1/60 & 0/60 & 58/60 & 59/180 \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+Chênh lệch random trừ baseline theo từng seed train là $-52$, $0$ và $+2$ (Bảng~\ref{tab:random-cuoi}). Với ba cặp, p hai phía nhỏ nhất của phép đảo dấu là 0,25, nên nhóm không kết luận random search hơn hay kém baseline. Ba lượt lấy được 53--58/60 cờ; ba lượt còn lại được 0--1/60 và có 52--56/60 lượt dừng ở bẫy warp ($x\geq3.500$). Trong ba seed đã thử, kết quả biến động theo seed: seed 202 kẹt ở cả hai nhánh, seed 203 lấy cờ ở cả hai; mẫu còn quá ít để tách riêng độ biến thiên do seed và do cấu hình. Điểm 27/40 của random-0 thiên cao vì được chọn là cao nhất trên một seed train; nhánh này còn tốn thêm 6.021.120 bước train cho bước tìm kiếm. Năm lượt Bayesian Optimization và phần chấm cuối của nhánh này chưa có kết quả.
+
+\textbf{Kết luận.} Nhóm đã đo được nơi một nút bấm làm thay đổi cơ hội thắng. Tín hiệu ấy chưa cho thấy tăng khám phá tại đó giúp PPO lấy thêm cờ: kết quả từ C11 đảo chiều theo cách chấm, còn phép thử từ 1-4 nằm ở sàn 0/180. Chọn learning rate và $\beta$ bằng random search cũng không giữ được lợi thế trên seed train mới. Phép thử tiếp theo nên bắt đầu ở checkpoint còn cả thắng lẫn thua, so $\beta(s)$ với $\beta$ xáo và một hằng số bằng trung bình $\beta(s)$ trên train, cùng ngân sách, nhiều seed train và một cách chấm đặt lại seed mỗi lượt được khóa từ trước. Mã, cấu hình và bảng theo seed được lưu tại \href{https://github.com/studie-e/Mario-and-Peaches/tree/21912e9}{bản Git 21912e9}, trong \path{results/ppo-adaptive} và \path{results/ppo-validation}.

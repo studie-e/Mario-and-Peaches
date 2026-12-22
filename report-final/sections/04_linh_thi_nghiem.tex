@@ -1,0 +1,50 @@
+% Người phụ trách: Linh
+
+\section{Thí nghiệm so sánh}\label{sec:thi-nghiem}
+
+\subsection{Thay γ trên 1-1}\label{subsec:gamma}
+
+Giả thuyết trước khi chạy là $\gamma=0{,}99$ giúp tác tử coi trọng phần thưởng xa hơn và ổn định hơn ở cuối màn. Bốn lượt dùng cùng mã, 16 môi trường và ngân sách đích 3M bước; giá trị $\gamma$ và seed train thay đổi giữa các lượt. Riêng lượt Cúc được resume từ checkpoint 1.003.520 bước, nên đường cong quanh mốc 1M còn chịu ảnh hưởng của việc đặt lại bộ thống kê episode. Bản chạy thử 8 môi trường của Linh được loại khỏi phép so sánh để giữ kích thước rollout bằng nhau.
+
+\par\noindent\captionof{table}{Kết quả 20 lượt trên màn 1-1, seed đánh giá 2026.}\label{tab:gamma-20}
+\noindent{\small\setstretch{1.13}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{0.89}Q{0.64}Q{0.94}Q{1.09}Q{1.44}@{}}
+\toprule
+Người & γ & Seed train & Thắng / 20 & X trung bình \\
+\midrule
+Hiền & 0,9 & 1 & 19 & 3.126,3 \\
+Linh & 0,9 & 2 & 19 & 3.126,5 \\
+Cúc & 0,99 & 1 & 20 & 3.161,0 \\
+Chi & 0,99 & 2 & 20 & 3.161,0 \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+\par\noindent\captionof{table}{Bước train đầu tiên đạt từng ngưỡng chạm cờ trên 1-1 (k = nghìn bước).}\label{tab:gamma-moc}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{1.54}Q{0.82}Q{0.82}Q{0.82}@{}}
+\toprule Cấu hình & Flag $\geq0{,}5$ & Flag $\geq0{,}8$ & Flag $\geq0{,}95$ \\
+\midrule $\gamma=0{,}9$, seed 1 & 741k & 963k & 1.225k \\
+$\gamma=0{,}9$, seed 2 & 479k & 750k & 1.237k \\
+$\gamma=0{,}99$, seed 1 & 1.196k & 2.073k & 2.675k \\
+$\gamma=0{,}99$, seed 2 & 930k & 1.409k & 2.220k \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+Theo các mốc của cửa sổ train (Bảng~\ref{tab:gamma-moc}), $\gamma=0{,}9$ đạt cả ba ngưỡng sớm hơn trên cả hai seed, nên giả thuyết $\gamma=0{,}99$ cải thiện hiệu quả mẫu không được dữ liệu hỗ trợ. Ở phép chấm 20 lượt theo seed công khai 2026 (Bảng~\ref{tab:gamma-20}), hai lượt $\gamma=0{,}99$ đạt 20/20, còn hai lượt $\gamma=0{,}9$ đạt 19/20. Chênh lệch cuối nhỏ và chỉ dựa trên một seed đánh giá nên không đủ để kết luận $\gamma=0{,}99$ tổng quát tốt hơn. Nhóm chọn checkpoint Cúc làm nguồn vì đạt 20/20 và 100/100 theo giao thức đã dùng, không phải vì thí nghiệm đã chứng minh ưu thế nhân quả của $\gamma=0{,}99$.
+
+\subsection{Chuyển giao và từ đầu trên 1-4}\label{subsec:chuyen-giao-tu-dau}
+
+Giả thuyết trước khi chạy là trọng số học từ màn 1-1 giúp tác tử học nhanh hơn trong giai đoạn đầu của màn 1-4. Mỗi cặp có cùng $\gamma=0{,}99$, seed train 1 và lịch \code{total_steps} đặt trước; chỉ khác cách khởi tạo trọng số. Lượt chuyển giao nạp checkpoint 1-1 và đặt lại bước về 0, còn lượt từ đầu dùng khởi tạo ngẫu nhiên. Cặp 2M chạy trên cùng máy. Các lượt đều dùng reward cơ sở. Model shaping của Chi được đánh giá như một ứng viên riêng.
+
+\par\noindent\captionof{table}{Chuyển giao và học từ đầu trên 1-4, seed đánh giá 2026. Các ô là số lượt chạm cờ.}\label{tab:chuyen-giao}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}Q{0.75}Q{1.12}Q{1.02}Q{1.12}Q{0.99}@{}}
+\toprule Ngân sách & Chuyển giao / 100 & Từ đầu / 100 & Chuyển giao / 20 & Từ đầu / 20 \\
+\midrule 1M & 94 & 91 & 17 & 19 \\
+2M & 97 & 98 & 20 & 20 \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+\par\noindent Kết quả cuối của hai cách khởi tạo gần như ngang nhau (Bảng~\ref{tab:chuyen-giao}). Ở 1M, lượt từ đầu cao hơn khi chấm 20 lượt (19 so với 17), còn chuyển giao cao hơn khi chấm 100 lượt (94 so với 91). Ở 2M, hai cách cùng đạt 20/20 và chỉ chênh một lượt thắng khi chấm 100 lượt. Mỗi ô chỉ có một seed train nên chưa thể kết luận chuyển giao làm tăng xác suất hoàn thành cuối cùng. Mục~\ref{sec:chuyen-giao} vì vậy chỉ xem xét lợi thế về tốc độ đạt một số mốc trong quá trình học. \par

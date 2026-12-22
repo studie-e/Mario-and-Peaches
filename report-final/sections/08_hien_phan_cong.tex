@@ -1,0 +1,44 @@
+% Người phụ trách: Hien
+
+\section{Kết quả nộp, tái tạo và phân công}\label{sec:tai-tao}
+
+\subsection{Kết quả và xác minh model nộp}
+
+\par\noindent\captionof{table}{Kết quả của ba checkpoint nộp, cùng ở bước 3.002.368. Cột cuối là kiểm tra sau khi đã chốt checkpoint.}\label{tab:ket-qua-nop}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{0.60}Q{0.95}Q{0.95}Q{0.95}Q{1.55}@{}}
+\toprule
+Model nộp & 20 lượt, seed 2026 & 100 lượt, seed 2026 & 20 lượt, seed 7 & SHA-256 (8 ký tự đầu) \\
+\midrule
+1-1 & \textbf{20/20} & 100/100 & 18/20 & \code{090bac5d} \\
+1-4 & \textbf{20/20} & 100/100 & 20/20 & \code{8bc52f82} \\
+2-4 & \textbf{20/20} & 98/100 & 20/20 & \code{c9203741} \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+
+Kết quả chính sử dụng seed công khai 2026 theo đúng giao thức chấm của đề, với tối đa 3.000 bước mỗi lượt. Lượt $i$ bắt đầu sau 0--30 bước NOOP sinh từ seed chung và chính sách lấy mẫu hành động; môi trường đánh giá tắt shaping và chuẩn hóa phần thưởng. Cả ba checkpoint đều đạt 20/20 và vượt ngưỡng 16/20 (Bảng~\ref{tab:ket-qua-nop}). Các phép đánh giá 100 lượt tiếp tục dùng cùng seed 2026 nên chỉ đo độ ổn định trên chuỗi ngẫu nhiên của giao thức này; chúng không phải phép đo tổng quát hóa trên seed chưa thấy.
+
+\textbf{Kiểm tra trên seed mới.} Sau khi chốt ba checkpoint, nhóm chỉ đổi seed đánh giá sang 7, giữ 20 lượt và giới hạn 3.000 bước/lượt. Màn 1-1, 1-4 và 2-4 lần lượt đạt 18/20, 20/20, 20/20 (cột seed 7 của Bảng~\ref{tab:ket-qua-nop}); hai lượt thua của 1-1 dừng ở $x=310$ sau 27 bước và $x=2.468$ sau 367 bước. Đây là kiểm tra độ nhạy trên một chuỗi khởi đầu và lấy mẫu hành động khác; số seed còn ít để ước lượng biến thiên giữa nhiều seed. JSON từng màn nằm trong thư mục \code{evaluation/} của gói nguồn.
+
+\textbf{Lệnh kiểm tra model nộp} (đổi \code{2-4} thành \code{1-1} hoặc \code{1-4} cho hai màn còn lại):
+
+{\code{python -m mario_ppo.evaluate --ckpt checkpoints/2-4.pt --level 2-4 --episodes 20 --seed 2026 --out ket-qua-2-4.json --video 2-4.mp4}\par}
+
+Trong repo, tệp nộp nằm dưới \code{nop-bai/}; \code{model_manifest.json} lưu đường dẫn gốc và SHA-256 đầy đủ. Nhật ký 2-4 kèm \code{resume_history.json} và cấu hình cả 3 đoạn, với 733 hàng dữ liệu gộp đúng đến bước 3.002.368.
+
+\subsection{Phân công đóng góp của nhóm}
+
+\par\noindent\captionof{table}{Đóng góp và lượt train chính của từng thành viên.}\label{tab:phan-cong}
+\noindent{\small\setstretch{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{0.36}Q{1.44}Q{1.20}@{}}
+\toprule
+Thành viên & Đóng góp mã nguồn, báo cáo và demo & Lượt train chính \\
+\midrule
+Hiền & Thu nhánh 4-2, đối chứng C11; wrappers; hạ tầng train/eval; kiểm tra model nộp; ghép báo cáo và đóng gói; demo 1-1 & 1-1 $\gamma=0{,}9$ seed 1; 1-2/1-4; 4-2/7-1/8-1/2-4 (3M) \\
+Linh & Học và khóa mô hình dự đoán; \code{ActorCritic}; thí nghiệm so sánh $\gamma$; đồ thị học; ghép slide và trình bày PPO & 1-1 $\gamma=0{,}9$ seed 2; 2-1/3-1; 1-4 và 7-1 seed 2 \\
+Cúc & Chấm mù, tìm tham số; GAE; value loss; KL/clipfrac; đối chứng chuyển giao/từ đầu; trình bày chuyển giao & 1-1 $\gamma=0{,}99$ seed 1; 3-3/4-1; đối chứng 1-4 ở 1M/2M \\
+Chi & Tích hợp hệ số thích ứng, đối chứng xáo; policy loss; PPO update; \code{CastleRewardShaping}; phân tích thất bại và demo 1-4 & 1-1 $\gamma=0{,}99$ seed 2; 5-2/6-1; 1-4 shaping; 4-2 shaping \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip

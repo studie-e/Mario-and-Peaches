@@ -1,0 +1,38 @@
+% Người phụ trách: Cuc
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth,height=185pt,keepaspectratio]{figures/2-4-duong-cong.png}
+\caption{Lịch sử train 2-4 ghép từ ba đoạn. Vạch đứt: resume tại 1.003.520 bước; vạch chấm: khôi phục tại 1.503.232 bước. Phần chạy lặp sau khi ngắt đã được loại.}\label{fig:2-4-duong-cong}
+\end{figure*}
+
+\section{Màn ngoài danh sách: 2-4}\label{sec:2-4}
+
+Màn 2-4 nằm ngoài danh sách màn thưởng ở Mục 3.3 của đề nên được dùng cho phần điểm thưởng. Model đi theo chuỗi chuyển giao 1-1 của Cúc → 1-4 của Chi → 2-4 của Hiền: điểm xuất phát là model 1-4 nộp, giữ trọng số, đưa bước về 0 và dùng optimizer mới. Lần chạy 2-4 dùng seed train 1 và reward cơ sở, không shaping.
+
+Model 3M được train qua ba đoạn, không phải một lượt 3M liền mạch (Hình~\ref{fig:2-4-duong-cong}). Đoạn 1 chạy đến 1.003.520 bước với total\_steps 1M nên lr giảm về $1{,}4\cdot10^{-7}$. Đoạn 2 resume cả trọng số lẫn optimizer với total\_steps 3M; lịch lr được tính lại nên lr bật lên $1{,}66\cdot10^{-4}$, và approx KL cùng clipfrac tăng vọt tại vạch đứt. Đoạn 2 bị ngắt sau bước 1.576.960. Đoạn 3 khôi phục từ checkpoint 1.503.232 và chạy đến 3.002.368, nên 73.728 bước được chạy lại. Muốn tái tạo model phải chạy đủ ba đoạn theo thứ tự: đoạn 1 dùng cấu hình chuyển giao 1M, đoạn 2 và 3 dùng chung cấu hình 3M, chỉ khác điểm resume.
+
+\par\noindent\captionof{table}{Số lượt chạm cờ của các checkpoint 2-4 trên seed đánh giá 2026.}\label{tab:2-4}
+\noindent{\small\setstretch{1.13}\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Q{1.10}Q{0.95}Q{0.95}@{}}
+\toprule
+Checkpoint 2-4 & 20 lượt, seed 2026 & 100 lượt, seed 2026 \\
+\midrule
+1.003.520, hết đoạn 1 & 18/20 & 88/100 \\
+2.002.944 & 17/20 & -- \\
+2.502.656 & 18/20 & -- \\
+3.002.368, model nộp & 20/20 & 98/100 \\
+\bottomrule
+\end{tabularx}
+\par}\par\medskip
+\par\noindent Theo Bảng~\ref{tab:2-4}, checkpoint 1M đã đạt 18/20, vượt ngưỡng 16/20 để nhận tối đa điểm theo công thức chấm. Nhóm tiếp tục huấn luyện nhằm tăng độ ổn định quan sát được, không phải để tăng điểm theo công thức. Trên cùng seed đánh giá 2026, kết quả 100 lượt tăng từ 88/100 ở checkpoint 1M lên 98/100 ở checkpoint 3M. Đây chỉ là mô tả trên cùng một chuỗi train và cùng seed đánh giá; nhóm không dùng kiểm định Fisher vì hai checkpoint không tạo thành hai mẫu độc lập.
+
+Các checkpoint 2M và 2,5M chưa vượt kết quả 20 lượt của checkpoint 1M. Lịch learning rate bị gãy tại mốc tiếp tục huấn luyện, nên dữ liệu hiện có chưa tách được tác động của thêm ngân sách khỏi tác động của việc đặt lại lịch learning rate. Nhóm cũng chưa train 2-4 từ đầu, vì vậy chưa đo riêng được đóng góp của chuyển giao từ 1-4. \par
+
+\subsection{Các lượt kết thúc sớm ở checkpoint 1M}
+Trong 100 lượt trên seed 2026, checkpoint 1M thắng 88 lượt (Hình~\ref{fig:phan-bo-2-4}). Có 88 vị trí cuối nằm trong dải $x=2.244$--$2.261$ và 12 vị trí tách khỏi dải này. Ba lượt dừng trước $x=800$ sau 23--77 bước; ba quanh $x=1.458$--$1.495$ sau 132--145 bước; ba ở $x=1.769$--$1.953$; ba ở $x=2.147$--$2.237$. Như vậy các lượt kết thúc ngoài cụm đích trải từ đầu đến sát cuối lâu đài. JSON lưu tổng số thắng, vị trí và số bước từng lượt, thiếu nhãn cờ riêng từng lượt. Phân nhóm theo vị trí giúp khoanh vùng cần xem lại, chưa phân biệt được chết vì lửa, rơi hố hay va chạm.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/phan-bo-2-4.png}
+\caption{Vị trí cuối của cả 100 lượt, màn 2-4, checkpoint 1M. Chiều cao cột là số lượt trong mỗi khoảng ghi trên trục ngang.}\label{fig:phan-bo-2-4}
+\end{figure}

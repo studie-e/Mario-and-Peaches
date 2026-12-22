@@ -1,0 +1,68 @@
+% Compile with XeLaTeX (configured in latexmkrc).
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage[vietnamese]{babel}
+\usepackage{ragged2e,setspace}
+\usepackage{booktabs,tabularx,array,graphicx,float}
+\usepackage{enumitem,placeins,stfloats}
+
+\setcopyright{none}
+\settopmatter{printacmref=false, printccs=false, printfolios=true, authorsperrow=4}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[Học tăng cường 2026]{Báo cáo đồ án cuối kỳ}{Tháng 12 năm 2026}{Hà Nội, Việt Nam}
+\acmBooktitle{Báo cáo đồ án cuối kỳ Học tăng cường, tháng 12 năm 2026, Hà Nội, Việt Nam}
+\acmDOI{}
+\acmISBN{}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\arraystretch}{1.0}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Q}[1]{>{\hsize=#1\hsize\linewidth=\hsize\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\title[PPO cho Super Mario Bros]{Dạy Mario vượt màn bằng PPO và kiểm tra khả năng tự điều chỉnh mức khám phá}
+
+\author{Nguyễn Thị Hiền}
+\affiliation[obeypunctuation=true]{\institution{24022321}\city{}\country{}}
+\author{Vũ Hoàng Diệu Linh}
+\affiliation[obeypunctuation=true]{\institution{24022387}\city{}\country{}}
+\author{Nguyễn Thị Thu Cúc}
+\affiliation[obeypunctuation=true]{\institution{24022273}\city{}\country{}}
+\author{Lê Hồng Phương Chi}
+\affiliation[obeypunctuation=true]{\institution{24022270}\city{}\country{}}
+\renewcommand{\shortauthors}{Hiền, Linh, Cúc và Chi}
+
+\begin{document}
+
+\begin{abstract}
+Nhóm tự cài PPO actor--critic từ ảnh, xử lý ranh giới episode trong GAE và chuyển giao trọng số qua ba màn 1-1 → 1-4 → 2-4. Cả ba checkpoint đạt 20/20 lượt theo giao thức của đề và 18--20/20 khi đổi sang seed đánh giá 7. Trên 1-1, $\gamma=0{,}9$ đạt các mốc chạm cờ sớm hơn $\gamma=0{,}99$ ở cả hai seed train; trên 1-4, chuyển giao giúp đạt mốc tiến sâu sớm hơn 49k--95k bước nhưng chưa tăng rõ tỷ lệ hoàn thành cuối. Trên 4-2, nhóm ép bảy hành động từ cùng trạng thái, học dự đoán mức ảnh hưởng của quyết định rồi dùng dự đoán để chỉnh hệ số entropy. Bộ dự đoán đạt PR-AUC 0,25--0,28, so với 0,38 của quy tắc entropy thấp. Hệ số thích ứng đạt 19/60 cờ so với 27/60 của hệ số cố định theo bộ chấm gốc, nhưng đạt 28/60 so với 21/60 khi đặt lại seed lấy mẫu mỗi lượt. Cấu hình chọn bằng random search đạt 59/180 trên ba seed train mới, so với 109/180 của baseline. Các phép thử hiện chưa chứng minh việc tự chỉnh mức khám phá giúp PPO thắng nhiều hơn.
+\end{abstract}
+
+\keywords{học tăng cường, PPO, Super Mario Bros, học chuyển giao, định hình phần thưởng, hệ số entropy}
+
+\maketitle
+\raggedbottom
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{4pt plus 2pt minus 2pt}
+
+\input{sections/00_gioi_thieu.tex}
+\input{sections/01_hien_cai_dat.tex}
+\input{sections/02_hien_thiet_lap.tex}
+\input{sections/03_linh_duong_cong.tex}
+\input{sections/04_linh_thi_nghiem.tex}
+\input{sections/05_cuc_chuyen_giao.tex}
+\input{sections/06_chi_that_bai.tex}
+\input{sections/07_cuc_ket_qua.tex}
+\input{sections/09_hoc_tham_so.tex}
+\input{sections/08_hien_phan_cong.tex}
+\input{sections/09_ket_luan.tex}
+
+\end{document}
