@@ -229,7 +229,8 @@ def predict(new_model: Path, states_path: Path, features_path: Path, out: Path):
     problems = check_manifest(manifest, {name: dict(zip(ids, values)) for name, values in scores.items()})
     if problems:
         raise ValueError("Prediction manifest violates Cúc's lock: " + "; ".join(problems))
-    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out / "manifest.json").write_bytes(
+        (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     print(json.dumps({"states": len(ids), "models": list(scores), "labels_read": False}, ensure_ascii=False))
 
 
