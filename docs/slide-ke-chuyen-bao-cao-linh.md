@@ -125,6 +125,8 @@ Trên **92 trạng thái** giữ riêng, có **17** trạng thái quan trọng. 
 | Mạng học từ 226 trạng thái | 0,250 |
 | Ưu tiên lúc chính sách tự tin nhất (entropy thấp) | **0,381** |
 
+**Hình để đưa vào slide:** [Biểu đồ PR-AUC kèm khoảng bất định 95%](../figures/slide-09-prauc.png). Có thể dùng hình thay cho bảng trên khi dựng slide.
+
 **Lời dẫn:** “Quy tắc đơn giản nhất có điểm cao nhất trên tập này. Khi thêm dữ liệu, hiệu mới trừ cũ là −0,035, nhưng khoảng 95% chạy từ −0,163 đến +0,055. Chúng em chưa xác định được thêm dữ liệu giúp hay hại. Thước đo cuối cùng vẫn là Mario lấy được bao nhiêu cờ.” [Kết quả chấm mù](../results/ppo-validation/holdout2/RESULTS.md)
 
 ### 10. Đưa β(s) vào PPO: đổi cách chấm, thứ hạng đảo chiều · 1:00
