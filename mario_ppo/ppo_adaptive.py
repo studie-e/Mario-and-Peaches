@@ -179,6 +179,8 @@ def adaptive_ppo_update(model, optimizer, batch, cfg, *, beta_fn=None, u_predict
       sau khi xáo thứ tự.
     - ``beta_fn``: callable nhận obs, trả thẳng β(s) (đã ngắt gradient). Dùng cho
       các đối chứng β hằng / β bị xáo; nếu có ``u_predictor`` thì không truyền ``beta_fn``.
+      Riêng hàm do ``shuffled_beta_fn`` tạo được đánh dấu scope rollout: tính một
+      hoán vị trên toàn rollout rồi giữ β đi cùng mẫu qua mọi minibatch và epoch.
     - ``aux_batch``: dict có ``target_probs`` và một trong hai khóa:
 
       * ``obs``: ảnh uint8 (M, C, 84, 84) đưa qua toàn bộ ``model``;
@@ -208,6 +210,17 @@ def adaptive_ppo_update(model, optimizer, batch, cfg, *, beta_fn=None, u_predict
     model_dtype = params[0].dtype if params else torch.float32
     sums, n_updates = {}, 0
     aux_sum = 0.0
+    rollout_beta = None
+    if beta_fn is not None and getattr(beta_fn, "scope", None) == "rollout":
+        with torch.no_grad():
+            rollout_beta = beta_fn(batch["obs"])
+        if not torch.is_tensor(rollout_beta):
+            rollout_beta = torch.as_tensor(rollout_beta, dtype=model_dtype, device=device)
+        rollout_beta = rollout_beta.detach().to(device=device, dtype=model_dtype)
+        if rollout_beta.shape != (B,):
+            raise ValueError(f"rollout beta phải có shape ({B},), nhận {tuple(rollout_beta.shape)}")
+        if not torch.isfinite(rollout_beta).all() or (rollout_beta < 0).any():
+            raise ValueError("rollout beta phải hữu hạn và không âm")
     aux_input = aux_target = aux_weights = None
     aux_kind = None
     aux_gen = None
@@ -245,6 +258,8 @@ def adaptive_ppo_update(model, optimizer, batch, cfg, *, beta_fn=None, u_predict
                     u = u_predictor(mb["obs"])
                 beta = beta_from_u(u, beta_min, beta_max)
                 beta = beta.to(device=entropy.device, dtype=entropy.dtype)
+            elif rollout_beta is not None:
+                beta = rollout_beta[idx].to(device=entropy.device, dtype=entropy.dtype)
             elif beta_fn is not None:
                 with torch.no_grad():
                     beta = beta_fn(mb["obs"])
@@ -339,27 +354,44 @@ def constant_beta_fn(value, *, batch_size=None):
     return beta_fn
 
 
-def shuffled_beta_fn(u_predictor, *, beta_min=DEFAULT_BETA_MIN, beta_max=DEFAULT_BETA_MAX, seed=0):
-    """Trả ``beta_fn`` lấy β(s) của mô hình nhưng xáo giữa các trạng thái trong batch.
+def shuffled_beta_fn(u_predictor, *, beta_min=DEFAULT_BETA_MIN, beta_max=DEFAULT_BETA_MAX,
+                     seed=0, predictor_batch_size=128):
+    """Trả beta_fn xáo một lần trên toàn rollout, không gắn β với trạng thái gốc.
 
-    Đây là đối chứng phá cặp (s, u(s)): cùng phân phối biên của u trong mỗi
-    minibatch nhưng β không còn gắn với trạng thái đúng. Một ``torch.Generator``
-    riêng được giữ qua các lần gọi nên không phụ thuộc RNG toàn cục.
+    Giữ nguyên đa tập hợp β của rollout; sau hoán vị, β được gắn với vị trí mẫu
+    mới và adaptive_ppo_update giữ nó cố định qua mọi minibatch/epoch. Predictor
+    được gọi theo khối để giới hạn bộ nhớ ảnh. Mỗi rollout dùng Generator CPU
+    riêng với seed ``seed + rollout_index`` (đánh số rollout từ 1), độc lập RNG
+    hành động và hoán vị minibatch của PPO.
     """
-    generator = torch.Generator(device="cpu").manual_seed(int(seed))
+    if int(predictor_batch_size) < 1:
+        raise ValueError("predictor_batch_size phải dương")
+    rollout_index = 0
 
     def beta_fn(obs):
+        nonlocal rollout_index
+        if obs.ndim == 0 or obs.shape[0] == 0:
+            raise ValueError("rollout obs phải có ít nhất một mẫu")
         with torch.no_grad():
-            u = u_predictor(obs)
-            if not torch.is_tensor(u):
-                u = torch.as_tensor(u, dtype=torch.float32)
-            u = _as_1d_float(u, "u").to(device=obs.device)
-            if u.shape[0] != obs.shape[0]:
-                raise ValueError("u phải có một giá trị cho mỗi mẫu trong batch")
+            scores = []
+            for chunk in obs.split(int(predictor_batch_size), dim=0):
+                u = u_predictor(chunk)
+                if not torch.is_tensor(u):
+                    u = torch.as_tensor(u, dtype=torch.float32)
+                u = _as_1d_float(u, "u").to(device=obs.device)
+                if u.shape[0] != chunk.shape[0]:
+                    raise ValueError("u phải có một giá trị cho mỗi mẫu trong batch")
+                scores.append(u)
+            u = torch.cat(scores)
+            generator = torch.Generator(device="cpu").manual_seed(int(seed) + rollout_index + 1)
+            rollout_index += 1
             perm = torch.randperm(u.shape[0], generator=generator).to(device=u.device)
             beta = beta_from_u(u[perm], beta_min, beta_max)
         return beta.to(device=obs.device, dtype=torch.float32)
 
+    beta_fn.scope = "rollout"
+    beta_fn.seed = int(seed)
+    beta_fn.predictor_batch_size = int(predictor_batch_size)
     return beta_fn
 
 

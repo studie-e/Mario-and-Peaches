@@ -1,0 +1,48 @@
+{
+ "stage": "random",
+ "index": 2,
+ "name": "random-2",
+ "config": {
+  "algo.lr": 0.0001054,
+  "algo.ent_coef": 0.009939
+ },
+ "train_seed": 1007,
+ "requested_steps": 602112,
+ "eval_seeds": [
+  8101,
+  8102
+ ],
+ "objective": 0.15,
+ "evals": [
+  {
+   "seed": 8101,
+   "wins": 1,
+   "episodes": 20,
+   "mean_x": 2453.75
+  },
+  {
+   "seed": 8102,
+   "wins": 5,
+   "episodes": 20,
+   "mean_x": 2722.05
+  }
+ ],
+ "eval_steps": 16292,
+ "train_steps": 602112,
+ "sps": 86.5,
+ "lr_first": 0.0001054,
+ "lr_last": 7.170068027210892e-07,
+ "kl_mean": 0.0041392517006802725,
+ "kl_max": 0.00908,
+ "clipfrac_mean": 0.04678156462585034,
+ "entropy_first": 1.0624,
+ "entropy_last": 0.86915,
+ "value_loss_last": 0.06179,
+ "train_flag_rate_last100": 0.09,
+ "stall_rate": 0.024189261031366295,
+ "warp_step_rate": 0.0030625531462585035,
+ "checkpoint_sha256": "22adb6f182ed84c76846e898257c9f7d823d04a03ed65d29e6ebddd0dbb172e5",
+ "train_seconds": 6979.4,
+ "seconds": 7123.9,
+ "cpu_count": 4
+}

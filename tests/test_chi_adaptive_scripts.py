@@ -547,6 +547,37 @@ def test_load_frozen_predictor_v2_real_artifact_validation_and_blind():
     assert not (WAVE1 / "test" / "metrics.csv").exists()
 
 
+def test_official_adaptive_protocol_is_locked_not_launched_and_keeps_test_blind():
+    protocol_path = Path(
+        "results/ppo-adaptive/chi-verify-20261222/official-protocol.json")
+    protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
+    assert protocol["status"] == "locked_not_launched"
+    assert protocol["training_launched"] is False
+    assert protocol["data_protocol"]["wave1_test_labels_opened"] is False
+    assert protocol["data_protocol"]["wave1_test_labels_used"] is False
+    assert protocol["data_protocol"]["auxiliary_branch_loss"].startswith("disabled")
+    assert protocol["training_design"]["train_seeds"] == [11, 22, 33]
+    assert protocol["training_design"]["runs"] == 15
+    assert "verify_chi_adaptive_start" in protocol["shared_start"]["verify_command"]
+    assert protocol["beta_shuffle"]["name"] == (
+        "rollout-level shuffled beta; keep beta attached to rollout samples")
+    assert protocol["beta_shuffle"]["rng"].endswith("First rollout update uses j=1.")
+    assert protocol["evaluation"]["validation_seeds"] == [8201, 8202, 8203]
+    assert len(protocol["variants"]) == 5
+    assert protocol["reporting_rules"]["no_long_run_without_separate_request"] is True
+
+    image_check = json.loads(Path(
+        "results/ppo-adaptive/chi-verify-20261222/real-image-input-verify.json"
+    ).read_text(encoding="utf-8"))
+    assert image_check["kind"] == "interface_check_only_not_training_result"
+    assert image_check["all_passed"] is True
+    assert image_check["observations"]["labels_accessed"] is False
+    assert image_check["predictor"]["image_path_vs_raw_feature_path_max_abs_diff"] == 0.0
+    assert image_check["ppo_update_interface"]["used_real_uint8_images"] is True
+    assert image_check["ppo_update_interface"]["checkpoint_written"] is False
+    assert image_check["test_labels_used"] is False
+
+
 # ---- chi_adaptive_train ---------------------------------------------------
 
 def test_prepare_config_defaults_and_disabled_toggle():
@@ -729,9 +760,14 @@ def test_build_beta_modes_and_make_update(monkeypatch):
                         lambda manifest: fake_predictor)
     shuffled = adaptive_train.prepare_config(_base_cfg(
         enabled=True, beta_mode="shuffled", predictor_manifest="TEST-ONLY-manifest.json"))
-    fn_s, predictor_s, meta_s = adaptive_train.build_beta(shuffled)
+    fn_s, predictor_s, meta_s = adaptive_train.build_beta(shuffled, train_seed=11)
     assert callable(fn_s) and predictor_s is None
     assert meta_s["predictor"] == {"test_only": True}
+    assert meta_s["shuffle_scope"] == "rollout"
+    assert meta_s["shuffle_seed_base"] == 1_100_000
+    assert meta_s["shuffle_seed_formula"] == (
+        "100000 * train_seed + beta_shuffle_seed + rollout_index")
+    assert fn_s.scope == "rollout" and fn_s.seed == 1_100_000
     assert fn_s(torch.zeros(4, 1)).tolist() == pytest.approx([0.00975] * 4)
 
     learned = adaptive_train.prepare_config(_base_cfg(

@@ -53,4 +53,50 @@ def test_missing_states_are_errors_excluded_states_are_counted_and_small_data_is
 def test_checkpoint_table_keeps_failures_and_pairs_by_train_seed():
     row = lambda arm, seed, wins: dict(arm=arm, train_seed=seed, wins=wins, episodes=60, total_steps=10)
     text = table([row("gốc", 1, 40), row("gốc", 2, 0), row("mới", 1, 50)], "gốc")
-    assert "0/60" in text and "thiếu" in text and "| mới | +10 | - | 1 |" in text
+    assert "0/60" in text and "thiếu" in text and "| mới trừ gốc | +10 | - | 1 | 1/1 |" in text
+
+
+def chi_output(tmp_path, lock, skip=(), corrupt=()):
+    """Giả output Kaggle của Chi: mỗi bản một kaggle-run.json và một checkpoint."""
+    import hashlib, json
+    for arm in lock["checkpoints"]["arms"]:
+        for seed in lock["checkpoints"]["train_seeds"]:
+            if (arm, seed) in skip:
+                continue
+            run = tmp_path / "chi" / "runs" / f"{arm}-s{seed}"
+            (run / "checkpoints").mkdir(parents=True)
+            data = f"{arm}{seed}".encode()
+            (run / "checkpoints" / "step_000008192.pt").write_bytes(data + (b"x" if (arm, seed) in corrupt else b""))
+            (run / "kaggle-run.json").write_text(json.dumps(dict(
+                variant=arm, train_seed=seed, global_step=8192, checkpoint_sha256=hashlib.sha256(data).hexdigest())))
+    return tmp_path / "chi"
+
+
+def test_round3_lock_matches_chi_protocol_and_final_seeds():
+    from scripts.ppo_validation.evaluate_checkpoints import load_holdout
+    from scripts.ppo_validation.experiment_protocol import ROOT, load
+    lock = load_holdout(ROOT, load(ROOT))
+    assert lock["evaluation"]["eval_seeds"] == [9001, 9002, 9003]
+    assert all(a == "learned_beta" for a, _ in lock["comparisons"])
+    assert {b for _, b in lock["comparisons"]} == {"ppo_original", "shuffled", "fixed_mean_train"}
+
+
+def test_chi_output_needs_all_fifteen_matching_checkpoints(tmp_path):
+    import json
+    from scripts.ppo_validation.evaluate_checkpoints import runs_from_chi
+    from scripts.ppo_validation.experiment_protocol import ROOT
+    lock = json.loads((ROOT / "round3_holdout.json").read_text(encoding="utf-8"))
+    runs = runs_from_chi(chi_output(tmp_path / "ok", lock), lock)
+    assert len(runs) == 15 and runs[0]["arm"] == "ppo_original" and {r["train_steps"] for r in runs} == {8192}
+    with pytest.raises(ValueError, match="Thiếu"):
+        runs_from_chi(chi_output(tmp_path / "thieu", lock, skip={("shuffled", 22)}), lock)
+    with pytest.raises(ValueError, match="SHA-256"):
+        runs_from_chi(chi_output(tmp_path / "sai", lock, corrupt={("learned_beta", 33)}), lock)
+
+
+def test_round3_table_lists_each_locked_pair():
+    row = lambda arm, seed, wins: dict(arm=arm, train_seed=seed, wins=wins, episodes=60, total_steps=8192)
+    rows = [row(a, s, w) for a, w in (("ppo_original", 10), ("shuffled", 12), ("learned_beta", 15)) for s in (11, 22, 33)]
+    text = table(rows, "ppo_original", [("learned_beta", "ppo_original"), ("learned_beta", "shuffled")])
+    assert "| learned_beta trừ ppo_original | +5 | +5 | +5 | 3 | 3/3 |" in text
+    assert "| learned_beta trừ shuffled | +3 | +3 | +3 | 3 | 3/3 |" in text and "shuffled trừ" not in text

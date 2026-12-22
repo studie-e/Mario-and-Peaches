@@ -1,0 +1,48 @@
+{
+ "stage": "init",
+ "index": 0,
+ "name": "init-0",
+ "config": {
+  "algo.lr": 0.00025,
+  "algo.ent_coef": 0.01
+ },
+ "train_seed": 1000,
+ "requested_steps": 602112,
+ "eval_seeds": [
+  8101,
+  8102
+ ],
+ "objective": 0.025,
+ "evals": [
+  {
+   "seed": 8101,
+   "wins": 1,
+   "episodes": 20,
+   "mean_x": 2994.7
+  },
+  {
+   "seed": 8102,
+   "wins": 0,
+   "episodes": 20,
+   "mean_x": 3123.05
+  }
+ ],
+ "eval_steps": 57355,
+ "train_steps": 602112,
+ "sps": 89.7,
+ "lr_first": 0.00025,
+ "lr_last": 1.7006802721088455e-06,
+ "kl_mean": 0.00973360544217687,
+ "kl_max": 0.02588,
+ "clipfrac_mean": 0.10384646258503401,
+ "entropy_first": 1.11799,
+ "entropy_last": 1.00551,
+ "value_loss_last": 0.05251,
+ "train_flag_rate_last100": 0.0,
+ "stall_rate": 0.11124922311995028,
+ "warp_step_rate": 0.08721467102465986,
+ "checkpoint_sha256": "3ea011992cf885124ea1293a5e2f9ec0224c30e04d342da2737c6edcd932fc0b",
+ "train_seconds": 6734.4,
+ "seconds": 7178.0,
+ "cpu_count": 4
+}
