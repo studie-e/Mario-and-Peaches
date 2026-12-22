@@ -1,0 +1,63 @@
+{
+  "checkpoint": "runs/4-2/chi/checkpoint_1m.pt",
+  "checkpoint_sha256": "3334aaa72a02b73a6fc025c45ca473056efbc73a95ec5ebab4a3cdb12213a977",
+  "seed": 2026,
+  "episode": 2,
+  "target_step": 248,
+  "forced_action": 6,
+  "continuation": "original_rng_after_sampling",
+  "control": {
+    "episode": 2,
+    "noop": 5,
+    "target_step": 248,
+    "original_action": 5,
+    "applied_action": 5,
+    "forced_action": null,
+    "pre_x": 2472,
+    "obs_hash": "278ef15bff3386ba920a78bbbb0de2a4fb28c94b579243e0a7f98260a10a70c9",
+    "probs": [
+      1.6757702780978434e-08,
+      1.6472556580993114e-06,
+      0.000578650739043951,
+      2.9191651265136898e-05,
+      0.9848830103874207,
+      0.014506056904792786,
+      1.5169529206104926e-06
+    ],
+    "entropy": 0.08107025921344757,
+    "critic": 2.1864428520202637,
+    "flag": false,
+    "end_x": 3567,
+    "steps": 2000,
+    "steps_left_used": 1752,
+    "stop_reason": "terminated",
+    "elapsed_s": 46.82
+  },
+  "branch": {
+    "episode": 2,
+    "noop": 5,
+    "target_step": 248,
+    "original_action": 5,
+    "applied_action": 6,
+    "forced_action": 6,
+    "pre_x": 2472,
+    "obs_hash": "278ef15bff3386ba920a78bbbb0de2a4fb28c94b579243e0a7f98260a10a70c9",
+    "probs": [
+      1.6757702780978434e-08,
+      1.6472556580993114e-06,
+      0.000578650739043951,
+      2.9191651265136898e-05,
+      0.9848830103874207,
+      0.014506056904792786,
+      1.5169529206104926e-06
+    ],
+    "entropy": 0.08107025921344757,
+    "critic": 2.1864428520202637,
+    "flag": true,
+    "end_x": 3161,
+    "steps": 401,
+    "steps_left_used": 153,
+    "stop_reason": "flag",
+    "elapsed_s": 12.41
+  }
+}
