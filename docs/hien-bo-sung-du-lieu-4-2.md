@@ -16,6 +16,10 @@ Linh có thể thử ghép gói A11/A33 từ Wave 2 ngay bằng state_id. Hai b�
 
 Chạy từ gốc repo trên Linux với checkpoint và encoder đã ghim. Bỏ tùy chọn cuối để chỉ kiểm tra kế hoạch.
 
+Sau khi Cúc chốt tập đánh giá độc lập, người giữ dữ liệu xuất đầu vào mù bằng `python -m scripts.hien_blind_features <thu-muc-goc> <thu-muc-moi>`. Chỉ giao Linh hai tệp trong thư mục mới. Script giữ các mốc đã tới, loại ảnh trùng bộ phát triển hoặc test cũ và ghép vector theo state_id. Cúc chấm trên các ID được giữ. Nếu bổ sung dữ liệu train sau khi khóa cặp mô hình, cần kiểm lại trùng ảnh trên toàn bộ tập mở rộng và khóa cặp mới trước khi chấm.
+
+[Bộ ghép có sẵn cho Linh](../results/ppo-adaptive/hien-v2/expanded-development) đã qua hàm nạp chính thức với 162 mẫu train và 22 mẫu validation. Để tạo hai gói Kaggle độc lập cho A11/A33, chạy `python -m scripts.package_hien_expansion`. Mỗi gói trong `tmp/pdfs/expanded-train-kaggle` có run.py và kernel-metadata.json, dùng dataset riêng Wave 2 của Hiền. Chỉ gửi hai gói lên hàng đợi khi Cúc khóa cách chia tập thu mới.
+
 ```bash
 python -m scripts.hien_expand_data A11 --out outputs/expanded-training --collect
 python -m scripts.hien_expand_data A33 --out outputs/expanded-training --collect

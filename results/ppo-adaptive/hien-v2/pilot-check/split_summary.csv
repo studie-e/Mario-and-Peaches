@@ -1,0 +1,3 @@
+split,episodes,states,important,other,important_by_plain_D,min_sets,needed_per_class,enough
+train,9,18,1,17,2,5,10,0
+external,3,6,2,4,2,5,1,1

@@ -1,0 +1,199 @@
+{
+  "format": "chi-adaptive-ppo-official-protocol-v1",
+  "status": "locked_not_launched",
+  "locked_on": "2026-12-22",
+  "training_launched": false,
+  "authoritative": true,
+  "supersedes": "results/ppo-adaptive/chi-verify-20261222/adaptive-trial.json",
+  "purpose": "Short, paired round-3 comparison of the frozen V2 state-dependent entropy coefficient and controls. This is a protocol lock, not a result or a long-training authorization.",
+  "data_protocol": {
+    "predictor_protocol_version": 2,
+    "primary_label": "D >= 0.5 (implemented with the locked 1e-9 boundary tolerance)",
+    "secondary_label": "D_cv >= 0.5; diagnostic only",
+    "predictor_fit_split": "Wave 1 train only; MLP and preprocessing are frozen",
+    "wave1_test_labels_opened": false,
+    "wave1_test_labels_used": false,
+    "B33_used_for_training_or_arm_selection": false,
+    "auxiliary_branch_loss": "disabled in every arm (aux_coef=0); round 4 only",
+    "test_opening_rule": "Cuc opens the blind Wave 1 test labels once, only after predictor and PPO protocol/results are frozen; this PPO run does not require or authorize opening them."
+  },
+  "predictor": {
+    "manifest": "results/ppo-adaptive/chi-verify-20261222/linh-v2-manifest.json",
+    "manifest_sha256": "d71dac30bcdcbc6341badda5bc29df16d4a0409a06e85ce0c84809e6d69d0baf",
+    "format": "chi-frozen-u-predictor-v2",
+    "model": "results/ppo-adaptive/hien-v2/wave1/linh/fit/frozen_predictor.joblib",
+    "model_name": "mlp",
+    "model_sha256": "15eec777c2d1477ed40c67f471dbc72951bee2dff39ceec2c753497ac08c7a7c",
+    "encoder_checkpoint": "best_models/1-4/selected-20261204/checkpoint.pt",
+    "encoder_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "feature_version": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "input": "raw uint8 rollout observations (B,4,84,84); frozen source encoder applies obs.float()/255.0; sklearn pipeline normalizes raw 512-d features",
+    "u_range": [0.0, 1.0],
+    "beta": "0.003 + 0.027 * u(s)",
+    "stop_gradient": true,
+    "entropy_loss": "-mean(beta_i * H(pi(.|s_i)))"
+  },
+  "shared_start": {
+    "kind": "one shared derived start checkpoint for every arm and train seed",
+    "generation_command": "python -m scripts.chuyen_giao best_models/1-4/selected-20261204/checkpoint.pt tmp/pdfs/chi-adaptive-official/start.pt",
+    "verify_command": "python -m scripts.verify_chi_adaptive_start tmp/pdfs/chi-adaptive-official/start.pt",
+    "source_checkpoint": "best_models/1-4/selected-20261204/checkpoint.pt",
+    "source_sha256": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+    "source_global_step": 3002368,
+    "derived_global_step": 0,
+    "derived_optimizer": "fresh Adam, empty state; all runs use the locked base-config Adam epsilon and learning rate",
+    "canonical_model_state_sha256": "d1ffbe8fc11227fe94213c02c18de81b7443c71e4f477701ed243fdf0205e564",
+    "canonical_hash_definition": "SHA-256 over source model state_dict entries in iteration order; for each entry append UTF-8 key, NUL, ASCII torch dtype, NUL, compact JSON shape, NUL, then contiguous tensor bytes in little-endian order.",
+    "use_rule": "Generate this derived checkpoint once before the runs, verify source hash, model-state hash, global_step=0, and empty optimizer state, then pass this same file as resume to all 15 runs. Do not regenerate between arms/seeds.",
+    "team_start_pt": {
+      "path": "results/ppo-team-20261220/start.pt",
+      "present": false,
+      "previously_locked_sha256": "8bbf60511433f7563b8bf5705d2107233ab7c345b5edc942ffef31ac877b65d4",
+      "decision": "not used; absent and not reproducible from the local serialization. This protocol instead locks the exact pinned 1-4 model weights and a fresh optimizer, so it is not a bitwise continuation of the earlier team 4-2 runs."
+    }
+  },
+  "base_config": {
+    "path": "results/ppo-team-20261220/configs/4-2-B-s11.yaml",
+    "sha256": "71ded3dd4e10964b809ad9832ff2cd4ffe6699c0c314cfb9bc4e17bcbadb9840",
+    "level": "4-2",
+    "device": "cpu",
+    "torch_threads": 2,
+    "env": {
+      "actions": "simple",
+      "frame_skip": 4,
+      "frame_stack": 4,
+      "size": 84,
+      "weights": [1.0, 1.0, 2.0, 0.05, 0.05],
+      "noop_max": 30,
+      "seeded_noops": true,
+      "normalize_reward": true,
+      "gamma": 0.99,
+      "shaping_flag_bonus": 10,
+      "shaping_progress_bonus": 0.01,
+      "shaping_progress_cap": null,
+      "shaping_stall_grace_steps": 30,
+      "shaping_stall_penalty": 0.05,
+      "max_no_progress_steps": 150
+    },
+    "algo": {
+      "num_envs": 16,
+      "num_steps": 256,
+      "num_minibatches": 8,
+      "update_epochs": 4,
+      "total_steps_per_arm_seed": 8192,
+      "rollout_updates_per_arm_seed": 2,
+      "checkpoint_every": 8192,
+      "eval_episodes_during_training": 0,
+      "eval_max_steps": 3000,
+      "lr": 0.00025,
+      "anneal_lr": true,
+      "adam_eps": 0.00001,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_coef": 0.2,
+      "clip_vloss": false,
+      "norm_adv": true,
+      "ent_coef": 0.01,
+      "vf_coef": 0.25,
+      "max_grad_norm": 0.5,
+      "target_kl": null
+    },
+    "checkpoint_selection": "use the final checkpoint at exactly global_step=8192; no intermediate model selection"
+  },
+  "training_design": {
+    "train_seeds": [11, 22, 33],
+    "seed_policy": "locked before any official run; no seed tuning or replacement",
+    "arms": 5,
+    "runs": 15,
+    "environment_steps_total": 122880,
+    "pairing": "Within a train seed, all arms use the same derived start, PPO/env settings, and train seed. Changes in sampled actions after policy updates are part of the treatment effect.",
+    "long_training": false
+  },
+  "beta_shuffle": {
+    "name": "rollout-level shuffled beta; keep beta attached to rollout samples",
+    "estimand": "Isolate the effect of associating the predicted beta with its correct state while preserving the exact rollout-wide beta marginal distribution.",
+    "operation": "For each rollout batch of B=4096, compute u for every original observation in chunks of at most 128, draw one permutation p of [0..B-1], and set beta[i] = 0.003 + 0.027*u[p[i]].",
+    "attachment": "Cache the permuted beta vector by rollout row and index it with PPO's minibatch indices. Keep each beta attached to that row for all 4 update epochs; do not reshuffle at minibatch boundaries or between epochs.",
+    "rng": "Private CPU torch.Generator, independent of global action-sampling and PPO minibatch RNG. For training seed S and 1-based rollout update j, initialize with beta_shuffle_seed + 100000*S + j; beta_shuffle_seed is locked to 0. First rollout update uses j=1.",
+    "predictor": "Same frozen V2 predictor/encoder and raw observations as learned_beta; no gradient through u or beta.",
+    "implementation": "mario_ppo.ppo_adaptive.shuffled_beta_fn with rollout scope, consumed once by adaptive_ppo_update per rollout update."
+  },
+  "variants": [
+    {
+      "name": "ppo_original",
+      "role": "primary fixed-entropy baseline (beta=0.01)",
+      "adaptive.enabled": false,
+      "ent_coef": 0.01,
+      "aux_coef": 0.0
+    },
+    {
+      "name": "fixed_high_0.03",
+      "role": "high-entropy fixed control",
+      "adaptive.enabled": true,
+      "beta_mode": "fixed",
+      "beta_value": 0.03,
+      "aux_coef": 0.0
+    },
+    {
+      "name": "fixed_mean_train",
+      "role": "separate entropy-strength control; train-state mean of locked V2 beta predictions",
+      "adaptive.enabled": true,
+      "beta_mode": "fixed",
+      "beta_value": 0.0063596433711013405,
+      "source_split": "Wave 1 train only",
+      "aux_coef": 0.0
+    },
+    {
+      "name": "shuffled",
+      "role": "state-association control with the same per-rollout beta marginal as learned_beta",
+      "adaptive.enabled": true,
+      "beta_mode": "shuffled",
+      "predictor_manifest": "results/ppo-adaptive/chi-verify-20261222/linh-v2-manifest.json",
+      "beta_min": 0.003,
+      "beta_max": 0.03,
+      "beta_shuffle_seed": 0,
+      "aux_coef": 0.0
+    },
+    {
+      "name": "learned_beta",
+      "role": "state-dependent frozen V2 coefficient",
+      "adaptive.enabled": true,
+      "beta_mode": "learned",
+      "predictor_manifest": "results/ppo-adaptive/chi-verify-20261222/linh-v2-manifest.json",
+      "beta_min": 0.003,
+      "beta_max": 0.03,
+      "aux_coef": 0.0
+    }
+  ],
+  "evaluation": {
+    "method": "unchanged mario_ppo.evaluate.evaluate_checkpoint/run_episodes; sample stochastic actions using the existing evaluation behavior",
+    "validation_seeds": [8201, 8202, 8203],
+    "episodes_per_checkpoint_per_validation_seed": 20,
+    "max_agent_steps_per_episode": 3000,
+    "primary_metric": "flag_get rate",
+    "also_record": ["mean_x_pos", "per-episode flag_get/x_pos/steps/noop_steps", "actual validation environment steps including NOOP"],
+    "protocol": "Same three predeclared validation seeds and 20 episodes per seed for every final checkpoint. No checkpoint-time evaluation during training.",
+    "reporting_unit": "A train seed is one training replicate. First report each train-seed x evaluation-seed cell; average the three evaluation-seed rates within each train seed, then equally average the three train-seed means. Do not treat 180 episodes as 180 independent training replicates or select a winner from one seed.",
+    "seed_sensitivity_note": "Retain per-seed results. Existing Wave 2 showed evaluation sampling-seed sensitivity; do not rerun with alternate seeds after seeing results or choose the more favorable evaluator behavior."
+  },
+  "reporting_rules": {
+    "keep_all_arms_and_seeds": true,
+    "report_failed_or_zero_win_runs": true,
+    "report_actual_validation_steps_and_wall_time": true,
+    "never_pool_episodes_as_training_replicates": true,
+    "no_test_label_access": true,
+    "no_best_checkpoint_selection": true,
+    "no_submission_checkpoint_changes": true,
+    "no_long_run_without_separate_request": true,
+    "interpretation": "The 8192-step round-3 run is a short, low-power comparison, not evidence of a stable winning method and not a long-training go/no-go result."
+  },
+  "run_template": "python -m scripts.chi_adaptive_train --config results/ppo-team-20261220/configs/4-2-B-s11.yaml resume=tmp/pdfs/chi-adaptive-official/start.pt run_dir=tmp/pdfs/chi-adaptive-official/<variant>-s<train_seed> seed=<train_seed> algo.total_steps=8192 checkpoint_every=8192 eval_episodes=0 eval_max_steps=3000 video=false device=cpu torch_threads=2 <locked variant overrides>",
+  "evaluation_template": "python -m mario_ppo.evaluate --ckpt tmp/pdfs/chi-adaptive-official/<variant>-s<train_seed>/checkpoints/step_000008192.pt --level 4-2 --episodes 20 --seed <8201|8202|8203> --max-steps 3000 --out tmp/pdfs/chi-adaptive-official/eval/<variant>-s<train_seed>-e<eval_seed>.json",
+  "verification": {
+    "adaptive_loss_constant_beta_0.01_matches_original": "covered by tests/test_ppo_adaptive.py and tests/test_hien_wave2.py",
+    "real_image_input_check": "results/ppo-adaptive/chi-verify-20261222/real-image-input-verify.json",
+    "real_image_input_check_kind": "six pinned probe observations, input-path integration only; not Wave 1 state data and not a performance result",
+    "test_labels_used": false
+  },
+  "not_launched_note": "Configuration and shuffle semantics are locked. No official PPO training or final evaluation was started by this protocol change."
+}

@@ -1,0 +1,39 @@
+{
+  "status": "trained; independent held-out scores pending Cuc's locked set",
+  "label": "D >= 0.5",
+  "feature_version": "8bc52f82efb61b2c57cdd2321ddd4d393726e628110d5a7db127ea655644d191",
+  "architecture": "StandardScaler + MLPClassifier(hidden_layer_sizes=(32,), alpha=1.0, max_iter=400, random_state=17)",
+  "old_train": {
+    "states": 116,
+    "positives": 14
+  },
+  "added_development": {
+    "A11": {
+      "states": 22,
+      "episodes": 12,
+      "positives": 8
+    },
+    "A33": {
+      "states": 24,
+      "episodes": 12,
+      "positives": 5
+    }
+  },
+  "expanded_train": {
+    "states": 162,
+    "positives": 27
+  },
+  "old_validation_diagnostic_only": {
+    "states": 22,
+    "positives": 6,
+    "pr_auc": {
+      "old": 0.5748015873015873,
+      "old_plus_wave2_development": 0.3837481962481962,
+      "entropy_low": 0.4173791486291486
+    },
+    "caution": "Old validation selected the original MLP; not a new independent comparison."
+  },
+  "source_zip_sha256": "484890582bea07996839e4a8d971b72a2f0d55568fcca380088239aef9392987",
+  "old_model_reproduced_atol": 1e-07,
+  "new_holdout_read": false
+}

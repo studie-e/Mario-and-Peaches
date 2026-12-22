@@ -12,7 +12,12 @@ from scripts.ppo_validation.decision_metrics import validate
 START = {"A11": 53000, "A33": 53016}
 SEEDS = range(4701, 4711)
 for name in START:
-    ab.CHECKPOINTS[name] = f"results/ppo-team-20261220/4-2-A-s{name[1:]}/checkpoints/step_001003520.pt"
+    ab.CHECKPOINTS[name] = (
+        f"inputs/{name}.pt" if Path("inputs/encoder.pt").is_file()
+        else f"results/ppo-team-20261220/4-2-A-s{name[1:]}/checkpoints/step_001003520.pt"
+    )
+if Path("inputs/encoder.pt").is_file():
+    ab.PROTOCOL["search"]["source_checkpoint"] = "inputs/encoder.pt"
 
 
 def plan(name):
