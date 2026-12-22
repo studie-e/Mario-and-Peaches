@@ -51,7 +51,7 @@ def finish(fig, axes, filename, legend=True):
 gamma_data = [
     (ROOT / "runs/1-1/hien-gamma09-seed1-3m/progress.csv", "γ 0,90 · Hiền", "#126eae"),
     (ROOT / "runs/1-1/linh/gamma09-seed2-3m-16env/progress.csv", "γ 0,90 · Linh", "#e18723"),
-    (ROOT / "runs/1-1/gamma099-seed1-3m/progress.csv", "γ 0,99 · Cúc", "#348a4f"),
+    (ROOT / "runs/1-1/progress.csv", "γ 0,99 · Cúc", "#348a4f"),
     (ROOT / "runs/1-1/chi/gamma099-seed2-3m/progress.csv", "γ 0,99 · Chi", "#bb4051"),
 ]
 fig, axes = plt.subplots(3, 2, figsize=(9.2, 5.3), layout="constrained")
@@ -61,7 +61,7 @@ for path, label, color in gamma_data:
         draw(ax, data, key, label, color)
 finish(fig, axes, "gamma-six-metrics.png")
 
-data = read(ROOT / "runs/1-4/chi/progress.csv")
+data = read(ROOT / "runs/1-4/progress.csv")
 fig, axes = plt.subplots(3, 2, figsize=(9.2, 5.3), layout="constrained")
 for ax, (key, _) in zip(axes.flat, METRICS):
     draw(ax, data, key, "1-4 · Chi", "#126eae")

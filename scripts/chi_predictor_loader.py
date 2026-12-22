@@ -340,6 +340,11 @@ def _load_v2(manifest_path, manifest, *, device="cpu"):
         raise ValueError(f"manifest thiếu khóa: {missing}")
 
     encoder_path = _resolve(base, manifest["encoder_checkpoint"])
+    # The submission stores the same encoder under checkpoints/. Keep the
+    # locked manifest intact and verify the original SHA-256 below.
+    root = Path(__file__).resolve().parents[1]
+    if encoder_path.resolve() == root / "best_models/1-4/selected-20261204/checkpoint.pt" and not encoder_path.exists():
+        encoder_path = root / "checkpoints/1-4.pt"
     model_path = _resolve(base, manifest["model"])
     hashes = {
         "manifest_sha256": sha256_file(manifest_path),
